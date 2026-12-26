@@ -1,0 +1,162 @@
+{
+  "M1.01": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Wie viele Einer sind hier insgesamt gelegt?", "hint": "Eine Stange zählt zehn.", "hintTr": "Bir çubuk on eder.", "explanation": "Zehn und sieben sind siebzehn.", "visual": "blocks:17", "answer": "17"},
+    {"sourceTask": 1, "kind": "order", "prompt": "Ordne die Zahlenkarten von klein nach groß.", "hint": "Beginne mit der kleinsten Menge.", "hintTr": "En küçük miktarla başla.", "explanation": "6 ist kleiner als 9. 13 hat schon einen Zehner.", "cards": ["9", "13", "6"], "sequence": ["6", "9", "13"]}
+  ],
+  "M1.02": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Wie viele Striche brauchst du für Säule B?", "hint": "Gehe von oben auf der Säule nach links zur Zahl.", "hintTr": "Sütunun tepesinden sola, sayıya doğru git.", "explanation": "B reicht bis zur Sechs. Jeder Strich zählt eins.", "visual": "bars:3:6:2", "answer": "6"},
+    {"sourceTask": 1, "kind": "number", "prompt": "Für jede rote Karte machst du einen Strich. Wie viele sind es?", "hint": "Zähle nur die roten Karten.", "hintTr": "Yalnızca kırmızı kartları say.", "explanation": "Die erste, dritte und vierte Karte sind rot.", "cards": ["rot", "blau", "rot", "rot", "blau"], "answer": "3"}
+  ],
+  "M1.03": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Du legst vier Einer dazu. Wie viele sind es dann?", "hint": "Ergänze zuerst auf zehn.", "hintTr": "Önce ona tamamla.", "explanation": "Zwei machen die Zehn voll. Zwei bleiben übrig.", "visual": "blocks:8", "answer": "12"},
+    {"sourceTask": 1, "kind": "number", "prompt": "Decke eine ganze waagrechte Reihe ab. Wie viele Felder bleiben sichtbar?", "hint": "Zähle die übrigen Reihen.", "hintTr": "Kalan sıraları say.", "explanation": "Es bleiben zwei Reihen mit je fünf Feldern.", "visual": "grid:5:3", "answer": "10"}
+  ],
+  "M1.04": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Immer derselbe Sprung. Welche Zahl kommt jetzt?", "hint": "Wie weit ist es von drei bis sechs?", "hintTr": "Üçten altıya kaç adım var?", "explanation": "Jeder Sprung geht drei weiter. Neun und drei sind zwölf.", "cards": ["3", "6", "9", "?"], "answer": "12"},
+    {"sourceTask": 1, "kind": "number", "prompt": "Du springst immer gleich weit zurück. Welche Zahl fehlt?", "hint": "Gehe von elf drei Schritte zurück.", "hintTr": "On birden üç adım geri git.", "explanation": "Nach elf kommen zehn, neun und acht.", "cards": ["17", "14", "11", "?"], "answer": "8"}
+  ],
+  "M1.05": [
+    {"sourceTask": 0, "kind": "choice", "prompt": "Sieben Würfel liegen da. Du gibst zwei weg. Welche Rechnung passt?", "hint": "Es werden weniger.", "hintTr": "Sayı azalıyor.", "explanation": "Du nimmst von den sieben Würfeln zwei weg.", "visual": "blocks:7", "options": ["7 − 2", "7 + 2", "2 + 7"], "answer": "7 − 2"},
+    {"sourceTask": 1, "kind": "number", "prompt": "Das ist dein Geld. Du bekommst noch zwei Euro. Wie viele Euro hast du dann?", "hint": "Zähle zuerst den Wert der Münzen.", "hintTr": "Önce paraların değerini topla.", "explanation": "Zwei Euro und ein Euro sind drei Euro. Dazu kommen zwei Euro.", "visual": "coins:2:1", "answer": "5"}
+  ],
+  "M1.06": [
+    {"sourceTask": 0, "kind": "choice", "prompt": "Womit gibst du die Länge einer Schnur an?", "hint": "Womit misst du eine Strecke?", "hintTr": "Uzunluğu hangi birimle ölçersin?", "explanation": "In Metern gibst du Längen an. Liter passen zu Flüssigkeiten und Stunden zur Zeit.", "cards": ["1 Liter", "1 Meter", "1 Stunde"], "options": ["1 Liter", "1 Stunde", "1 Meter"], "answer": "1 Meter"},
+    {"sourceTask": 1, "kind": "number", "prompt": "Wie viele gleich lange Kästchenseiten misst der obere Rand?", "hint": "Fahre nur oben am Rand entlang.", "hintTr": "Yalnız üst kenarı izle.", "explanation": "Oben liegen sechs Kästchen nebeneinander.", "visual": "grid:6:2", "answer": "6"}
+  ],
+  "M1.07": [
+    {"sourceTask": 0, "kind": "number", "prompt": "In einer Stunde gibt es Jause. Bei welcher Zahl steht der kurze Zeiger dann?", "hint": "Der kurze Zeiger wandert eine Zahl weiter.", "hintTr": "Kısa ibre bir sayı ilerler.", "explanation": "Von vier Uhr geht es weiter zu fünf Uhr.", "visual": "clock:4:0", "answer": "5"},
+    {"sourceTask": 2, "kind": "number", "prompt": "Du bezahlst mit diesen Münzen ein Buch um vier Euro. Wie viele Euro bleiben übrig?", "hint": "Nimm die zwei großen Münzen zum Bezahlen.", "hintTr": "Ödemek için iki büyük parayı kullan.", "explanation": "Die beiden Zweier reichen. Zwei einzelne Euro bleiben übrig.", "visual": "coins:2:2:1:1", "answer": "2"}
+  ],
+  "M1.08": [
+    {"sourceTask": 0, "kind": "choice", "prompt": "Wo ist die Schule vom Baum aus gesehen?", "hint": "Beginne beim Baum und zeige zur Schule.", "hintTr": "Ağaçtan başla ve okulu göster.", "explanation": "Die Schule ist links vom Baum.", "visual": "map", "options": ["links", "rechts", "in der Mitte"], "answer": "links"},
+    {"sourceTask": 1, "kind": "choice", "prompt": "Gehe vom Start zum Ziel. Wo bist du gleich nach der Bank?", "hint": "Folge den Karten der Reihe nach.", "hintTr": "Kartları sırayla takip et.", "explanation": "Auf die Bank folgt das Tor. Erst danach kommt das Ziel.", "cards": ["Start", "Bank", "Tor", "Ziel"], "options": ["Start", "Tor", "Ziel"], "answer": "Tor"}
+  ],
+  "M1.09": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Wie viele Ecken hat die Figur in der Mitte?", "hint": "Fahre mit dem Finger einmal rundherum.", "hintTr": "Parmağınla şeklin çevresini dolaş.", "explanation": "Das Quadrat hat vier Ecken.", "visual": "shapes", "answer": "4"},
+    {"sourceTask": 1, "kind": "choice", "prompt": "Welcher Körper spricht hier?", "hint": "Denk an einen Spielwürfel.", "hintTr": "Bir oyun zarını düşün.", "explanation": "Auf jede der sechs quadratischen Flächen eines Spielwürfels passen Punkte.", "answer": "Würfel", "cards": ["Ich habe sechs Flächen.", "Jede Fläche ist ein Quadrat."], "options": ["Kugel", "Würfel", "Zylinder"]}
+  ],
+  "M1.10": [
+    {"sourceTask": 0, "kind": "choice", "prompt": "Woran würdest du das Papier falten, damit beide Herzhälften aufeinanderliegen?", "hint": "Die Faltlinie liegt in der Mitte des ganzen Herzens.", "hintTr": "Katlama çizgisi bütün kalbin ortasındadır.", "explanation": "Die gestrichelte Linie teilt das Herz in zwei passende Hälften.", "visual": "mirror", "options": ["Am linken Rand", "An der gestrichelten Linie", "Am oberen Rand"], "answer": "An der gestrichelten Linie"},
+    {"sourceTask": 1, "kind": "choice", "prompt": "Schau auf die fünf Plätze. Was gehört beim Spiegeln auf den letzten Platz?", "hint": "Zähle die Plätze von der Mitte aus.", "hintTr": "Ortadan başlayarak yerleri say.", "explanation": "Der Stein liegt zwei Plätze links vom Spiegel. Rechts gehört er auf den zweiten Platz.", "cards": ["Stein", "leer", "Spiegel", "leer", "?"], "options": ["Spiegel", "leer", "Stein"], "answer": "Stein"}
+  ],
+  "M2.01": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Du tauschst eine Hunderterplatte in Zehnerstangen. Wie viele Zehnerstangen hast du danach?", "hint": "Die übrige Platte bleibt liegen.", "hintTr": "Diğer yüzlük yerinde kalsın.", "explanation": "Eine Platte besteht aus zehn Stangen. Die vier Einer bleiben gleich.", "visual": "blocks:204", "answer": "10"},
+    {"sourceTask": 1, "kind": "order", "prompt": "Lege die Zahlen von groß nach klein.", "hint": "Vergleiche zuerst die Hunderter.", "hintTr": "Önce yüzlükleri karşılaştır.", "explanation": "Bei gleichem Hunderter entscheiden hier die Zehner. 84 hat keinen Hunderter.", "cards": ["408", "480", "84"], "sequence": ["480", "408", "84"]}
+  ],
+  "M2.02": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Wie viele fehlen B noch bis zur Höhe von A?", "hint": "Zähle von B bis A weiter.", "hintTr": "B’den A’ya kadar say.", "explanation": "Von fünf bis acht fehlen drei.", "visual": "bars:8:5:7", "answer": "3"},
+    {"sourceTask": 1, "kind": "number", "prompt": "Jede Stufe steht für zwei Hefte. Wie viele Hefte haben B und C zusammen?", "hint": "Addiere zuerst die beiden Höhen und verdopple.", "hintTr": "Önce iki yüksekliği topla, sonra ikiyle çarp.", "explanation": "Vier und zwei sind sechs Stufen. Das sind zwölf Hefte.", "visual": "bars:3:4:2", "answer": "12"}
+  ],
+  "M2.03": [
+    {"sourceTask": 2, "kind": "number", "prompt": "Wie viele Felder sind es zusammen?", "hint": "Zähle in Achterschritten.", "hintTr": "Sekizer say.", "explanation": "Vier Reihen zu je acht ergeben 32.", "visual": "grid:8:4", "answer": "32"},
+    {"sourceTask": 3, "kind": "number", "prompt": "Du verteilst die Würfel gerecht auf vier Kinder. Wie viele bekommt jedes Kind?", "hint": "Suche die Malrechnung mit vier.", "hintTr": "Dörtle çarpma işlemini bul.", "explanation": "Viermal neun sind 36. Jedes Kind erhält neun Würfel.", "visual": "blocks:36", "answer": "9"}
+  ],
+  "M2.04": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Welche Zahl fehlt bei gleich großen Schritten?", "hint": "Bestimme den Abstand von 12 zu 19.", "hintTr": "12 ile 19 arasındaki farkı bul.", "explanation": "Jeder Schritt zählt sieben dazu. 26 und sieben sind 33.", "cards": ["12", "19", "26", "?", "40"], "answer": "33"},
+    {"sourceTask": 1, "kind": "number", "prompt": "Wie lang ist ein Sprung rückwärts?", "hint": "Vergleiche zwei Nachbarn.", "hintTr": "Yan yana iki sayıyı karşılaştır.", "explanation": "Die Einer bleiben gleich. Die Zehner werden um eins weniger.", "cards": ["90", "80", "70", "60"], "answer": "10"}
+  ],
+  "M2.05": [
+    {"sourceTask": 0, "kind": "choice", "prompt": "Welche Rechnung zeigt fünf waagrechte Reihen mit je drei Feldern?", "hint": "Die Drei kommt fünfmal vor.", "hintTr": "Üç sayısı beş kez tekrarlanıyor.", "explanation": "Fünf Dreiergruppen sind fünf mal drei.", "visual": "grid:3:5", "options": ["5 + 3", "5 × 3", "5 − 3"], "answer": "5 × 3"},
+    {"sourceTask": 1, "kind": "number", "prompt": "Alle Kinder erhalten einen Teller. Wie viele Teller brauchst du?", "hint": "Zähle die Kinder an allen Tischen.", "hintTr": "Tüm masalardaki çocukları say.", "explanation": "Dreimal vier sind zwölf. Für jedes Kind brauchst du einen Teller.", "cards": ["Tisch 1 · 4 Kinder", "Tisch 2 · 4 Kinder", "Tisch 3 · 4 Kinder"], "answer": "12"}
+  ],
+  "M2.06": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Du legst drei Bänder hintereinander. Wie viele Zentimeter sind das?", "hint": "Ein Dezimeter hat zehn Zentimeter.", "hintTr": "Bir desimetre on santimetredir.", "explanation": "100 cm und 20 cm und 5 cm ergeben 125 cm.", "cards": ["1 m", "2 dm", "5 cm"], "answer": "125"},
+    {"sourceTask": 2, "kind": "number", "prompt": "Wie viele Cent fehlen dir noch auf sechs Euro?", "hint": "Zähle zuerst in Euro.", "hintTr": "Önce avro olarak say.", "explanation": "Fünf Euro sind da. Es fehlt ein Euro, also hundert Cent.", "visual": "coins:2:1:2", "answer": "100"}
+  ],
+  "M2.07": [
+    {"sourceTask": 0, "kind": "choice", "prompt": "Wie spät ist es am Nachmittag?", "hint": "Der lange Zeiger zählt die Minuten.", "hintTr": "Uzun ibre dakikayı gösterir.", "explanation": "Ein Viertel der Stunde nach 14 Uhr ist vorbei.", "visual": "clock:2:15", "options": ["14 Uhr 45", "15 Uhr 10", "14 Uhr 15"], "answer": "14 Uhr 15"},
+    {"sourceTask": 1, "kind": "number", "prompt": "Wie viele Minuten vergehen zwischen Start und Ziel?", "hint": "Ergänze die Minuten auf sechzig.", "hintTr": "Dakikaları altmışa tamamla.", "explanation": "Von 45 bis 60 fehlen 15 Minuten.", "answer": "15", "cards": ["Start · 7 Uhr 45", "Ziel · 8 Uhr"]}
+  ],
+  "M2.08": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Wie viele quadratische Flächen hat der gefaltete Würfel?", "hint": "Jedes Quadrat wird eine Fläche.", "hintTr": "Her kare bir yüz olur.", "explanation": "Vier Flächen kommen vom Streifen. Zwei weitere schließen den Würfel.", "visual": "net", "answer": "6"},
+    {"sourceTask": 1, "kind": "choice", "prompt": "Welche Figur hat so viele Ecken wie eine Seitenfläche eines Würfels?", "hint": "Eine Fläche des Würfels hat vier Ecken.", "hintTr": "Küpün bir yüzünde dört köşe vardır.", "explanation": "Eine Würfelfläche ist ein Quadrat mit vier Ecken.", "visual": "shapes", "options": ["Kreis", "Dreieck", "Quadrat"], "answer": "Quadrat"}
+  ],
+  "M2.09": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Wie viele Zentimeter ist die Linie lang?", "hint": "Zähle die Abstände zwischen den Marken.", "hintTr": "İşaretler arasındaki aralıkları say.", "explanation": "Vom Endwert 13 ziehst du den Startwert 4 ab.", "cards": ["Start bei 4 cm", "Ende bei 13 cm"], "answer": "9"},
+    {"sourceTask": 1, "kind": "number", "prompt": "Eine Kästchenseite ist zwei Zentimeter lang. Wie viele Zentimeter ist der obere Rand lang?", "hint": "Zähle die Spalten und verdopple.", "hintTr": "Sütunları sayıp ikiyle çarp.", "explanation": "Sieben Seiten zu zwei Zentimetern ergeben 14 cm.", "visual": "grid:7:3", "answer": "14"}
+  ],
+  "M2.10": [
+    {"sourceTask": 0, "kind": "choice", "prompt": "Welches Zeichen vervollständigt das zweite Dreierpaket wie das erste?", "hint": "Vergleiche die dritte und die sechste Stelle.", "hintTr": "Üçüncü ve altıncı sırayı karşılaştır.", "explanation": "Jedes Paket endet mit einem Stern.", "cards": ["Kreis", "Kreis", "Stern", "Kreis", "Kreis", "?"], "options": ["Kreis", "Quadrat", "Stern"], "answer": "Stern"},
+    {"sourceTask": 1, "kind": "choice", "prompt": "Die Folge geht so weiter. Welche Farbe kommt an der achten Stelle?", "hint": "Beginne nach der sechsten Karte wieder mit Rot.", "hintTr": "Altıncı karttan sonra kırmızıyla yeniden başla.", "explanation": "Die siebente Karte ist rot, die achte gelb.", "cards": ["rot", "gelb", "blau", "rot", "gelb", "blau"], "options": ["gelb", "blau", "rot"], "answer": "gelb"}
+  ],
+  "M3.01": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Auf welchen Zehner rundest du die gelegte Zahl?", "hint": "Schau auf die Einerwürfel.", "hintTr": "Birlik küplerine bak.", "explanation": "258 liegt zwei unter 260 und acht über 250.", "visual": "blocks:258", "answer": "260"},
+    {"sourceTask": 1, "kind": "order", "prompt": "Ordne die Karten von groß nach klein.", "hint": "Vergleiche bei gleichen Hundertern die Zehner.", "hintTr": "Yüzlükler eşitse onlukları karşılaştır.", "explanation": "Zuerst kommen die Zahlen mit acht Hundertern. 860 hat mehr Zehner als 806.", "cards": ["608", "680", "806", "860"], "sequence": ["860", "806", "680", "608"]}
+  ],
+  "M3.02": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Jede Spalte steht für eine Hose, jede Reihe für ein Hemd. Wie viele verschiedene Paare gibt es?", "hint": "Jedes Kästchen steht für eine Kombination.", "hintTr": "Her kare bir birleşimi gösterir.", "explanation": "Zu vier Hosen gibt es je drei Hemden. Das ergibt zwölf Paare.", "visual": "grid:4:3", "answer": "12"},
+    {"sourceTask": 1, "kind": "choice", "prompt": "Die Säulen zeigen die Anzahl gleich großer Lose in drei Farben. Welche Farbe ziehst du am ehesten, wenn du blind ein Los nimmst?", "hint": "Vergleiche die Höhen der Säulen.", "hintTr": "Sütunların yüksekliklerini karşılaştır.", "explanation": "Sechs Lose haben die Farbe B. Davon sind am meisten im Topf.", "visual": "bars:2:6:4", "options": ["B", "A", "C"], "answer": "B"}
+  ],
+  "M3.03": [
+    {"sourceTask": 1, "kind": "choice", "prompt": "Welche Subtraktion haben die Karten vereinfacht?", "hint": "Du gibst drei von den zweihundert zurück.", "hintTr": "İki yüzün üçünü geri veriyorsun.", "explanation": "200 weniger und drei mehr bedeutet insgesamt 197 weniger.", "cards": ["456", "− 200", "+ 3"], "options": ["456 − 203", "456 − 197", "456 − 193"], "answer": "456 − 197"},
+    {"sourceTask": 2, "kind": "number", "prompt": "Jedes Feld steht für zehn Bäume. Wie viele Bäume sind es?", "hint": "Berechne zuerst die Anzahl der Felder.", "hintTr": "Önce karelerin sayısını hesapla.", "explanation": "Sechsmal neun sind 54. 54 Zehner sind 540.", "visual": "grid:9:6", "answer": "540"}
+  ],
+  "M3.04": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Addiere die beiden Zahlen in der Stellenwerttafel. Welche Summe erhältst du?", "hint": "Beginne bei den Einern und übertrage die Zehner.", "hintTr": "Birliklerden başla, onlukları elde olarak aktar.", "explanation": "389 und 276 ergeben 665. Bei den Einern und den Zehnern gibt es je einen Übertrag.", "cards": ["H · 3 und 2", "Z · 8 und 7", "E · 9 und 6"], "answer": "665"},
+    {"sourceTask": 3, "kind": "number", "prompt": "Teile die Summe der drei Karten durch vier. Wie viel bekommt jedes der vier Kinder?", "hint": "Teile jede Karte einzeln und addiere.", "hintTr": "Her kartı ayrı böl ve sonuçları topla.", "explanation": "200 und 10 und 2 ergeben 212.", "cards": ["800", "40", "8"], "answer": "212"}
+  ],
+  "M3.05": [
+    {"sourceTask": 0, "kind": "choice", "prompt": "Alle fahren mit. Welche Rechnung ergibt die freien Plätze?", "hint": "Beide Gruppen brauchen Plätze.", "hintTr": "İki grup da yer kaplar.", "explanation": "Ziehe beide Gruppen von den 90 Plätzen ab. 17 Plätze bleiben frei.", "cards": ["Plätze · 90", "Kinder · 58", "Erwachsene · 15"], "options": ["90 − 58 + 15", "90 + 58 + 15", "90 − 58 − 15"], "answer": "90 − 58 − 15"},
+    {"sourceTask": 1, "kind": "number", "prompt": "Ein Kästchen Höhe steht für zehn gesammelte Dosen. Wie viele Dosen haben die drei Gruppen zusammen gesammelt?", "hint": "Addiere zuerst die Höhen.", "hintTr": "Önce sütun yüksekliklerini topla.", "explanation": "6 und 4 und 8 sind 18. 18 Zehner ergeben 180.", "visual": "bars:6:4:8", "answer": "180"}
+  ],
+  "M3.06": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Wie viele Meter ist der Weg lang?", "hint": "Wandle zuerst den Kilometer in Meter um.", "hintTr": "Önce kilometreyi metreye çevir.", "explanation": "1 000 Meter und 480 Meter ergeben 1 480 Meter.", "cards": ["Start", "1 km", "480 m", "Ziel"], "answer": "1480"},
+    {"sourceTask": 2, "kind": "number", "prompt": "Der ganze Kreis bedeutet einen Liter. Wie viele Milliliter sind gefärbt?", "hint": "Ein Viertelliter sind 250 Milliliter.", "hintTr": "Çeyrek litre 250 mililitredir.", "explanation": "Drei Viertel ergeben dreimal 250 Milliliter.", "visual": "fraction:3:4", "answer": "750"}
+  ],
+  "M3.07": [
+    {"sourceTask": 0, "kind": "choice", "prompt": "Um welche Uhrzeit beginnt die Vormittagspause auf dieser Uhr?", "hint": "Der lange Zeiger zählt die Minuten.", "hintTr": "Uzun ibre dakikayı gösterir.", "explanation": "Sieben Fünferschritte sind 35 Minuten. Der kurze Zeiger ist zwischen zehn und elf.", "visual": "clock:10:35", "options": ["10 Uhr 35", "7 Uhr 50", "11 Uhr 35"], "answer": "10 Uhr 35"},
+    {"sourceTask": 1, "kind": "number", "prompt": "Wie viele Minuten dauert es von dieser Uhrzeit bis 7 Uhr 10?", "hint": "Ergänze zuerst auf sieben Uhr.", "hintTr": "Önce saat yediye tamamla.", "explanation": "Zwölf Minuten bis sieben Uhr und weitere zehn ergeben 22 Minuten.", "visual": "clock:6:48", "answer": "22"}
+  ],
+  "M3.08": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Wie viele Kanten hat der Körper, der aus diesem Netz entsteht?", "hint": "Zähle oben, unten und die verbindenden Kanten.", "hintTr": "Üstteki, alttaki ve onları birleştiren ayrıtları say.", "explanation": "Vier oben, vier unten und vier dazwischen ergeben zwölf.", "visual": "net", "answer": "12"},
+    {"sourceTask": 1, "kind": "number", "prompt": "So sieht eine Schicht eines Quaders aus. Wie viele kleine Würfel brauchst du für drei volle Schichten?", "hint": "Bestimme erst die Anzahl in einer Schicht.", "hintTr": "Önce bir kattaki sayıyı bul.", "explanation": "Eine Schicht hat zwölf Würfel. Dreimal zwölf sind 36.", "visual": "grid:4:3", "answer": "36"}
+  ],
+  "M3.09": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Wie viele rechte Winkel hat der äußere Rand des Rechtecks?", "hint": "Beachte nur die äußeren Ecken.", "hintTr": "Yalnız dış köşelere bak.", "explanation": "An jeder der vier Ecken bilden die beiden Seiten einen rechten Winkel.", "visual": "grid:6:4", "answer": "4"},
+    {"sourceTask": 1, "kind": "choice", "prompt": "Welche Seite des Rechtecks ist parallel zur oberen Seite?", "hint": "Parallele Seiten bleiben gleich weit voneinander entfernt.", "hintTr": "Paralel kenarların arası hep aynıdır.", "explanation": "Der Abstand zwischen oben und unten beträgt überall drei Kästchenseiten.", "visual": "grid:5:3", "options": ["die linke", "die rechte", "die untere"], "answer": "die untere"}
+  ],
+  "M3.10": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Jede Kästchenseite ist einen Zentimeter lang. Wie viele Zentimeter misst der Rand des ganzen Rechtecks?", "hint": "Zähle nur die äußeren Kanten.", "hintTr": "Yalnız dış kenarları say.", "explanation": "Oben und unten je sechs, rechts und links je fünf ergeben 22 Zentimeter.", "visual": "grid:6:5", "answer": "22"},
+    {"sourceTask": 1, "kind": "number", "prompt": "Ein Zaun umschließt den Garten. Für ein Tor bleiben zwei Meter frei. Wie viele Meter Zaun brauchst du?", "hint": "Berechne den ganzen Rand und ziehe das Tor ab.", "hintTr": "Tüm çevreyi bulup kapının genişliğini çıkar.", "explanation": "Viermal neun sind 36. Nach Abzug von zwei Metern bleiben 34 Meter.", "cards": ["Seite · 9 m", "Seite · 9 m", "Seite · 9 m", "Seite · 9 m"], "answer": "34"}
+  ],
+  "M4.01": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Welche Zahl stellen diese vier Teile zusammen dar?", "hint": "Beachte die fehlenden Tausender und Zehner.", "hintTr": "Eksik binliklere ve onluklara dikkat et.", "explanation": "640 000 und 902 ergeben 640 902.", "cards": ["600 000", "40 000", "900", "2"], "answer": "640902"},
+    {"sourceTask": 2, "kind": "number", "prompt": "Auf welchen Tausender rundest du die mittlere Zahl?", "hint": "Vergleiche die Abstände zu den beiden Nachbarn.", "hintTr": "İki komşuya uzaklıkları karşılaştır.", "explanation": "Bis 500 000 fehlen 380. Das ist weniger als 620.", "cards": ["499 000", "499 620", "500 000"], "answer": "500000"}
+  ],
+  "M4.02": [
+    {"sourceTask": 0, "kind": "choice", "prompt": "Welcher Bruchteil ist ungefärbt?", "hint": "Wie viele Teile fehlen auf das Ganze?", "hintTr": "Bütüne tamamlamak için kaç parça eksik?", "explanation": "Drei der acht gleich großen Stücke sind frei.", "visual": "fraction:5:8", "options": ["3/8", "5/8", "3/5"], "answer": "3/8"},
+    {"sourceTask": 2, "kind": "number", "prompt": "Der ganze Kreis steht für 45 Äpfel. Wie viele Äpfel zeigt der gefärbte Teil?", "hint": "Teile zuerst 45 durch fünf.", "hintTr": "Önce 45’i beşe böl.", "explanation": "Ein Fünftel sind neun. Zwei Fünftel sind 18.", "visual": "fraction:2:5", "answer": "18"}
+  ],
+  "M4.03": [
+    {"sourceTask": 0, "kind": "choice", "prompt": "In einer Box liegen so viele gleich große Kugeln der Sorten A, B und C. Welcher Anteil gehört zu B?", "hint": "Zähle alle Kugeln für den Nenner.", "hintTr": "Payda için tüm topları say.", "explanation": "Unter zehn Kugeln sind zwei der Sorte B.", "visual": "bars:4:2:4", "options": ["4/10", "2/8", "2/10"], "answer": "2/10"},
+    {"sourceTask": 1, "kind": "choice", "prompt": "Du ziehst blind eine Kugel und legst sie zurück. Welche Aussage gilt beim nächsten Ziehen?", "hint": "Beim Zurücklegen bleibt die Verteilung gleich.", "hintTr": "Geri koyunca dağılım değişmez.", "explanation": "Rot kommt sechsmal vor, jede andere Farbe dreimal. Jede Farbe bleibt möglich.", "cards": ["rot · 6", "blau · 3", "gelb · 3"], "options": ["Rot ist am wahrscheinlichsten.", "Blau ist am wahrscheinlichsten.", "Gelb ist unmöglich."], "answer": "Rot ist am wahrscheinlichsten."}
+  ],
+  "M4.04": [
+    {"sourceTask": 3, "kind": "number", "prompt": "Die Karten zerlegen 24 mal 125. Wie groß ist das Ergebnis?", "hint": "Addiere die drei Teilprodukte.", "hintTr": "Üç çarpımın sonuçlarını topla.", "explanation": "2 400 und 480 und 120 ergeben 3 000.", "cards": ["24 × 100", "24 × 20", "24 × 5"], "answer": "3000"},
+    {"sourceTask": 4, "kind": "number", "prompt": "Teile die Summe der Karten gleichmäßig auf acht Gruppen auf. Wie viel enthält eine Gruppe?", "hint": "Jede Karte ist durch acht teilbar.", "hintTr": "Her kart sekize bölünebilir.", "explanation": "6 000 und 80 und 1 ergeben 6 081.", "cards": ["48 000", "640", "8"], "answer": "6081"}
+  ],
+  "M4.05": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Alle Hefte kosten gleich viel. Wie viele Euro kosten sieben Hefte?", "hint": "Rechne über den Preis für ein Heft.", "hintTr": "Önce bir defterin fiyatını bul.", "explanation": "12 durch 3 ergibt 4. Sieben Hefte kosten siebenmal vier Euro.", "cards": ["3 Hefte · 12 €", "1 Heft · ?", "7 Hefte · ?"], "answer": "28"},
+    {"sourceTask": 1, "kind": "choice", "prompt": "Der Kilopreis bleibt gleich. Was gehört auf die letzte Karte?", "hint": "Verdopple Menge und Preis der zweiten Karte.", "hintTr": "İkinci karttaki miktarı ve fiyatı ikiye katla.", "explanation": "Vier Kilogramm kosten zweimal so viel wie zwei Kilogramm.", "cards": ["1 kg · 5 €", "2 kg · 10 €", "4 kg · ?"], "options": ["15 €", "20 €", "25 €"], "answer": "20 €"}
+  ],
+  "M4.06": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Jedes Feld hat einen Quadratzentimeter. Wie viele Quadratzentimeter hat die Hälfte der ganzen Fläche?", "hint": "Berechne zuerst die ganze Fläche.", "hintTr": "Önce tüm alanı hesapla.", "explanation": "Hundert Kästchen ergeben einen Quadratdezimeter. Die Hälfte hat 50 Quadratzentimeter.", "visual": "grid:10:10", "answer": "50"},
+    {"sourceTask": 1, "kind": "number", "prompt": "Wie viele Ar umfassen die drei Grundstücke insgesamt?", "hint": "Ein Hektar besteht aus hundert Ar.", "hintTr": "Bir hektar yüz ardır.", "explanation": "100 und 36 und 5 ergeben 141 Ar.", "cards": ["1 ha", "36 a", "5 a"], "answer": "141"}
+  ],
+  "M4.07": [
+    {"sourceTask": 0, "kind": "choice", "prompt": "Ein Kurs beginnt um diese Uhrzeit am Vormittag und dauert 80 Minuten. Wann endet er?", "hint": "Gehe fünf Minuten bis neun Uhr und rechne dann weiter.", "hintTr": "Dokuza kadar beş dakika ilerle ve devam et.", "explanation": "Nach fünf Minuten bleiben 75 Minuten übrig. Das ergibt 10 Uhr 15.", "visual": "clock:8:55", "options": ["9 Uhr 15", "10 Uhr 15", "10 Uhr 35"], "answer": "10 Uhr 15"},
+    {"sourceTask": 2, "kind": "number", "prompt": "Wie viele Milliliter sind das zusammen?", "hint": "Ein halber Liter sind 500 Milliliter.", "hintTr": "Yarım litre 500 mililitredir.", "explanation": "1 000 und 750 und 500 sind 2 250 Milliliter.", "cards": ["1 Liter", "750 ml", "0,5 Liter"], "answer": "2250"}
+  ],
+  "M4.08": [
+    {"sourceTask": 0, "kind": "choice", "prompt": "Welche Fläche liegt nach dem Falten dem obersten Quadrat gegenüber?", "hint": "Stelle dir den langen Streifen als Seitenwände vor.", "hintTr": "Uzun şeridi yan yüzler olarak düşün.", "explanation": "Die beiden Quadrate über und unter dem Streifen werden Deckel und Boden.", "visual": "net", "options": ["das unterste Quadrat", "das Quadrat ganz links", "das Quadrat ganz rechts"], "answer": "das unterste Quadrat"},
+    {"sourceTask": 1, "kind": "choice", "prompt": "Der Würfel kippt nach vorne. Rot kommt nach vorne. Welche Farbe kommt nach oben?", "hint": "Denke an die Fläche gegenüber der grünen Seite.", "hintTr": "Yeşil yüzün karşısındaki yüzü düşün.", "explanation": "Die Rückseite kippt nach oben. Diese Fläche ist gelb.", "answer": "gelb", "cards": ["Oben · rot", "Unten · blau", "Vorne · grün", "Hinten · gelb"], "options": ["blau", "gelb", "grün"]}
+  ],
+  "M4.09": [
+    {"sourceTask": 1, "kind": "number", "prompt": "Aus dem Rechteck werden an einer Ecke zwei Reihen mit je drei Feldern entfernt. Wie viele Felder bleiben?", "hint": "Berechne zuerst das vollständige Rechteck.", "hintTr": "Önce tam dikdörtgendeki kareleri hesapla.", "explanation": "Von 40 Feldern gehen sechs weg. Es bleiben 34.", "visual": "grid:8:5", "answer": "34"},
+    {"sourceTask": 2, "kind": "number", "prompt": "Eine Kästchenseite ist drei Meter lang. Wie viele Meter Zaun braucht man für den äußeren Rand?", "hint": "Zähle die Kästchenseiten am Rand, dann verdreifache.", "hintTr": "Çevredeki kenarları say ve üçle çarp.", "explanation": "Zweimal sieben und zweimal vier sind 22 Seiten. 22 mal drei ergibt 66 Meter.", "visual": "grid:7:4", "answer": "66"}
+  ],
+  "M4.10": [
+    {"sourceTask": 0, "kind": "number", "prompt": "Verdopple jede Seitenlänge des Rechtecks. Wie viele Kästchen hat das vergrößerte Rechteck?", "hint": "Verdopple die Anzahl der Reihen und der Spalten.", "hintTr": "Hem sıra hem sütun sayısını ikiye katla.", "explanation": "Acht Spalten mit je sechs Feldern ergeben 48 Kästchen.", "visual": "grid:4:3", "answer": "48"},
+    {"sourceTask": 1, "kind": "number", "prompt": "Wie viele Meter entsprechen sieben Zentimetern auf dem Plan?", "hint": "Bestimme zuerst die Entfernung für einen Zentimeter.", "hintTr": "Önce bir santimetrenin karşılığını bul.", "explanation": "Ein Zentimeter steht für fünf Meter. Siebenmal fünf sind 35 Meter.", "cards": ["2 cm auf dem Plan", "10 m in der Natur", "7 cm auf dem Plan"], "answer": "35"}
+  ]
+}

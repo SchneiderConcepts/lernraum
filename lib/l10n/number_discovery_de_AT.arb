@@ -1,0 +1,222 @@
+{
+  "@@locale": "de_AT",
+  "NumberDiscovery_open": "Zahlen entdecken",
+  "NumberDiscovery_chooseStation": "Was möchtest du ausprobieren?",
+  "NumberDiscovery_table": "Hundertertafel",
+  "NumberDiscovery_line": "Zahlenstrahl von 0 bis 100",
+  "NumberDiscovery_neighbors": "Nachbarzehner",
+  "NumberDiscovery_house": "Zahlenhaus",
+  "NumberDiscovery_strategies": "Rechenstrategien",
+  "NumberDiscovery_everyday": "Mathe im Alltag",
+  "NumberDiscovery_stories": "Sachaufgaben",
+  "NumberDiscovery_tablePrompt": "Tippe auf ein Feld oder gib deine eigene Zahl von 1 bis 100 ein.",
+  "NumberDiscovery_tableScroll": "Wische seitlich, um die ganze Tafel zu sehen.",
+  "NumberDiscovery_tableNumber": "Deine Zahl",
+  "NumberDiscovery_chosen": "Gewählt: {number}",
+  "@NumberDiscovery_chosen": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "NumberDiscovery_showNumber": "Zahl anzeigen",
+  "NumberDiscovery_beforeTen": "Zehner davor: {number}",
+  "@NumberDiscovery_beforeTen": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "NumberDiscovery_afterTen": "Zehner danach: {number}",
+  "@NumberDiscovery_afterTen": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "NumberDiscovery_neighborsPrompt": "Welcher volle Zehner kommt vor {number}? Welcher kommt danach?",
+  "@NumberDiscovery_neighborsPrompt": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "NumberDiscovery_previous": "Zehner davor",
+  "NumberDiscovery_next": "Zehner danach",
+  "NumberDiscovery_linePrompt": "Wo liegt {number}? Tippe auf den Zahlenstrahl oder zieh die Markierung an die passende Stelle.",
+  "@NumberDiscovery_linePrompt": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "NumberDiscovery_stepLeft": "Einen Schritt zurück",
+  "NumberDiscovery_stepRight": "Einen Schritt weiter",
+  "NumberDiscovery_range": "Gib eine Zahl von {minimum} bis {maximum} ein.",
+  "@NumberDiscovery_range": {
+    "placeholders": {
+      "minimum": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
+    }
+  },
+  "NumberDiscovery_check": "Prüfen",
+  "NumberDiscovery_match": "Das passt.",
+  "NumberDiscovery_retry": "Magst du es noch einmal probieren?",
+  "NumberDiscovery_another": "Andere Aufgabe",
+  "NumberDiscovery_firstPart": "Erster Teil",
+  "NumberDiscovery_showPair": "Paar anzeigen",
+  "NumberDiscovery_roof": "Dachzahl",
+  "NumberDiscovery_housePrompt": "Wähle die Dachzahl. Tippe auf ein Paar und schau, welche zwei Zahlen zusammen ins Haus passen.",
+  "NumberDiscovery_pairs": "Dachzahl {total}: {count} Paare mit beiden Reihenfolgen.",
+  "@NumberDiscovery_pairs": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "NumberDiscovery_previousPairs": "Vorige Paare",
+  "NumberDiscovery_nextPairs": "Weitere Paare",
+  "NumberDiscovery_chooseStrategy": "Rechenidee",
+  "NumberDiscovery_friends": "Verliebte Zahlen",
+  "NumberDiscovery_magic": "Magische Zahlen",
+  "NumberDiscovery_magicTarget": "Magische {number}",
+  "@NumberDiscovery_magicTarget": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "NumberDiscovery_doubleNumber": "Verdoppeln",
+  "NumberDiscovery_missing": "Zahl einsetzen",
+  "NumberDiscovery_inverse": "Rechnung umkehren",
+  "NumberDiscovery_answer": "Deine Antwort",
+  "NumberDiscovery_showMaterial": "Legematerial ansehen",
+  "NumberDiscovery_group": "Gruppe mit {number}",
+  "@NumberDiscovery_group": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "NumberDiscovery_firstWay": "Erster Lösungsweg",
+  "NumberDiscovery_secondWay": "Zweiter Lösungsweg",
+  "NumberDiscovery_showWay": "Lösungsweg ansehen",
+  "NumberDiscovery_way_addition_0": "Lege zuerst {first} mit dem Material. Ergänze bis {total}. Der neue Teil ist {second}.",
+  "@NumberDiscovery_way_addition_0": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "NumberDiscovery_way_addition_1": "Nimm vom Ganzen {total} den bekannten Teil {first} weg. Übrig bleiben {second}. So findest du den fehlenden Teil.",
+  "@NumberDiscovery_way_addition_1": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "NumberDiscovery_way_doubleNumber_0": "Lege zwei Gruppen mit je {first}. Zusammen ergeben sie {total}.",
+  "@NumberDiscovery_way_doubleNumber_0": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "NumberDiscovery_way_doubleNumber_1": "Starte bei {first} und geh noch einmal {first} weiter. Du landest bei {total}.",
+  "@NumberDiscovery_way_doubleNumber_1": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "NumberDiscovery_way_inverse_0": "Lege insgesamt {total} und nimm den Teil {second} weg. Es bleiben {first}.",
+  "@NumberDiscovery_way_inverse_0": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      },
+      "first": {
+        "type": "int"
+      }
+    }
+  },
+  "NumberDiscovery_way_inverse_1": "Denk an die Plusaufgabe: {first} plus {second} ist {total}. Beim Umkehren nimmst du den Teil {second} wieder weg. Du bist wieder bei {first}.",
+  "@NumberDiscovery_way_inverse_1": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "NumberDiscovery_optional": "Wenn du magst, probiere eine Idee mit Dingen in deiner Nähe aus.",
+  "NumberDiscovery_everyday_1_0": "Lege fünf Stifte in zwei Gruppen. Kannst du die fünf auch anders aufteilen?",
+  "NumberDiscovery_everyday_1_1": "Zähle die Sitzplätze an einem Tisch. Wie viele Plätze ergeben zwei solche Tische?",
+  "NumberDiscovery_everyday_2_0": "Lege zehn Socken vor dich. Finde passende Paare. Wie viele Paare gibt es, wenn alle zusammenpassen?",
+  "NumberDiscovery_everyday_2_1": "Schreibe die Zahlen 0, 10 und 20 auf drei Zettel. Lege sie genauso weit auseinander. Wo würde ein Zettel mit der Zahl 15 liegen?",
+  "NumberDiscovery_everyday_3_0": "Wähle ein Buch und schau auf eine Seitenzahl. Welche Seitenzahlen liegen davor und danach und sind volle Zehner?",
+  "NumberDiscovery_everyday_3_1": "Lege ein Rechteck aus vier Reihen mit je sechs kleinen Gegenständen. Kannst du mit gleich vielen Dingen ein anderes Rechteck legen?",
+  "NumberDiscovery_everyday_4_0": "Zeichne den Grundriss deines Zimmers auf kariertes Papier. Wie viele Kästchen liegen innen? Finde zwei Wege, sie zu zählen.",
+  "NumberDiscovery_everyday_4_1": "Plane eine Jause für vier Personen. Wähle eine Packung mit einer Stückzahl. Wie viele ganze Packungen würdest du brauchen, wenn jede Person drei Stück bekommt?",
+  "NumberDiscovery_story_3_0": "Für ein Klassenfrühstück legt Eda in jede von vier Schüsseln sechs Marillen. Wie viele Marillen legt sie insgesamt in die Schüsseln?",
+  "NumberDiscovery_story_3_0_way": "Vier Gruppen mit je sechs Marillen sind vier mal sechs. Das ergibt 24 Marillen.",
+  "NumberDiscovery_story_3_1": "In der Bücherei stehen 54 Bücher auf zwei Wagen. 16 Bücher werden ins Regal gestellt. Wie viele Bücher stehen danach noch auf den Wagen?",
+  "NumberDiscovery_story_3_1_way": "Zieh von 54 erst zehn und dann sechs ab. Nach zehn bleiben 44, nach weiteren sechs bleiben 38 Bücher.",
+  "NumberDiscovery_story_4_0": "Für den Schulausflug sind sechs Gruppen mit je 14 Kindern angemeldet. Am Ausflugstag fehlen sechs Kinder. Wie viele Kinder fahren mit?",
+  "NumberDiscovery_story_4_0_way": "Sechs mal 14 ergibt 84. Zieh die sechs fehlenden Kinder ab. 78 Kinder fahren mit.",
+  "NumberDiscovery_story_4_1": "Drei Freundinnen sammeln zusammen 92 Euro. Sie zahlen davon 14 Euro für Material. Den Rest teilen sie gleich auf. Wie viele Euro bekommt jede?",
+  "NumberDiscovery_story_4_1_way": "92 minus 14 ergibt 78. Teile 78 durch drei. Jede Freundin bekommt 26 Euro.",
+  "NumberDiscovery_findSelected": "Diese Zahl am Strahl suchen",
+  "NumberDiscovery_neighborsSelected": "Nachbarzehner bestimmen",
+  "NumberDiscovery_writeStory": "Eigene Sachaufgabe erfinden",
+  "NumberDiscovery_writePrompt": "Denk dir zu dieser Rechnung eine Geschichte mit einer Frage aus. Rechne nach und prüfe deinen Text selbst.",
+  "NumberDiscovery_storyDraft": "Meine Sachaufgabe",
+  "NumberDiscovery_allNumbers": "Alle Zahlen der Rechnung kommen in meiner Geschichte vor.",
+  "NumberDiscovery_matchingQuestion": "Meine Frage passt zur Rechnung.",
+  "NumberDiscovery_storyResult": "Ergebnis meiner Rechnung"
+}

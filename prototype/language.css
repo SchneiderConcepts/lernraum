@@ -1,0 +1,104 @@
+.language-readable {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin-top: .75rem;
+  min-height: 2.45rem;
+  width: fit-content;
+}
+
+.language-readable input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--workshop-accent);
+}
+
+.language-readable-text :is(p, .language-order span, .language-tiles button) {
+  font-size: 1.22rem;
+  line-height: 1.7;
+  letter-spacing: .025em;
+  word-spacing: .12em;
+}
+
+.language-exercise .language-context {
+  max-width: 62ch;
+  margin: .8rem 0;
+  white-space: pre-line;
+  background: var(--workshop-pale);
+  border-left: .2rem solid var(--workshop-accent);
+  border-radius: .2rem;
+  padding: .55rem .8rem;
+}
+
+.language-exercise h3 {
+  font-size: 1rem;
+  margin: 0 0 .45rem;
+}
+
+.language-available,
+.language-current {
+  margin: .95rem 0;
+}
+
+.language-tiles,
+.language-order {
+  margin: 0 0 .7rem;
+}
+
+.language-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  list-style: none;
+  padding: 0;
+}
+
+.language-tiles li {
+  max-width: 100%;
+}
+
+.language-tiles button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.language-order {
+  padding-left: 1.7rem;
+}
+
+.language-order li {
+  padding: .5rem;
+  padding-left: .65rem;
+  border-bottom: 1px solid var(--workshop-line);
+  overflow-wrap: anywhere;
+}
+
+.language-order-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-top: .35rem;
+}
+
+.language-order-actions .button {
+  min-width: 2.7rem;
+  padding: .35rem;
+}
+
+.language-bridge > .button,
+.number-language-offer > .button {
+  margin-top: .45rem;
+}
+
+#language-feedback:not(:empty) {
+  padding: .4rem .7rem;
+  background: var(--workshop-pale);
+  border-radius: .55rem;
+}
+
+#language-feedback:empty,
+#language-board-feedback:empty {
+  margin: 0;
+}

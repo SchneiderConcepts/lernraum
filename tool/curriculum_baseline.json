@@ -1,0 +1,43 @@
+{
+  "normalizationVersion": 1,
+  "sources": [
+    {
+      "id": "ris-annex",
+      "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10009275&Anlage=1",
+      "part": "ANL1",
+      "minimumCharacters": 30000,
+      "markers": [
+        "LEHRPLAN DER VOLKSSCHULE",
+        "Mathematik",
+        "Deutsch"
+      ],
+      "baseline": {
+        "eli": "https://ris.bka.gv.at/eli/bgbl/1963/134/ANL1/NOR40271469",
+        "sha256": "300aca8c7a01892edd598465d6b51877e5155efaabb4a9e73cd1289f23a5271b",
+        "characters": 560013
+      }
+    },
+    {
+      "id": "ris-effective",
+      "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10009275&Artikel=1&Paragraf=5",
+      "part": "A1P5",
+      "minimumCharacters": 1000,
+      "markers": [
+        "Paragraph 5",
+        "2023"
+      ],
+      "baseline": {
+        "eli": "https://ris.bka.gv.at/eli/bgbl/1963/134/A1P5/NOR40271468",
+        "sha256": "3f10dc11a15c4f6f47cb178d8b7c1d0077d6b7b31df779783b5b597696cfca40",
+        "characters": 26527
+      }
+    }
+  ],
+  "review": {
+    "catalogRevision": 1,
+    "catalogSha256": "b59baceceab2397527b4e9dac7b2abd9b6115cd6b314e882a6d849d1920065ea",
+    "status": "pending",
+    "recordedAt": "2026-12-17",
+    "scope": "Technische Erstaufnahme der RIS-Fassungen; fachliche Freigabe offen."
+  }
+}

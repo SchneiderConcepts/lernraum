@@ -1,0 +1,1430 @@
+[
+  {
+    "id": "M1.01",
+    "area": "Zahlen und Daten",
+    "title": "Zahlen legen und lesen",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Wie viele Einer sind das zusammen?",
+        "hint": "Eine lange Stange hat zehn Würfel.",
+        "explanation": "Zehn und vier ergeben 14.",
+        "visual": "blocks:14",
+        "answer": "14"
+      },
+      {
+        "kind": "order",
+        "prompt": "Beginne mit der kleinsten Zahl.",
+        "hint": "Suche zuerst die Zahl mit nur einer Ziffer.",
+        "explanation": "7 liegt vor 10. Bei 12 und 19 entscheiden die Einer.",
+        "sequence": [
+          "7",
+          "10",
+          "12",
+          "19"
+        ]
+      },
+      {
+        "kind": "work",
+        "prompt": "Lege 16 auf zwei Arten. Schreibe auch die Zahl im Bild auf.",
+        "hint": "Bilde immer Gruppen von zehn.",
+        "explanation": "16 ist auch 8 und 8. Vier Zehner und sieben Einer sind 47.",
+        "visual": "blocks:47",
+        "steps": [
+          "Lege 16 mit zehn und sechs Steinen.",
+          "Teile anders auf und zähle nach.",
+          "Lies die Stangen und Würfel im Bild. Schreibe die Zahl."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M1.02",
+    "area": "Zahlen und Daten",
+    "title": "Mit Strichen zählen",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Wie viele Kinder kamen zu Fuß?",
+        "hint": "Ein Strich steht für ein Kind.",
+        "explanation": "Die Zeile „Zu Fuß“ hat fünf Striche.",
+        "context": "Zu Fuß ⅠⅠⅠⅠⅠ • Rad ⅠⅠ • Bus ⅠⅠⅠ",
+        "answer": "5"
+      },
+      {
+        "kind": "work",
+        "prompt": "Welche Farben haben deine Stifte?",
+        "hint": "Lege gezählte Stifte zur Seite.",
+        "explanation": "Beide Anzahlen müssen gleich sein. In der längsten Strichliste findest du die häufigste Farbe.",
+        "steps": [
+          "Zeichne eine Tabelle mit je einer Zeile pro Farbe.",
+          "Mach für jeden Stift einen Strich in der passenden Zeile.",
+          "Zähle alle Striche und dann alle Stifte. Vergleiche."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M1.03",
+    "area": "Operationen",
+    "title": "Dazulegen und wegnehmen",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Zu 8 Steinen kommen 5 dazu. Wie viele sind es jetzt?",
+        "hint": "Fülle zuerst bis zehn auf.",
+        "explanation": "8 und 2 sind 10. Noch 3 dazu ergibt 13.",
+        "answer": "13"
+      },
+      {
+        "kind": "number",
+        "prompt": "15 Vögel sitzen am Dach. 7 fliegen weg. Wie viele bleiben?",
+        "hint": "Nimm erst fünf weg.",
+        "explanation": "15 weniger 5 sind 10. Nimm noch 2 weg. Es bleiben 8.",
+        "answer": "8"
+      }
+    ]
+  },
+  {
+    "id": "M1.04",
+    "area": "Operationen",
+    "title": "Zahlensprünge entdecken",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Welche Zahl fehlt bei gleich großen Sprüngen?",
+        "hint": "Wie weit ist es von 3 bis 6?",
+        "explanation": "Du springst immer um 3 weiter. Die Folge ist 3, 6, 9, 12, 15.",
+        "context": "3 • 6 • ? • 12 • 15",
+        "answer": "9"
+      },
+      {
+        "kind": "choice",
+        "prompt": "Wie geht es bei 18, 16, 14, 12 weiter?",
+        "hint": "Vergleiche zwei Nachbarzahlen.",
+        "explanation": "Jede Zahl ist um zwei kleiner als die davor.",
+        "options": [
+          "10, immer 2 zurück",
+          "14, immer 2 vor",
+          "9, immer 3 zurück"
+        ],
+        "answer": "10, immer 2 zurück"
+      }
+    ]
+  },
+  {
+    "id": "M1.05",
+    "area": "Operationen",
+    "title": "Eine Geschichte rechnen",
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welche Rechnung passt?",
+        "hint": "Werden es mehr oder weniger?",
+        "explanation": "Du gibst vier ab. Von zwölf bleiben acht.",
+        "context": "Du hast 12 Birnen. Du verschenkst 4.",
+        "options": [
+          "12 + 4",
+          "4 + 4",
+          "12 − 4"
+        ],
+        "answer": "12 − 4"
+      },
+      {
+        "kind": "work",
+        "prompt": "Erfinde eine Geschichte zu 6 + 3.",
+        "hint": "Welche Dinge sammelst du gern?",
+        "explanation": "Zum Beispiel liegen sechs Kastanien im Gras. Drei fallen dazu. Jetzt sind es neun.",
+        "steps": [
+          "Lege zuerst sechs Dinge hin.",
+          "Erzähle, wie drei dazukommen.",
+          "Stelle eine Frage und beantworte sie."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M1.06",
+    "area": "Größen",
+    "title": "Messen im Alltag",
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Was passt zu einem vollen Milchpackerl aus dem Geschäft?",
+        "hint": "Überlege, was du hineingießen kannst.",
+        "explanation": "Liter geben an, wie viel Flüssigkeit hineinpasst. Meter messen Längen, Stunden die Zeit.",
+        "options": [
+          "1 Stunde",
+          "1 Liter",
+          "1 Meter"
+        ],
+        "answer": "1 Liter"
+      },
+      {
+        "kind": "work",
+        "prompt": "Miss eine Tischkante auf zwei Arten.",
+        "hint": "Beginne an der Null des Maßbandes.",
+        "explanation": "Die Kante bleibt gleich lang. Je kürzer deine Einheit ist, desto mehr davon brauchst du.",
+        "steps": [
+          "Lege gleich lange Stifte ohne Lücken aneinander. Notiere die Anzahl.",
+          "Miss dieselbe Kante mit dem Maßband. Notiere Meter oder Zentimeter.",
+          "Vergleiche mit einer zweiten Kante."
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Wofür passt die Angabe 1 kg am besten?",
+        "hint": "Was könntest du auf eine Waage stellen?",
+        "explanation": "Kilogramm gibst du beim Wiegen an. Preise stehen in Euro und Cent.",
+        "options": [
+          "Ein Sackerl Mehl",
+          "Der Preis eines Apfels",
+          "Die Dauer einer Pause"
+        ],
+        "answer": "Ein Sackerl Mehl"
+      }
+    ]
+  },
+  {
+    "id": "M1.07",
+    "area": "Größen",
+    "title": "Uhr und Geld",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Wie viel Uhr ist es? Schreibe die Stunde als Zahl von 1 bis 12.",
+        "hint": "Der kurze Zeiger zeigt die Stunde.",
+        "explanation": "Der lange Zeiger steht auf zwölf. Es ist drei Uhr.",
+        "visual": "clock:3:00",
+        "answer": "3"
+      },
+      {
+        "kind": "work",
+        "prompt": "Lege mit zwei Stiften eine Uhr für sieben Uhr.",
+        "hint": "Bei vollen Stunden zeigt der lange Zeiger nach oben.",
+        "explanation": "Um sieben zeigt der kurze Zeiger auf 7, eine Stunde später auf 8.",
+        "steps": [
+          "Zeichne ein Zifferblatt mit den Zahlen 1 bis 12.",
+          "Lege den kurzen Stift zur Stunde und den langen zu den Minuten.",
+          "Zeige dann eine Stunde später."
+        ]
+      },
+      {
+        "kind": "number",
+        "prompt": "Du kaufst ein Heft um 3 Euro. Wie viele Euro bleiben von den Münzen übrig?",
+        "hint": "Zähle zuerst die Euro zusammen.",
+        "explanation": "2 + 1 + 1 sind 4 Euro. Nach dem Kauf bleibt 1 Euro.",
+        "visual": "coins:2:1:1",
+        "answer": "1"
+      },
+      {
+        "kind": "number",
+        "prompt": "Ein Radiergummi kostet 10 Cent. Du gibst 20 Cent. Wie viel Cent bekommst du zurück?",
+        "hint": "Ergänze von 10 bis 20.",
+        "explanation": "10 Cent und 10 Cent sind 20 Cent.",
+        "answer": "10"
+      }
+    ]
+  },
+  {
+    "id": "M1.08",
+    "area": "Ebene und Raum",
+    "title": "Wege finden",
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Was ist zwischen Schule und Teich?",
+        "hint": "Schau in die Mitte des Bildes.",
+        "explanation": "Von links nach rechts siehst du Schule, Baum und Teich.",
+        "visual": "map",
+        "options": [
+          "Die Schule",
+          "Der Teich",
+          "Der Baum"
+        ],
+        "answer": "Der Baum"
+      },
+      {
+        "kind": "work",
+        "prompt": "Führe eine Figur vom Teich zur Schule.",
+        "hint": "Wechsle die Richtung beim Rückweg.",
+        "explanation": "Du gehst nach links am Baum vorbei zur Schule. Zurück geht es nach rechts.",
+        "visual": "map",
+        "steps": [
+          "Stelle den Finger auf den Teich.",
+          "Sage, in welche Richtung du gehst und woran du vorbeikommst.",
+          "Beschreibe auch den Rückweg."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M1.09",
+    "area": "Ebene und Raum",
+    "title": "Flach oder räumlich",
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welche Figur hat genau drei Ecken?",
+        "hint": "Fahre am Rand jeder Figur entlang.",
+        "explanation": "Das Dreieck hat drei Ecken. Das Quadrat hat vier. Der Kreis hat keine.",
+        "visual": "shapes",
+        "options": [
+          "Quadrat",
+          "Dreieck",
+          "Kreis"
+        ],
+        "answer": "Dreieck"
+      },
+      {
+        "kind": "work",
+        "prompt": "Vergleiche einen Ball und einen Spielwürfel.",
+        "hint": "Taste die Oberflächen ab.",
+        "explanation": "Ein Ball ist rund. Der Würfel hat sechs ebene Flächen. Der Umriss einer Fläche ist ein Quadrat.",
+        "steps": [
+          "Probiere, was gut rollt und was du stapeln kannst.",
+          "Zeige eine flache Seite des Würfels.",
+          "Zeichne ihren Umriss nach und benenne ihn."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M1.10",
+    "area": "Ebene und Raum",
+    "title": "Ein Bild spiegeln",
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Wo fehlt die zweite Hälfte des Herzens?",
+        "hint": "Die Linie ist wie ein Spiegel.",
+        "explanation": "Jede Hälfte liegt auf einer anderen Seite der Spiegelachse.",
+        "visual": "mirror",
+        "options": [
+          "Auf der anderen Seite der Linie",
+          "Über dem Herz",
+          "Auf derselben Seite"
+        ],
+        "answer": "Auf der anderen Seite der Linie"
+      },
+      {
+        "kind": "work",
+        "prompt": "Baue ein Spiegelbild mit Klötzen.",
+        "hint": "Miss den Abstand mit dem Finger.",
+        "explanation": "Beim Spiegeln bleiben Form, Größe und der Abstand zur Linie gleich.",
+        "steps": [
+          "Lege eine Schnur als Mittellinie.",
+          "Lege zwei Klötze links daneben und zwei gleich weit rechts daneben.",
+          "Erweitere dein Muster auf beiden Seiten gleich."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M2.01",
+    "area": "Zahlen und Daten",
+    "title": "Hunderter, Zehner und Einer",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Schreibe die Zahl aus 5 Hundertern, 0 Zehnern und 6 Einern.",
+        "hint": "Halte die Zehnerstelle frei für eine Null.",
+        "explanation": "500 + 6 ergibt 506.",
+        "answer": "506"
+      },
+      {
+        "kind": "order",
+        "prompt": "Ordne von klein nach groß.",
+        "hint": "Vergleiche erst Zehner, dann Einer.",
+        "explanation": "63 und 67 haben gleich viele Zehner. Drei Einer sind weniger als sieben.",
+        "sequence": [
+          "36",
+          "63",
+          "67",
+          "76"
+        ]
+      },
+      {
+        "kind": "work",
+        "prompt": "Lege und zeichne Stellenwerte.",
+        "hint": "Zehn Striche füllen ein Hunderterfeld.",
+        "explanation": "84 ist 80 + 4. Für 243 brauchst du zwei Felder, vier Striche und drei Punkte.",
+        "steps": [
+          "Zerlege 84 in Zehner und Einer.",
+          "Zeichne für 243 je Hunderter ein Feld, je Zehner einen Strich und je Einer einen Punkt.",
+          "Lies die Zahl vor und schreibe sie daneben."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M2.02",
+    "area": "Zahlen und Daten",
+    "title": "Daten als Bild",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Um wie viel höher ist Säule B als Säule C?",
+        "hint": "Vergleiche die oberen Ränder auf der Skala.",
+        "explanation": "B zeigt fünf und C zwei. Die Differenz ist drei.",
+        "visual": "bars:3:5:2",
+        "answer": "3"
+      },
+      {
+        "kind": "number",
+        "prompt": "Jedes Bild steht für zwei Äpfel. Wie viele Äpfel hat Korb B?",
+        "hint": "Zähle je Bild zwei weiter.",
+        "explanation": "Drei Bilder stehen für sechs Äpfel.",
+        "context": "Korb A ●●   Korb B ●●●   Korb C ●",
+        "answer": "6"
+      },
+      {
+        "kind": "work",
+        "prompt": "Sammle Daten zu Büchern, Heften und Stiften.",
+        "hint": "Starte alle Balken an derselben Linie.",
+        "explanation": "Die größte Anzahl hat die höchste Säule und den längsten Balken.",
+        "steps": [
+          "Zähle jede Sorte und notiere die Anzahlen.",
+          "Zeichne Säulen auf Kästchenpapier, pro Stück ein Kästchen.",
+          "Zeichne dieselben Werte als waagrechte Balken und vergleiche."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M2.03",
+    "area": "Operationen",
+    "title": "Vier Rechenwege",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Rechne 47 + 28 im Kopf.",
+        "hint": "Addiere erst die Zehner, dann die Einer.",
+        "explanation": "47 + 20 = 67. Dann 67 + 8 = 75.",
+        "answer": "75"
+      },
+      {
+        "kind": "number",
+        "prompt": "Rechne 83 − 39.",
+        "hint": "Ziehe zuerst 40 ab und gleiche aus.",
+        "explanation": "83 − 40 = 43. Du hast eins zu viel abgezogen, daher 44.",
+        "answer": "44"
+      },
+      {
+        "kind": "number",
+        "prompt": "In sechs Reihen liegen je sieben Nüsse. Wie viele sind es?",
+        "hint": "Nutze zuerst fünf Reihen.",
+        "explanation": "5 mal 7 sind 35. Mit einer weiteren Reihe sind es 42.",
+        "answer": "42"
+      },
+      {
+        "kind": "number",
+        "prompt": "Verteile 48 Nüsse gleich auf sechs Teller. Wie viele liegen auf jedem?",
+        "hint": "Suche die passende Malrechnung.",
+        "explanation": "6 mal 8 ergibt 48. Auf jedem Teller liegen acht.",
+        "answer": "8"
+      },
+      {
+        "kind": "work",
+        "prompt": "Zeige zwei Rechenwege für 4 mal 16.",
+        "hint": "Vier gleiche Gruppen sind zweimal zwei Gruppen.",
+        "explanation": "40 + 24 und 32 + 32 ergeben beide 64.",
+        "steps": [
+          "Zerlege 16 in Zehner und Einer. Schreibe die Teilrechnungen auf.",
+          "Verdopple 16 zweimal im Kopf.",
+          "Vergleiche beide Ergebnisse."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M2.04",
+    "area": "Operationen",
+    "title": "Eine Regel finden",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Fülle die Lücke. Die Sprünge bleiben gleich.",
+        "hint": "Wie viel ziehst du jeweils ab?",
+        "explanation": "Immer sechs weniger ergibt 66, 60, 54, 48, 42.",
+        "context": "66 • 60 • ? • 48 • 42",
+        "answer": "54"
+      },
+      {
+        "kind": "work",
+        "prompt": "Denke dir eine Zahlenfolge aus.",
+        "hint": "Zeichne die Sprünge auf.",
+        "explanation": "12, 19, 26, 33 und 40 folgen immer demselben Abstand.",
+        "steps": [
+          "Starte bei 12 und gehe viermal um 7 weiter.",
+          "Lass eine Zahl weg. Erkläre jemandem die Regel.",
+          "Prüft die Lücke gemeinsam."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M2.05",
+    "area": "Operationen",
+    "title": "Bilder in Rechnungen übersetzen",
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welche Malrechnung beschreibt die drei Gruppen?",
+        "hint": "Zähle die Gruppen und die Punkte pro Gruppe.",
+        "explanation": "In drei Gruppen zu je vier sind zusammen zwölf Punkte.",
+        "context": "●●●●   ●●●●   ●●●●",
+        "options": [
+          "3 × 3",
+          "4 + 3",
+          "3 × 4"
+        ],
+        "answer": "3 × 4"
+      },
+      {
+        "kind": "work",
+        "prompt": "Decke einen Tisch für vier Personen.",
+        "hint": "Betrachte nur die Dinge, nach denen du fragst.",
+        "explanation": "Viermal zwei sind acht. Ihr braucht acht Löffel.",
+        "steps": [
+          "Lege pro Platz zwei Löffel und eine Serviette bereit.",
+          "Zeichne die vier Plätze. Stelle eine Frage zur Anzahl der Löffel.",
+          "Schreibe eine Rechnung und einen Antwortsatz."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M2.06",
+    "area": "Größen",
+    "title": "Einheiten verbinden",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Wie viele Zentimeter sind 1 m und 4 dm?",
+        "hint": "Ein Dezimeter sind zehn Zentimeter.",
+        "explanation": "100 cm + 40 cm = 140 cm.",
+        "answer": "140"
+      },
+      {
+        "kind": "number",
+        "prompt": "Wie viele dag sind ein halbes Kilogramm?",
+        "hint": "Ein Kilogramm hat 100 dag.",
+        "explanation": "Die Hälfte von 100 dag ist 50 dag.",
+        "answer": "50"
+      },
+      {
+        "kind": "number",
+        "prompt": "Du hast 2 Euro und 30 Cent. Wie viele Cent sind das?",
+        "hint": "Ein Euro besteht aus 100 Cent.",
+        "explanation": "200 Cent und 30 Cent ergeben 230 Cent.",
+        "answer": "230"
+      },
+      {
+        "kind": "work",
+        "prompt": "Miss, wie lange du für eine kleine Zeichnung brauchst.",
+        "hint": "Eine Minute hat 60 Sekunden.",
+        "explanation": "Zum Beispiel sind 1 min 15 s insgesamt 75 s. Es gibt keine Zielzeit.",
+        "steps": [
+          "Schau auf eine Uhr mit Sekundenzeiger. Zeichne ohne Eile.",
+          "Notiere Minuten und Sekunden.",
+          "Rechne alles in Sekunden um und vergleiche."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M2.07",
+    "area": "Größen",
+    "title": "Viertelstunden sehen",
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welche Zeit zeigt die Uhr am Vormittag?",
+        "hint": "Der lange Zeiger zählt die Minuten.",
+        "explanation": "Der lange Zeiger zeigt auf 3. Seit neun sind 15 Minuten vergangen.",
+        "visual": "clock:9:15",
+        "options": [
+          "3 Uhr 45",
+          "9 Uhr 15",
+          "9 Uhr 30"
+        ],
+        "answer": "9 Uhr 15"
+      },
+      {
+        "kind": "number",
+        "prompt": "Um halb elf beginnt eine Pause von 15 Minuten. Wie viele Minuten nach zehn endet sie?",
+        "hint": "Halb elf bedeutet zehn Uhr dreißig.",
+        "explanation": "30 + 15 sind 45. Die Pause endet um 10 Uhr 45.",
+        "visual": "clock:10:30",
+        "answer": "45"
+      },
+      {
+        "kind": "work",
+        "prompt": "Zeichne drei Uhrzeiten.",
+        "hint": "Teile den Kreis in vier gleiche Teile.",
+        "explanation": "Der lange Zeiger steht nacheinander bei 3, 6 und 9. Der kurze rückt Richtung 9.",
+        "steps": [
+          "Zeichne 8 Uhr 15, 8 Uhr 30 und 8 Uhr 45.",
+          "Bewege auch den kurzen Zeiger ein wenig weiter.",
+          "Vergleiche die Viertelstunden."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M2.08",
+    "area": "Ebene und Raum",
+    "title": "Formen untersuchen",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Wie viele quadratische Flächen hat ein Würfel?",
+        "hint": "Denke auch an die Unterseite.",
+        "explanation": "Oben und unten, vorne und hinten, links und rechts ergeben sechs Flächen.",
+        "answer": "6"
+      },
+      {
+        "kind": "work",
+        "prompt": "Untersuche ein Quadrat und einen Würfel.",
+        "hint": "Probiere auch Falten von Ecke zu Ecke.",
+        "explanation": "Ein Quadrat hat vier Spiegelachsen. Jede Fläche eines Würfels ist quadratisch.",
+        "steps": [
+          "Falte ein Papierquadrat so, dass sich die Hälften decken.",
+          "Finde andere Faltlinien.",
+          "Vergleiche das Papier mit einer Würfelfläche."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M2.09",
+    "area": "Ebene und Raum",
+    "title": "Genau mit dem Lineal",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Eine Strecke beginnt bei 2 cm und endet bei 9 cm. Wie lang ist sie in cm?",
+        "hint": "Zähle die Abstände zwischen den Markierungen.",
+        "explanation": "9 cm weniger 2 cm ergibt 7 cm.",
+        "answer": "7"
+      },
+      {
+        "kind": "work",
+        "prompt": "Zeichne eine 6 cm lange Strecke.",
+        "hint": "Die Null liegt oft neben dem Rand.",
+        "explanation": "Auch beim Nachmessen vom anderen Ende ist die Strecke 6 cm lang.",
+        "steps": [
+          "Markiere den Start. Lege die Null des Lineals dort an.",
+          "Markiere 6 cm und verbinde die Punkte am Lineal entlang.",
+          "Miss rückwärts zur Kontrolle."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M2.10",
+    "area": "Ebene und Raum",
+    "title": "Muster legen",
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welche Figur kommt als Nächstes?",
+        "hint": "Suche die kürzeste Gruppe, die sich wiederholt.",
+        "explanation": "Nach je zwei Dreiecken kommt ein Kreis.",
+        "context": "△ △ ○ △ △ ○ △ △ ?",
+        "options": [
+          "Kreis",
+          "Dreieck",
+          "Quadrat"
+        ],
+        "answer": "Kreis"
+      },
+      {
+        "kind": "work",
+        "prompt": "Gestalte ein Band aus Figuren.",
+        "hint": "Markiere den Anfang jeder Gruppe.",
+        "explanation": "Die Reihenfolge wiederholt sich nach drei Figuren.",
+        "visual": "shapes",
+        "steps": [
+          "Lege Quadrat, Kreis, Dreieck zweimal hintereinander.",
+          "Nimm eine Figur aus der Mitte weg. Lass die Lücke ergänzen.",
+          "Erkläre die Regel und verlängere das Band."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M3.01",
+    "area": "Zahlen und Daten",
+    "title": "Runden und ordnen",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Runde 648 auf den nächsten Zehner.",
+        "hint": "Sieh auf die Einerstelle.",
+        "explanation": "648 ist nur zwei Schritte von 650 entfernt und acht von 640.",
+        "answer": "650"
+      },
+      {
+        "kind": "order",
+        "prompt": "Beginne mit der kleinsten Zahl.",
+        "hint": "Nutze die Hunderter, dann die Zehner.",
+        "explanation": "409 und 490 haben vier Hunderter, 904 und 940 haben neun.",
+        "sequence": [
+          "409",
+          "490",
+          "904",
+          "940"
+        ]
+      },
+      {
+        "kind": "number",
+        "prompt": "Ergänze 700 + ? + 6 = 756.",
+        "hint": "Welche Ziffer steht an der Zehnerstelle?",
+        "explanation": "Fünf Zehner sind 50. 700 + 50 + 6 ergibt 756.",
+        "answer": "50"
+      }
+    ]
+  },
+  {
+    "id": "M3.02",
+    "area": "Zahlen und Daten",
+    "title": "Möglichkeiten und Zufall",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Du hast drei Kappen und zwei Schals. Wie viele Paare aus einer Kappe und einem Schal sind möglich?",
+        "hint": "Probiere zu jeder Kappe beide Schals.",
+        "explanation": "Zu jeder der drei Kappen gibt es zwei Möglichkeiten. Das macht sechs Paare.",
+        "answer": "6"
+      },
+      {
+        "kind": "choice",
+        "prompt": "Im Beutel sind vier grüne und zwei gelbe gleich große Kugeln. Was ziehst du blind eher?",
+        "hint": "Vergleiche, wie viele Kugeln zu jeder Farbe gehören.",
+        "explanation": "Grün ist wahrscheinlicher. Trotzdem kannst du Gelb ziehen.",
+        "options": [
+          "Gelb",
+          "Beide Farben gleich oft zu erwarten",
+          "Grün"
+        ],
+        "answer": "Grün"
+      },
+      {
+        "kind": "work",
+        "prompt": "Zeichne alle Möglichkeiten für ein Jausenbrot.",
+        "hint": "Gehe Zeile für Zeile vor.",
+        "explanation": "Zwei Sorten Brot mit je drei möglichen Belägen ergeben sechs Möglichkeiten.",
+        "steps": [
+          "Wähle helles oder dunkles Brot und dazu Käse, Gurke oder Ei.",
+          "Zeichne eine Tabelle mit beiden Brotsorten und den drei Belägen.",
+          "Prüfe, ob jede Kombination genau einmal vorkommt."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M3.03",
+    "area": "Operationen",
+    "title": "Geschickt rechnen und schätzen",
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Runde beide Zahlen auf Hunderter. Welcher Überschlag passt zu 384 + 212?",
+        "hint": "Entscheide für jede Zahl einzeln.",
+        "explanation": "384 liegt näher bei 400, 212 näher bei 200. Zusammen etwa 600.",
+        "options": [
+          "400 + 300",
+          "400 + 200",
+          "300 + 300"
+        ],
+        "answer": "400 + 200"
+      },
+      {
+        "kind": "number",
+        "prompt": "Rechne 604 − 198 durch Ausgleichen.",
+        "hint": "Ziehe erst 200 ab.",
+        "explanation": "604 − 200 = 404. Dann gibst du 2 zurück.",
+        "answer": "406"
+      },
+      {
+        "kind": "number",
+        "prompt": "Wie viel ist 7 mal 43?",
+        "hint": "Rechne mit 40 und 3 getrennt.",
+        "explanation": "280 + 21 ergibt 301.",
+        "answer": "301"
+      },
+      {
+        "kind": "work",
+        "prompt": "Teile 156 durch 3 und prüfe deinen Weg.",
+        "hint": "Versuche 150 und einen Rest.",
+        "explanation": "150 geteilt durch 3 ist 50. 6 geteilt durch 3 ist 2. Zusammen 52, denn 52 mal 3 ist 156.",
+        "steps": [
+          "Zerlege 156 in zwei durch 3 teilbare Zahlen.",
+          "Schreibe die beiden Divisionen auf. Addiere die Ergebnisse.",
+          "Multipliziere zur Probe mit 3."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M3.04",
+    "area": "Operationen",
+    "title": "Schriftlich rechnen",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Schreibe 378 + 465 untereinander und addiere.",
+        "hint": "Notiere den Übertrag bei den Zehnern und Hundertern.",
+        "explanation": "8 + 5 = 13. Mit Übertrag ergeben die Zehner 14 und die Hunderter 8. Das ergibt 843.",
+        "answer": "843"
+      },
+      {
+        "kind": "number",
+        "prompt": "Rechne 702 − 458 schriftlich.",
+        "hint": "Tausche einen Hunderter in Zehner und einen davon in Einer.",
+        "explanation": "12 − 8 = 4, 9 − 5 = 4 und 6 − 4 = 2. Zur Probe 244 + 458 = 702.",
+        "answer": "244"
+      },
+      {
+        "kind": "number",
+        "prompt": "Berechne 136 mal 6 schriftlich.",
+        "hint": "Beginne bei den Einern. Merke dir die Überträge.",
+        "explanation": "6 mal 6 ergibt 36. 6 mal 3 plus 3 ergibt 21. 6 mal 1 plus 2 ergibt 8. Das Ergebnis ist 816.",
+        "answer": "816"
+      },
+      {
+        "kind": "number",
+        "prompt": "Rechne 864 geteilt durch 4 schriftlich.",
+        "hint": "Beginne links und hole die nächste Ziffer herunter.",
+        "explanation": "8 durch 4 ergibt 2. 6 durch 4 ergibt 1 mit Rest 2. 24 durch 4 ergibt 6. Probe mit 216 mal 4.",
+        "answer": "216"
+      }
+    ]
+  },
+  {
+    "id": "M3.05",
+    "area": "Operationen",
+    "title": "Was wird gesucht?",
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welche Rechnung zeigt die freien Plätze?",
+        "hint": "Berechne zuerst alle Plätze.",
+        "explanation": "Die sechs Reihen bieten 144 Plätze. 98 sind belegt. 46 sind noch frei.",
+        "context": "Ein Saal hat sechs Reihen mit je 24 Plätzen. 98 Personen sitzen schon.",
+        "options": [
+          "6 × 24 − 98",
+          "6 + 24 + 98",
+          "98 − 24"
+        ],
+        "answer": "6 × 24 − 98"
+      },
+      {
+        "kind": "number",
+        "prompt": "Eine Klasse sammelt 85 Dosen am Montag und doppelt so viele am Dienstag. Wie viele sind es zusammen?",
+        "hint": "Ermittle die Menge für Dienstag. Addiere dann beide Tage.",
+        "explanation": "85 + 170 = 255 Dosen.",
+        "answer": "255"
+      },
+      {
+        "kind": "work",
+        "prompt": "Plane einen Ausflug für 27 Kinder und 3 Erwachsene.",
+        "hint": "Jede Person braucht einen Platz.",
+        "explanation": "30 Personen brauchen vier Boote. Drei Boote hätten nur 24 Plätze.",
+        "steps": [
+          "In ein Boot passen 8 Personen. Zeichne einen Sitzplan.",
+          "Bestimme die kleinste nötige Anzahl an Booten.",
+          "Erkläre, was mit einem Rest passiert."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M3.06",
+    "area": "Größen",
+    "title": "Längen, Gewichte und Flüssigkeiten",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Wie viele Meter sind 2 km und 75 m?",
+        "hint": "Ein Kilometer sind 1 000 Meter.",
+        "explanation": "2 000 m + 75 m = 2 075 m.",
+        "answer": "2075"
+      },
+      {
+        "kind": "number",
+        "prompt": "Wie viele Gramm sind 1 kg und 7 dag?",
+        "hint": "Ein Dekagramm hat zehn Gramm.",
+        "explanation": "1 000 g und 70 g sind 1 070 g.",
+        "answer": "1070"
+      },
+      {
+        "kind": "number",
+        "prompt": "In einer Flasche ist ein Liter Wasser. Du gießt 250 ml aus. Wie viele ml bleiben?",
+        "hint": "Schreibe zuerst alles in Millilitern.",
+        "explanation": "1 000 ml − 250 ml ergibt 750 ml.",
+        "answer": "750"
+      },
+      {
+        "kind": "choice",
+        "prompt": "Welche Masse passt am ehesten zu einem kleinen Auto?",
+        "hint": "Vergleiche mit einem Kilogramm Mehl.",
+        "explanation": "Eine Tonne entspricht 1 000 Kilogramm.",
+        "options": [
+          "1 kg",
+          "1 dag",
+          "1 t"
+        ],
+        "answer": "1 t"
+      },
+      {
+        "kind": "work",
+        "prompt": "Schätze und miss die Länge eines Radiergummis.",
+        "hint": "Zehn Abstände von je einem Millimeter ergeben einen Zentimeter.",
+        "explanation": "Zum Beispiel sind 43 mm gleich 4 cm und 3 mm. Vergleiche mit deiner Schätzung.",
+        "steps": [
+          "Schätze zuerst in Zentimetern.",
+          "Miss mit dem Lineal auf Millimeter genau.",
+          "Schreibe die Länge einmal in mm und einmal in cm und mm."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M3.07",
+    "area": "Größen",
+    "title": "Minutengenau",
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Wie spät ist es am Vormittag?",
+        "hint": "Jede große Zahl auf dem Zifferblatt steht für fünf Minuten.",
+        "explanation": "Der lange Zeiger zeigt auf die Fünf. Fünfmal fünf sind 25 Minuten.",
+        "visual": "clock:8:25",
+        "options": [
+          "8 Uhr 05",
+          "8 Uhr 25",
+          "5 Uhr 40"
+        ],
+        "answer": "8 Uhr 25"
+      },
+      {
+        "kind": "number",
+        "prompt": "Die Fahrt beginnt um 8 Uhr 25 und dauert 22 Minuten. Wie viele Minuten nach acht kommst du an?",
+        "hint": "Addiere die Minuten zur Abfahrtszeit.",
+        "explanation": "25 + 22 ergibt 47. Die Ankunft ist um 8 Uhr 47.",
+        "answer": "47"
+      },
+      {
+        "kind": "work",
+        "prompt": "Zeichne 14 Uhr 37 auf einem Zifferblatt.",
+        "hint": "37 Minuten sind zwei Striche nach der Sieben.",
+        "explanation": "Der kurze Zeiger ist schon mehr als halb von der Zwei zur Drei gewandert.",
+        "steps": [
+          "Markiere zuerst die Stunden und Minuten.",
+          "Setze den langen Zeiger und dann den kurzen.",
+          "Erkläre die Stellung der Zeiger."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M3.08",
+    "area": "Ebene und Raum",
+    "title": "Körper vergleichen",
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Was haben ein Spielwürfel und eine quaderförmige Schuhschachtel gemeinsam?",
+        "hint": "Zähle zuerst oben, dann unten.",
+        "explanation": "Vier Ecken oben und vier unten ergeben acht. Die Kanten einer länglichen Schachtel sind verschieden lang.",
+        "options": [
+          "Beide haben acht Ecken.",
+          "Alle Kanten sind gleich lang.",
+          "Beide haben nur quadratische Flächen."
+        ],
+        "answer": "Beide haben acht Ecken."
+      },
+      {
+        "kind": "work",
+        "prompt": "Baue einen symmetrischen Turm aus Würfeln.",
+        "hint": "Prüfe Höhe und Abstand zur Linie.",
+        "explanation": "Jeder Würfel links braucht rechts einen Partner in gleicher Höhe mit gleichem Abstand zur Linie.",
+        "steps": [
+          "Zeichne eine Linie auf Papier und stelle links einen kleinen Turm auf.",
+          "Baue sein Spiegelbild rechts nach.",
+          "Vergleiche die Ansicht von vorne und von oben."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M3.09",
+    "area": "Ebene und Raum",
+    "title": "Mit dem Geodreieck",
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Zwei Strecken treffen einander im rechten Winkel. Wie liegen sie zueinander?",
+        "hint": "Denke an die Ecke eines Blatts Papier.",
+        "explanation": "Senkrechte Strecken bilden einen Winkel von 90 Grad. Parallele Geraden treffen sich nie.",
+        "options": [
+          "Parallel",
+          "Auf derselben Geraden",
+          "Senkrecht"
+        ],
+        "answer": "Senkrecht"
+      },
+      {
+        "kind": "work",
+        "prompt": "Zeichne ein Rechteck und ein Quadrat mit dem Geodreieck.",
+        "hint": "Nutze die Mittellinie des Geodreiecks für rechte Winkel.",
+        "explanation": "Beide Figuren haben vier rechte Winkel. Gegenüberliegende Seiten sind parallel. Beim Quadrat sind alle Seiten gleich lang.",
+        "steps": [
+          "Beginne mit einer Strecke von 6 cm. Zeichne an beiden Enden rechte Winkel.",
+          "Trage auf derselben Seite jeweils 3 cm ab und verbinde die Endpunkte.",
+          "Zeichne ebenso ein Quadrat mit 4 cm Seitenlänge. Prüfe, welche Seiten parallel sind."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M3.10",
+    "area": "Ebene und Raum",
+    "title": "Einmal rundherum",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Jede Kästchenseite ist 1 cm lang. Wie viele cm misst der Rand des ganzen Rechtecks?",
+        "hint": "Gehe nur außen herum und zähle alle vier Seiten.",
+        "explanation": "4 + 3 + 4 + 3 ergibt 14 cm.",
+        "visual": "grid:4:3",
+        "answer": "14"
+      },
+      {
+        "kind": "number",
+        "prompt": "Ein quadratisches Beet hat 7 m Seitenlänge. Wie viele Meter Zaun braucht es rundherum?",
+        "hint": "Das Quadrat hat vier gleich lange Seiten.",
+        "explanation": "4 mal 7 m ergeben 28 m.",
+        "answer": "28"
+      },
+      {
+        "kind": "work",
+        "prompt": "Schätze den Umfang eines Hefts.",
+        "hint": "Markiere den Start mit einem Finger.",
+        "explanation": "Bei 21 cm und 30 cm erhältst du 102 cm. Dein Heft kann andere Maße haben.",
+        "steps": [
+          "Schätze, wie viele Zentimeter rundherum nötig sind.",
+          "Miss Länge und Breite. Schreibe beide zweimal auf.",
+          "Addiere und vergleiche mit deiner Schätzung."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M4.01",
+    "area": "Zahlen und Daten",
+    "title": "Bis zu einer Million",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Schreibe vierhundertsechstausendneun als Zahl ohne Zwischenräume.",
+        "hint": "Setze die Tausendergruppe und die letzten drei Stellen getrennt zusammen.",
+        "explanation": "406 Tausender und neun Einer ergeben 406 009.",
+        "answer": "406009"
+      },
+      {
+        "kind": "order",
+        "prompt": "Ordne aufsteigend.",
+        "hint": "Vergleiche zuerst die Stellenanzahl.",
+        "explanation": "Unter den sechsstelligen Zahlen liegen 100 009 und 100 090 dicht beieinander. Neun Einer sind weniger als neun Zehner.",
+        "sequence": [
+          "99 999",
+          "100 009",
+          "100 090",
+          "900 010",
+          "1 000 000"
+        ]
+      },
+      {
+        "kind": "number",
+        "prompt": "Runde 675 480 auf volle Tausender.",
+        "hint": "Vergleiche den Rest mit 500.",
+        "explanation": "480 liegt unter 500. Der nähere Tausender ist 675 000.",
+        "answer": "675000"
+      },
+      {
+        "kind": "work",
+        "prompt": "Zeichne eine Stellenwerttabelle für 703 052.",
+        "hint": "Eine Null hält den Platz für eine unbesetzte Stelle.",
+        "explanation": "700 000 + 3 000 + 50 + 2 ergibt 703 052.",
+        "steps": [
+          "Lege Spalten für Hunderttausender bis Einer an.",
+          "Trage alle Ziffern ein und lies die Zahl vor.",
+          "Schreibe sie als Summe der Stellenwerte."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M4.02",
+    "area": "Zahlen und Daten",
+    "title": "Bruchteile sehen und vergleichen",
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welcher Bruch beschreibt den farbigen Anteil?",
+        "hint": "Zähle zuerst alle gleich großen Teile. Zähle dann die farbigen.",
+        "explanation": "Drei von acht gleich großen Stücken sind drei Achtel.",
+        "visual": "fraction:3:8",
+        "options": [
+          "5/8",
+          "3/8",
+          "3/4"
+        ],
+        "answer": "3/8"
+      },
+      {
+        "kind": "order",
+        "prompt": "Ordne vom kleinsten zum größten Anteil desselben Kuchens.",
+        "hint": "Stelle dir alles in Achteln vor.",
+        "explanation": "Ein, zwei, drei, vier und sechs Achtel bilden diese Reihenfolge.",
+        "sequence": [
+          "1/8",
+          "1/4",
+          "3/8",
+          "1/2",
+          "3/4"
+        ]
+      },
+      {
+        "kind": "number",
+        "prompt": "Wie viele Murmeln sind drei Viertel von 24 Murmeln?",
+        "hint": "Teile zuerst durch vier, nimm dann drei Teile.",
+        "explanation": "Ein Viertel von 24 sind 6. Drei Viertel sind 18.",
+        "answer": "18"
+      },
+      {
+        "kind": "work",
+        "prompt": "Zerlege eine Hälfte auf zwei Arten.",
+        "hint": "Zwei Achtel entsprechen einem Viertel.",
+        "explanation": "Eine Hälfte ist 4/8. Du kannst 1/8 + 3/8 oder 1/4 + 1/4 legen.",
+        "visual": "fraction:1:2",
+        "steps": [
+          "Falte einen Papierstreifen in acht gleiche Teile.",
+          "Färbe die Hälfte. Schreibe den Bruch in Achteln.",
+          "Zeige zwei Summen für dieselbe Hälfte und lies sie vor."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M4.03",
+    "area": "Zahlen und Daten",
+    "title": "Was geschieht beim Ziehen?",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Die Buchstaben stehen für die gezogenen Farben. Wie oft kam B vor?",
+        "hint": "Mach für jedes B einen Strich.",
+        "explanation": "B kam sechsmal, R viermal vor. Sechs ist die absolute Häufigkeit von B.",
+        "context": "B R B B R R B R B B",
+        "answer": "6"
+      },
+      {
+        "kind": "work",
+        "prompt": "Untersuche einen Beutel mit drei blauen und einer roten Kugel.",
+        "hint": "Mische vor jeder Ziehung neu.",
+        "explanation": "Blau ist bei jeder Ziehung wahrscheinlicher. In einer kurzen Reihe muss Blau trotzdem nicht häufiger kommen. Zusammen ergeben die Häufigkeiten die Zahl deiner Ziehungen.",
+        "steps": [
+          "Verwende gleich große Kugeln. Vermute, welche Farbe häufiger kommt.",
+          "Ziehe blind, notiere die Farbe und lege die Kugel zurück. Ziehe auf diese Weise insgesamt 20-mal.",
+          "Vergleiche die absoluten Häufigkeiten in einer Tabelle mit deiner Vermutung."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M4.04",
+    "area": "Operationen",
+    "title": "Große Rechnungen prüfen",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Rechne 287 465 + 196 807 schriftlich.",
+        "hint": "Ordne die Stellen und notiere jeden Übertrag.",
+        "explanation": "287 465 + 200 000 − 3 193 ergibt zur Kontrolle 484 272.",
+        "answer": "484272"
+      },
+      {
+        "kind": "number",
+        "prompt": "Rechne 500 000 − 78 946 schriftlich.",
+        "hint": "Achte besonders auf die Nullen. Prüfe durch Addition.",
+        "explanation": "421 054 + 78 946 ergibt 500 000.",
+        "answer": "421054"
+      },
+      {
+        "kind": "number",
+        "prompt": "Rechne 12 406 mal 7 schriftlich.",
+        "hint": "Übertrage auch über die Null hinweg.",
+        "explanation": "12 000 mal 7 sind 84 000. Dazu kommen 2 842. Das ergibt 86 842.",
+        "answer": "86842"
+      },
+      {
+        "kind": "number",
+        "prompt": "Berechne 3 204 mal 23 schriftlich.",
+        "hint": "Schreibe die Teilprodukte für 20 und 3 auf.",
+        "explanation": "64 080 + 9 612 ergibt 73 692.",
+        "answer": "73692"
+      },
+      {
+        "kind": "number",
+        "prompt": "Dividiere 84 672 schriftlich durch 8.",
+        "hint": "Vergiss die Null im Ergebnis nicht.",
+        "explanation": "10 584 mal 8 ergibt 84 672.",
+        "answer": "10584"
+      },
+      {
+        "kind": "number",
+        "prompt": "Rechne 32 832 geteilt durch 24 schriftlich.",
+        "hint": "Notiere Vielfache von 24 am Rand.",
+        "explanation": "1 368 mal 20 sind 27 360, dazu 5 472. Die Probe ergibt 32 832.",
+        "answer": "1368"
+      },
+      {
+        "kind": "choice",
+        "prompt": "Welcher Überschlag passt zu 4 985 mal 19 am besten?",
+        "hint": "Runde beide Faktoren auf einfache Zahlen.",
+        "explanation": "5 000 mal 20 ergibt 100 000. Das genaue Ergebnis liegt etwas darunter.",
+        "options": [
+          "5 000 × 20",
+          "500 × 20",
+          "5 000 × 10"
+        ],
+        "answer": "5 000 × 20"
+      }
+    ]
+  },
+  {
+    "id": "M4.05",
+    "area": "Operationen",
+    "title": "Gleich viel pro Stück",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Drei gleiche Hefte kosten zusammen 6 Euro. Wie viele Euro kosten acht Hefte bei gleichem Stückpreis?",
+        "hint": "Berechne zuerst den Preis für ein Heft.",
+        "explanation": "6 durch 3 ergibt 2 Euro je Heft. Acht Hefte kosten 16 Euro.",
+        "answer": "16"
+      },
+      {
+        "kind": "choice",
+        "prompt": "Welche Preise für 1, 2 und 4 Stück sind direkt proportional?",
+        "hint": "Bei doppelter Menge verdoppelt sich auch der Preis.",
+        "explanation": "In der passenden Reihe kostet jedes Stück gleich viel, nämlich 3 Euro.",
+        "options": [
+          "3 €, 5 €, 7 €",
+          "3 €, 6 €, 9 €",
+          "3 €, 6 €, 12 €"
+        ],
+        "answer": "3 €, 6 €, 12 €"
+      },
+      {
+        "kind": "work",
+        "prompt": "Plane Saft für ein Fest.",
+        "hint": "Nutze gleich große Vierergruppen.",
+        "explanation": "Die Tabelle enthält 1, 2, 3 und 5 Liter. Für 20 Personen kannst du die Mengen für 8 und 12 addieren.",
+        "steps": [
+          "Für vier Personen brauchst du 1 Liter Saft. Erstelle eine Tabelle für 4, 8, 12 und 20 Personen.",
+          "Ergänze die Mengen bei gleichem Verbrauch pro Person.",
+          "Erkläre, wie du von 8 auf 20 Personen kommst."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M4.06",
+    "area": "Größen",
+    "title": "Von Millimetern bis zu Landflächen",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Wie viele cm² sind 3 dm² und 25 cm²?",
+        "hint": "In ein Quadrat mit 1 dm Seitenlänge passen zehn Reihen zu zehn Quadratzentimetern.",
+        "explanation": "3 mal 100 cm² und 25 cm² ergeben 325 cm².",
+        "answer": "325"
+      },
+      {
+        "kind": "number",
+        "prompt": "Wie viele m² sind 2 ha und 3 a?",
+        "hint": "Ein Hektar hat 100 Ar. Ein Ar hat 100 Quadratmeter.",
+        "explanation": "20 000 m² + 300 m² = 20 300 m².",
+        "answer": "20300"
+      },
+      {
+        "kind": "number",
+        "prompt": "Wie viele Hektar hat ein Quadratkilometer?",
+        "hint": "Ein Quadratkilometer hat eine Million Quadratmeter, ein Hektar zehntausend.",
+        "explanation": "1 000 000 geteilt durch 10 000 ergibt 100.",
+        "answer": "100"
+      },
+      {
+        "kind": "work",
+        "prompt": "Schätze und miss die Fläche eines rechteckigen Etiketts.",
+        "hint": "Ein Quadratzentimeter hat hundert Quadratmillimeter.",
+        "explanation": "Bei 35 mm und 20 mm sind das 700 mm² oder 7 cm². Dein Etikett kann anders sein.",
+        "steps": [
+          "Schätze die Fläche in Quadratzentimetern.",
+          "Miss die Seiten in mm. Multipliziere die beiden Maßzahlen.",
+          "Gib volle cm² und übrige mm² an. Prüfe deine Schätzung."
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Welche Einheit passt für den Boden eines Klassenzimmers am besten?",
+        "hint": "Denke an Quadrate mit einem Meter Seitenlänge.",
+        "explanation": "Mit einigen Dutzend Quadratmetern lässt sich ein Klassenraum gut beschreiben.",
+        "options": [
+          "mm²",
+          "m²",
+          "km²"
+        ],
+        "answer": "m²"
+      }
+    ]
+  },
+  {
+    "id": "M4.07",
+    "area": "Größen",
+    "title": "Zeitspannen berechnen",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Der Zug fährt um 9 Uhr 48 ab und kommt um 11 Uhr 13 an. Wie viele Minuten fährt er?",
+        "hint": "Rechne über 10 Uhr und 11 Uhr.",
+        "explanation": "12 + 60 + 13 ergibt 85 Minuten.",
+        "answer": "85"
+      },
+      {
+        "kind": "choice",
+        "prompt": "Die Vorstellung dauert 95 Minuten und beginnt um 17 Uhr 40. Wann endet sie?",
+        "hint": "Teile 95 Minuten in eine Stunde und die restlichen Minuten.",
+        "explanation": "Nach einer Stunde ist es 18 Uhr 40. Weitere 35 Minuten führen zu 19 Uhr 15.",
+        "options": [
+          "19 Uhr 15",
+          "18 Uhr 35",
+          "19 Uhr 05"
+        ],
+        "answer": "19 Uhr 15"
+      },
+      {
+        "kind": "number",
+        "prompt": "Vier Flaschen fassen je 750 ml. Wie viele ganze Liter sind das insgesamt?",
+        "hint": "Zuerst multiplizieren, dann umrechnen.",
+        "explanation": "4 mal 750 ml sind 3 000 ml und damit 3 Liter.",
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "id": "M4.08",
+    "area": "Ebene und Raum",
+    "title": "Vom Netz zum Körper",
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welcher Körper entsteht beim Falten dieses Netzes?",
+        "hint": "Betrachte die Form und Anzahl der Flächen.",
+        "explanation": "Sechs gleich große Quadrate treffen sich beim Falten zu einem Würfel.",
+        "visual": "net",
+        "options": [
+          "Pyramide",
+          "Kegel",
+          "Würfel"
+        ],
+        "answer": "Würfel"
+      },
+      {
+        "kind": "work",
+        "prompt": "Prüfe, welche Flächen einander gegenüberliegen.",
+        "hint": "Beim Falten werden gemeinsame Kanten zu Scharnieren.",
+        "explanation": "Gegenüberliegende Flächen teilen am fertigen Würfel keine Kante. Es gibt drei Paare.",
+        "visual": "net",
+        "steps": [
+          "Zeichne das Netz auf kariertes Papier. Markiere jedes Quadrat anders.",
+          "Vermute, welche Flächen einander gegenüberliegen. Schneide das Netz aus und falte es.",
+          "Prüfe deine Vermutung. Zeichne ein weiteres mögliches Netz."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M4.09",
+    "area": "Ebene und Raum",
+    "title": "Fläche und Rand unterscheiden",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Ein Kästchen ist 1 cm² groß. Wie groß ist das ganze Rechteck in cm²?",
+        "hint": "Zähle die Kästchen in einer Reihe und die Reihen.",
+        "explanation": "Drei Reihen mit je vier Kästchen ergeben 12 cm².",
+        "visual": "grid:4:3",
+        "answer": "12"
+      },
+      {
+        "kind": "number",
+        "prompt": "Aus einer Ecke eines Rechtecks mit 6 cm Länge und 4 cm Breite schneidest du ein Quadrat mit 2 cm Seitenlänge. Wie viele cm² bleiben?",
+        "hint": "Ziehe die Fläche des kleinen Quadrats ab.",
+        "explanation": "6 mal 4 sind 24. Das Quadrat hat 4 cm². Die L-Form hat noch 20 cm².",
+        "answer": "20"
+      },
+      {
+        "kind": "work",
+        "prompt": "Zeichne die L-Form und bestimme ihren Umfang.",
+        "hint": "Die Aussparung entfernt zwei Strecken und bringt zwei neue hinzu.",
+        "explanation": "6 + 2 + 2 + 2 + 4 + 4 ergibt 20 cm. Der Umfang bleibt in diesem Beispiel gleich.",
+        "steps": [
+          "Zeichne ein Rechteck mit 6 cm und 4 cm Seitenlänge. Entferne oben rechts ein Quadrat mit 2 cm Seitenlänge.",
+          "Schätze die Länge des neuen Randes. Markiere alle sechs Randstrecken.",
+          "Addiere sie und vergleiche mit dem Umfang des Rechtecks."
+        ]
+      },
+      {
+        "kind": "number",
+        "prompt": "Ein Quadrat hat 5 m Seitenlänge. Wie groß ist seine Fläche in m²?",
+        "hint": "Denke an fünf Reihen zu je fünf Quadratmetern.",
+        "explanation": "5 mal 5 ergibt 25 Quadratmeter. Der Umfang wäre 20 Meter.",
+        "answer": "25"
+      }
+    ]
+  },
+  {
+    "id": "M4.10",
+    "area": "Ebene und Raum",
+    "title": "Raster und Pläne",
+    "tasks": [
+      {
+        "kind": "number",
+        "prompt": "Vergrößere das Rechteck im Raster. Jede Seite wird doppelt so lang. Wie viele Kästchen ist es dann breit, von links nach rechts?",
+        "hint": "Zähle die Kästchen einer Reihe und verdopple.",
+        "explanation": "Aus vier Kästchen Breite werden acht, aus drei Kästchen Höhe sechs.",
+        "visual": "grid:4:3",
+        "answer": "8"
+      },
+      {
+        "kind": "work",
+        "prompt": "Zeichne einen Wegplan und verkleinere ihn.",
+        "hint": "Die Reihenfolge der Orte bleibt gleich.",
+        "explanation": "Vom Teich geht es zwei Kästchen nach links zum Baum und drei weiter nach links zur Schule.",
+        "visual": "map",
+        "steps": [
+          "Zeichne die Schule links. Gehe 6 Kästchen nach rechts zum Baum und weitere 4 zum Teich.",
+          "Zeichne den Weg noch einmal mit halb so langen Strecken.",
+          "Beschreibe den Rückweg auf dem kleineren Plan. Erfinde ein Zeichen für einen Spielplatz."
+        ]
+      }
+    ]
+  }
+]

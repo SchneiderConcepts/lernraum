@@ -1,0 +1,160 @@
+#M1.01|Zahlen legen und lesen
+n|Wie viele Einer sind das zusammen?|14|Eine lange Stange hat zehn Würfel.|Zehn und vier ergeben 14.|blocks:14
+o|Beginne mit der kleinsten Zahl.|7~10~12~19|Suche zuerst die Zahl mit nur einer Ziffer.|7 liegt vor 10. Bei 12 und 19 entscheiden die Einer.
+w|Lege 16 auf zwei Arten. Schreibe auch die Zahl im Bild auf.|Lege 16 mit zehn und sechs Steinen.~Teile anders auf und zähle nach.~Lies die Stangen und Würfel im Bild. Schreibe die Zahl.|Bilde immer Gruppen von zehn.|16 ist auch 8 und 8. Vier Zehner und sieben Einer sind 47.|blocks:47
+#M1.02|Mit Strichen zählen
+n|Wie viele Kinder kamen zu Fuß?|5|Ein Strich steht für ein Kind.|Die Zeile „Zu Fuß“ hat fünf Striche.||Zu Fuß ⅠⅠⅠⅠⅠ • Rad ⅠⅠ • Bus ⅠⅠⅠ
+w|Welche Farben haben deine Stifte?|Zeichne eine Tabelle mit je einer Zeile pro Farbe.~Mach für jeden Stift einen Strich in der passenden Zeile.~Zähle alle Striche und dann alle Stifte. Vergleiche.|Lege gezählte Stifte zur Seite.|Beide Anzahlen müssen gleich sein. In der längsten Strichliste findest du die häufigste Farbe.
+#M1.03|Dazulegen und wegnehmen
+n|Zu 8 Steinen kommen 5 dazu. Wie viele sind es jetzt?|13|Fülle zuerst bis zehn auf.|8 und 2 sind 10. Noch 3 dazu ergibt 13.
+n|15 Vögel sitzen am Dach. 7 fliegen weg. Wie viele bleiben?|8|Nimm erst fünf weg.|15 weniger 5 sind 10. Nimm noch 2 weg. Es bleiben 8.
+#M1.04|Zahlensprünge entdecken
+n|Welche Zahl fehlt bei gleich großen Sprüngen?|9|Wie weit ist es von 3 bis 6?|Du springst immer um 3 weiter. Die Folge ist 3, 6, 9, 12, 15.||3 • 6 • ? • 12 • 15
+c|Wie geht es bei 18, 16, 14, 12 weiter?|10, immer 2 zurück~14, immer 2 vor~9, immer 3 zurück|Vergleiche zwei Nachbarzahlen.|Jede Zahl ist um zwei kleiner als die davor.
+#M1.05|Eine Geschichte rechnen
+c|Welche Rechnung passt?|12 − 4~12 + 4~4 + 4|Werden es mehr oder weniger?|Du gibst vier ab. Von zwölf bleiben acht.||Du hast 12 Birnen. Du verschenkst 4.
+w|Erfinde eine Geschichte zu 6 + 3.|Lege zuerst sechs Dinge hin.~Erzähle, wie drei dazukommen.~Stelle eine Frage und beantworte sie.|Welche Dinge sammelst du gern?|Zum Beispiel liegen sechs Kastanien im Gras. Drei fallen dazu. Jetzt sind es neun.
+#M1.06|Messen im Alltag
+c|Was passt zu einem vollen Milchpackerl aus dem Geschäft?|1 Liter~1 Meter~1 Stunde|Überlege, was du hineingießen kannst.|Liter geben an, wie viel Flüssigkeit hineinpasst. Meter messen Längen, Stunden die Zeit.
+w|Miss eine Tischkante auf zwei Arten.|Lege gleich lange Stifte ohne Lücken aneinander. Notiere die Anzahl.~Miss dieselbe Kante mit dem Maßband. Notiere Meter oder Zentimeter.~Vergleiche mit einer zweiten Kante.|Beginne an der Null des Maßbandes.|Die Kante bleibt gleich lang. Je kürzer deine Einheit ist, desto mehr davon brauchst du.
+c|Wofür passt die Angabe 1 kg am besten?|Ein Sackerl Mehl~Der Preis eines Apfels~Die Dauer einer Pause|Was könntest du auf eine Waage stellen?|Kilogramm gibst du beim Wiegen an. Preise stehen in Euro und Cent.
+#M1.07|Uhr und Geld
+n|Wie viel Uhr ist es? Schreibe die Stunde als Zahl von 1 bis 12.|3|Der kurze Zeiger zeigt die Stunde.|Der lange Zeiger steht auf zwölf. Es ist drei Uhr.|clock:3:00
+w|Lege mit zwei Stiften eine Uhr für sieben Uhr.|Zeichne ein Zifferblatt mit den Zahlen 1 bis 12.~Lege den kurzen Stift zur Stunde und den langen zu den Minuten.~Zeige dann eine Stunde später.|Bei vollen Stunden zeigt der lange Zeiger nach oben.|Um sieben zeigt der kurze Zeiger auf 7, eine Stunde später auf 8.
+n|Du kaufst ein Heft um 3 Euro. Wie viele Euro bleiben von den Münzen übrig?|1|Zähle zuerst die Euro zusammen.|2 + 1 + 1 sind 4 Euro. Nach dem Kauf bleibt 1 Euro.|coins:2:1:1
+n|Ein Radiergummi kostet 10 Cent. Du gibst 20 Cent. Wie viel Cent bekommst du zurück?|10|Ergänze von 10 bis 20.|10 Cent und 10 Cent sind 20 Cent.
+#M1.08|Wege finden
+c|Was ist zwischen Schule und Teich?|Der Baum~Die Schule~Der Teich|Schau in die Mitte des Bildes.|Von links nach rechts siehst du Schule, Baum und Teich.|map
+w|Führe eine Figur vom Teich zur Schule.|Stelle den Finger auf den Teich.~Sage, in welche Richtung du gehst und woran du vorbeikommst.~Beschreibe auch den Rückweg.|Wechsle die Richtung beim Rückweg.|Du gehst nach links am Baum vorbei zur Schule. Zurück geht es nach rechts.|map
+#M1.09|Flach oder räumlich
+c|Welche Figur hat genau drei Ecken?|Dreieck~Kreis~Quadrat|Fahre am Rand jeder Figur entlang.|Das Dreieck hat drei Ecken. Das Quadrat hat vier. Der Kreis hat keine.|shapes
+w|Vergleiche einen Ball und einen Spielwürfel.|Probiere, was gut rollt und was du stapeln kannst.~Zeige eine flache Seite des Würfels.~Zeichne ihren Umriss nach und benenne ihn.|Taste die Oberflächen ab.|Ein Ball ist rund. Der Würfel hat sechs ebene Flächen. Der Umriss einer Fläche ist ein Quadrat.
+#M1.10|Ein Bild spiegeln
+c|Wo fehlt die zweite Hälfte des Herzens?|Auf der anderen Seite der Linie~Über dem Herz~Auf derselben Seite|Die Linie ist wie ein Spiegel.|Jede Hälfte liegt auf einer anderen Seite der Spiegelachse.|mirror
+w|Baue ein Spiegelbild mit Klötzen.|Lege eine Schnur als Mittellinie.~Lege zwei Klötze links daneben und zwei gleich weit rechts daneben.~Erweitere dein Muster auf beiden Seiten gleich.|Miss den Abstand mit dem Finger.|Beim Spiegeln bleiben Form, Größe und der Abstand zur Linie gleich.
+#M2.01|Hunderter, Zehner und Einer
+n|Schreibe die Zahl aus 5 Hundertern, 0 Zehnern und 6 Einern.|506|Halte die Zehnerstelle frei für eine Null.|500 + 6 ergibt 506.
+o|Ordne von klein nach groß.|36~63~67~76|Vergleiche erst Zehner, dann Einer.|63 und 67 haben gleich viele Zehner. Drei Einer sind weniger als sieben.
+w|Lege und zeichne Stellenwerte.|Zerlege 84 in Zehner und Einer.~Zeichne für 243 je Hunderter ein Feld, je Zehner einen Strich und je Einer einen Punkt.~Lies die Zahl vor und schreibe sie daneben.|Zehn Striche füllen ein Hunderterfeld.|84 ist 80 + 4. Für 243 brauchst du zwei Felder, vier Striche und drei Punkte.
+#M2.02|Daten als Bild
+n|Um wie viel höher ist Säule B als Säule C?|3|Vergleiche die oberen Ränder auf der Skala.|B zeigt fünf und C zwei. Die Differenz ist drei.|bars:3:5:2
+n|Jedes Bild steht für zwei Äpfel. Wie viele Äpfel hat Korb B?|6|Zähle je Bild zwei weiter.|Drei Bilder stehen für sechs Äpfel.||Korb A ●●   Korb B ●●●   Korb C ●
+w|Sammle Daten zu Büchern, Heften und Stiften.|Zähle jede Sorte und notiere die Anzahlen.~Zeichne Säulen auf Kästchenpapier, pro Stück ein Kästchen.~Zeichne dieselben Werte als waagrechte Balken und vergleiche.|Starte alle Balken an derselben Linie.|Die größte Anzahl hat die höchste Säule und den längsten Balken.
+#M2.03|Vier Rechenwege
+n|Rechne 47 + 28 im Kopf.|75|Addiere erst die Zehner, dann die Einer.|47 + 20 = 67. Dann 67 + 8 = 75.
+n|Rechne 83 − 39.|44|Ziehe zuerst 40 ab und gleiche aus.|83 − 40 = 43. Du hast eins zu viel abgezogen, daher 44.
+n|In sechs Reihen liegen je sieben Nüsse. Wie viele sind es?|42|Nutze zuerst fünf Reihen.|5 mal 7 sind 35. Mit einer weiteren Reihe sind es 42.
+n|Verteile 48 Nüsse gleich auf sechs Teller. Wie viele liegen auf jedem?|8|Suche die passende Malrechnung.|6 mal 8 ergibt 48. Auf jedem Teller liegen acht.
+w|Zeige zwei Rechenwege für 4 mal 16.|Zerlege 16 in Zehner und Einer. Schreibe die Teilrechnungen auf.~Verdopple 16 zweimal im Kopf.~Vergleiche beide Ergebnisse.|Vier gleiche Gruppen sind zweimal zwei Gruppen.|40 + 24 und 32 + 32 ergeben beide 64.
+#M2.04|Eine Regel finden
+n|Fülle die Lücke. Die Sprünge bleiben gleich.|54|Wie viel ziehst du jeweils ab?|Immer sechs weniger ergibt 66, 60, 54, 48, 42.||66 • 60 • ? • 48 • 42
+w|Denke dir eine Zahlenfolge aus.|Starte bei 12 und gehe viermal um 7 weiter.~Lass eine Zahl weg. Erkläre jemandem die Regel.~Prüft die Lücke gemeinsam.|Zeichne die Sprünge auf.|12, 19, 26, 33 und 40 folgen immer demselben Abstand.
+#M2.05|Bilder in Rechnungen übersetzen
+c|Welche Malrechnung beschreibt die drei Gruppen?|3 × 4~3 × 3~4 + 3|Zähle die Gruppen und die Punkte pro Gruppe.|In drei Gruppen zu je vier sind zusammen zwölf Punkte.||●●●●   ●●●●   ●●●●
+w|Decke einen Tisch für vier Personen.|Lege pro Platz zwei Löffel und eine Serviette bereit.~Zeichne die vier Plätze. Stelle eine Frage zur Anzahl der Löffel.~Schreibe eine Rechnung und einen Antwortsatz.|Betrachte nur die Dinge, nach denen du fragst.|Viermal zwei sind acht. Ihr braucht acht Löffel.
+#M2.06|Einheiten verbinden
+n|Wie viele Zentimeter sind 1 m und 4 dm?|140|Ein Dezimeter sind zehn Zentimeter.|100 cm + 40 cm = 140 cm.
+n|Wie viele dag sind ein halbes Kilogramm?|50|Ein Kilogramm hat 100 dag.|Die Hälfte von 100 dag ist 50 dag.
+n|Du hast 2 Euro und 30 Cent. Wie viele Cent sind das?|230|Ein Euro besteht aus 100 Cent.|200 Cent und 30 Cent ergeben 230 Cent.
+w|Miss, wie lange du für eine kleine Zeichnung brauchst.|Schau auf eine Uhr mit Sekundenzeiger. Zeichne ohne Eile.~Notiere Minuten und Sekunden.~Rechne alles in Sekunden um und vergleiche.|Eine Minute hat 60 Sekunden.|Zum Beispiel sind 1 min 15 s insgesamt 75 s. Es gibt keine Zielzeit.
+#M2.07|Viertelstunden sehen
+c|Welche Zeit zeigt die Uhr am Vormittag?|9 Uhr 15~9 Uhr 30~3 Uhr 45|Der lange Zeiger zählt die Minuten.|Der lange Zeiger zeigt auf 3. Seit neun sind 15 Minuten vergangen.|clock:9:15
+n|Um halb elf beginnt eine Pause von 15 Minuten. Wie viele Minuten nach zehn endet sie?|45|Halb elf bedeutet zehn Uhr dreißig.|30 + 15 sind 45. Die Pause endet um 10 Uhr 45.|clock:10:30
+w|Zeichne drei Uhrzeiten.|Zeichne 8 Uhr 15, 8 Uhr 30 und 8 Uhr 45.~Bewege auch den kurzen Zeiger ein wenig weiter.~Vergleiche die Viertelstunden.|Teile den Kreis in vier gleiche Teile.|Der lange Zeiger steht nacheinander bei 3, 6 und 9. Der kurze rückt Richtung 9.
+#M2.08|Formen untersuchen
+n|Wie viele quadratische Flächen hat ein Würfel?|6|Denke auch an die Unterseite.|Oben und unten, vorne und hinten, links und rechts ergeben sechs Flächen.
+w|Untersuche ein Quadrat und einen Würfel.|Falte ein Papierquadrat so, dass sich die Hälften decken.~Finde andere Faltlinien.~Vergleiche das Papier mit einer Würfelfläche.|Probiere auch Falten von Ecke zu Ecke.|Ein Quadrat hat vier Spiegelachsen. Jede Fläche eines Würfels ist quadratisch.
+#M2.09|Genau mit dem Lineal
+n|Eine Strecke beginnt bei 2 cm und endet bei 9 cm. Wie lang ist sie in cm?|7|Zähle die Abstände zwischen den Markierungen.|9 cm weniger 2 cm ergibt 7 cm.
+w|Zeichne eine 6 cm lange Strecke.|Markiere den Start. Lege die Null des Lineals dort an.~Markiere 6 cm und verbinde die Punkte am Lineal entlang.~Miss rückwärts zur Kontrolle.|Die Null liegt oft neben dem Rand.|Auch beim Nachmessen vom anderen Ende ist die Strecke 6 cm lang.
+#M2.10|Muster legen
+c|Welche Figur kommt als Nächstes?|Kreis~Dreieck~Quadrat|Suche die kürzeste Gruppe, die sich wiederholt.|Nach je zwei Dreiecken kommt ein Kreis.||△ △ ○ △ △ ○ △ △ ?
+w|Gestalte ein Band aus Figuren.|Lege Quadrat, Kreis, Dreieck zweimal hintereinander.~Nimm eine Figur aus der Mitte weg. Lass die Lücke ergänzen.~Erkläre die Regel und verlängere das Band.|Markiere den Anfang jeder Gruppe.|Die Reihenfolge wiederholt sich nach drei Figuren.|shapes
+#M3.01|Runden und ordnen
+n|Runde 648 auf den nächsten Zehner.|650|Sieh auf die Einerstelle.|648 ist nur zwei Schritte von 650 entfernt und acht von 640.
+o|Beginne mit der kleinsten Zahl.|409~490~904~940|Nutze die Hunderter, dann die Zehner.|409 und 490 haben vier Hunderter, 904 und 940 haben neun.
+n|Ergänze 700 + ? + 6 = 756.|50|Welche Ziffer steht an der Zehnerstelle?|Fünf Zehner sind 50. 700 + 50 + 6 ergibt 756.
+#M3.02|Möglichkeiten und Zufall
+n|Du hast drei Kappen und zwei Schals. Wie viele Paare aus einer Kappe und einem Schal sind möglich?|6|Probiere zu jeder Kappe beide Schals.|Zu jeder der drei Kappen gibt es zwei Möglichkeiten. Das macht sechs Paare.
+c|Im Beutel sind vier grüne und zwei gelbe gleich große Kugeln. Was ziehst du blind eher?|Grün~Gelb~Beide Farben gleich oft zu erwarten|Vergleiche, wie viele Kugeln zu jeder Farbe gehören.|Grün ist wahrscheinlicher. Trotzdem kannst du Gelb ziehen.
+w|Zeichne alle Möglichkeiten für ein Jausenbrot.|Wähle helles oder dunkles Brot und dazu Käse, Gurke oder Ei.~Zeichne eine Tabelle mit beiden Brotsorten und den drei Belägen.~Prüfe, ob jede Kombination genau einmal vorkommt.|Gehe Zeile für Zeile vor.|Zwei Sorten Brot mit je drei möglichen Belägen ergeben sechs Möglichkeiten.
+#M3.03|Geschickt rechnen und schätzen
+c|Runde beide Zahlen auf Hunderter. Welcher Überschlag passt zu 384 + 212?|400 + 200~300 + 300~400 + 300|Entscheide für jede Zahl einzeln.|384 liegt näher bei 400, 212 näher bei 200. Zusammen etwa 600.
+n|Rechne 604 − 198 durch Ausgleichen.|406|Ziehe erst 200 ab.|604 − 200 = 404. Dann gibst du 2 zurück.
+n|Wie viel ist 7 mal 43?|301|Rechne mit 40 und 3 getrennt.|280 + 21 ergibt 301.
+w|Teile 156 durch 3 und prüfe deinen Weg.|Zerlege 156 in zwei durch 3 teilbare Zahlen.~Schreibe die beiden Divisionen auf. Addiere die Ergebnisse.~Multipliziere zur Probe mit 3.|Versuche 150 und einen Rest.|150 geteilt durch 3 ist 50. 6 geteilt durch 3 ist 2. Zusammen 52, denn 52 mal 3 ist 156.
+#M3.04|Schriftlich rechnen
+n|Schreibe 378 + 465 untereinander und addiere.|843|Notiere den Übertrag bei den Zehnern und Hundertern.|8 + 5 = 13. Mit Übertrag ergeben die Zehner 14 und die Hunderter 8. Das ergibt 843.
+n|Rechne 702 − 458 schriftlich.|244|Tausche einen Hunderter in Zehner und einen davon in Einer.|12 − 8 = 4, 9 − 5 = 4 und 6 − 4 = 2. Zur Probe 244 + 458 = 702.
+n|Berechne 136 mal 6 schriftlich.|816|Beginne bei den Einern. Merke dir die Überträge.|6 mal 6 ergibt 36. 6 mal 3 plus 3 ergibt 21. 6 mal 1 plus 2 ergibt 8. Das Ergebnis ist 816.
+n|Rechne 864 geteilt durch 4 schriftlich.|216|Beginne links und hole die nächste Ziffer herunter.|8 durch 4 ergibt 2. 6 durch 4 ergibt 1 mit Rest 2. 24 durch 4 ergibt 6. Probe mit 216 mal 4.
+#M3.05|Was wird gesucht?
+c|Welche Rechnung zeigt die freien Plätze?|6 × 24 − 98~6 + 24 + 98~98 − 24|Berechne zuerst alle Plätze.|Die sechs Reihen bieten 144 Plätze. 98 sind belegt. 46 sind noch frei.||Ein Saal hat sechs Reihen mit je 24 Plätzen. 98 Personen sitzen schon.
+n|Eine Klasse sammelt 85 Dosen am Montag und doppelt so viele am Dienstag. Wie viele sind es zusammen?|255|Ermittle die Menge für Dienstag. Addiere dann beide Tage.|85 + 170 = 255 Dosen.
+w|Plane einen Ausflug für 27 Kinder und 3 Erwachsene.|In ein Boot passen 8 Personen. Zeichne einen Sitzplan.~Bestimme die kleinste nötige Anzahl an Booten.~Erkläre, was mit einem Rest passiert.|Jede Person braucht einen Platz.|30 Personen brauchen vier Boote. Drei Boote hätten nur 24 Plätze.
+#M3.06|Längen, Gewichte und Flüssigkeiten
+n|Wie viele Meter sind 2 km und 75 m?|2075|Ein Kilometer sind 1 000 Meter.|2 000 m + 75 m = 2 075 m.
+n|Wie viele Gramm sind 1 kg und 7 dag?|1070|Ein Dekagramm hat zehn Gramm.|1 000 g und 70 g sind 1 070 g.
+n|In einer Flasche ist ein Liter Wasser. Du gießt 250 ml aus. Wie viele ml bleiben?|750|Schreibe zuerst alles in Millilitern.|1 000 ml − 250 ml ergibt 750 ml.
+c|Welche Masse passt am ehesten zu einem kleinen Auto?|1 t~1 kg~1 dag|Vergleiche mit einem Kilogramm Mehl.|Eine Tonne entspricht 1 000 Kilogramm.
+w|Schätze und miss die Länge eines Radiergummis.|Schätze zuerst in Zentimetern.~Miss mit dem Lineal auf Millimeter genau.~Schreibe die Länge einmal in mm und einmal in cm und mm.|Zehn Abstände von je einem Millimeter ergeben einen Zentimeter.|Zum Beispiel sind 43 mm gleich 4 cm und 3 mm. Vergleiche mit deiner Schätzung.
+#M3.07|Minutengenau
+c|Wie spät ist es am Vormittag?|8 Uhr 25~5 Uhr 40~8 Uhr 05|Jede große Zahl auf dem Zifferblatt steht für fünf Minuten.|Der lange Zeiger zeigt auf die Fünf. Fünfmal fünf sind 25 Minuten.|clock:8:25
+n|Die Fahrt beginnt um 8 Uhr 25 und dauert 22 Minuten. Wie viele Minuten nach acht kommst du an?|47|Addiere die Minuten zur Abfahrtszeit.|25 + 22 ergibt 47. Die Ankunft ist um 8 Uhr 47.
+w|Zeichne 14 Uhr 37 auf einem Zifferblatt.|Markiere zuerst die Stunden und Minuten.~Setze den langen Zeiger und dann den kurzen.~Erkläre die Stellung der Zeiger.|37 Minuten sind zwei Striche nach der Sieben.|Der kurze Zeiger ist schon mehr als halb von der Zwei zur Drei gewandert.
+#M3.08|Körper vergleichen
+c|Was haben ein Spielwürfel und eine quaderförmige Schuhschachtel gemeinsam?|Beide haben acht Ecken.~Alle Kanten sind gleich lang.~Beide haben nur quadratische Flächen.|Zähle zuerst oben, dann unten.|Vier Ecken oben und vier unten ergeben acht. Die Kanten einer länglichen Schachtel sind verschieden lang.
+w|Baue einen symmetrischen Turm aus Würfeln.|Zeichne eine Linie auf Papier und stelle links einen kleinen Turm auf.~Baue sein Spiegelbild rechts nach.~Vergleiche die Ansicht von vorne und von oben.|Prüfe Höhe und Abstand zur Linie.|Jeder Würfel links braucht rechts einen Partner in gleicher Höhe mit gleichem Abstand zur Linie.
+#M3.09|Mit dem Geodreieck
+c|Zwei Strecken treffen einander im rechten Winkel. Wie liegen sie zueinander?|Senkrecht~Parallel~Auf derselben Geraden|Denke an die Ecke eines Blatts Papier.|Senkrechte Strecken bilden einen Winkel von 90 Grad. Parallele Geraden treffen sich nie.
+w|Zeichne ein Rechteck und ein Quadrat mit dem Geodreieck.|Beginne mit einer Strecke von 6 cm. Zeichne an beiden Enden rechte Winkel.~Trage auf derselben Seite jeweils 3 cm ab und verbinde die Endpunkte.~Zeichne ebenso ein Quadrat mit 4 cm Seitenlänge. Prüfe, welche Seiten parallel sind.|Nutze die Mittellinie des Geodreiecks für rechte Winkel.|Beide Figuren haben vier rechte Winkel. Gegenüberliegende Seiten sind parallel. Beim Quadrat sind alle Seiten gleich lang.
+#M3.10|Einmal rundherum
+n|Jede Kästchenseite ist 1 cm lang. Wie viele cm misst der Rand des ganzen Rechtecks?|14|Gehe nur außen herum und zähle alle vier Seiten.|4 + 3 + 4 + 3 ergibt 14 cm.|grid:4:3
+n|Ein quadratisches Beet hat 7 m Seitenlänge. Wie viele Meter Zaun braucht es rundherum?|28|Das Quadrat hat vier gleich lange Seiten.|4 mal 7 m ergeben 28 m.
+w|Schätze den Umfang eines Hefts.|Schätze, wie viele Zentimeter rundherum nötig sind.~Miss Länge und Breite. Schreibe beide zweimal auf.~Addiere und vergleiche mit deiner Schätzung.|Markiere den Start mit einem Finger.|Bei 21 cm und 30 cm erhältst du 102 cm. Dein Heft kann andere Maße haben.
+#M4.01|Bis zu einer Million
+n|Schreibe vierhundertsechstausendneun als Zahl ohne Zwischenräume.|406009|Setze die Tausendergruppe und die letzten drei Stellen getrennt zusammen.|406 Tausender und neun Einer ergeben 406 009.
+o|Ordne aufsteigend.|99 999~100 009~100 090~900 010~1 000 000|Vergleiche zuerst die Stellenanzahl.|Unter den sechsstelligen Zahlen liegen 100 009 und 100 090 dicht beieinander. Neun Einer sind weniger als neun Zehner.
+n|Runde 675 480 auf volle Tausender.|675000|Vergleiche den Rest mit 500.|480 liegt unter 500. Der nähere Tausender ist 675 000.
+w|Zeichne eine Stellenwerttabelle für 703 052.|Lege Spalten für Hunderttausender bis Einer an.~Trage alle Ziffern ein und lies die Zahl vor.~Schreibe sie als Summe der Stellenwerte.|Eine Null hält den Platz für eine unbesetzte Stelle.|700 000 + 3 000 + 50 + 2 ergibt 703 052.
+#M4.02|Bruchteile sehen und vergleichen
+c|Welcher Bruch beschreibt den farbigen Anteil?|3/8~3/4~5/8|Zähle zuerst alle gleich großen Teile. Zähle dann die farbigen.|Drei von acht gleich großen Stücken sind drei Achtel.|fraction:3:8
+o|Ordne vom kleinsten zum größten Anteil desselben Kuchens.|1/8~1/4~3/8~1/2~3/4|Stelle dir alles in Achteln vor.|Ein, zwei, drei, vier und sechs Achtel bilden diese Reihenfolge.
+n|Wie viele Murmeln sind drei Viertel von 24 Murmeln?|18|Teile zuerst durch vier, nimm dann drei Teile.|Ein Viertel von 24 sind 6. Drei Viertel sind 18.
+w|Zerlege eine Hälfte auf zwei Arten.|Falte einen Papierstreifen in acht gleiche Teile.~Färbe die Hälfte. Schreibe den Bruch in Achteln.~Zeige zwei Summen für dieselbe Hälfte und lies sie vor.|Zwei Achtel entsprechen einem Viertel.|Eine Hälfte ist 4/8. Du kannst 1/8 + 3/8 oder 1/4 + 1/4 legen.|fraction:1:2
+#M4.03|Was geschieht beim Ziehen?
+n|Die Buchstaben stehen für die gezogenen Farben. Wie oft kam B vor?|6|Mach für jedes B einen Strich.|B kam sechsmal, R viermal vor. Sechs ist die absolute Häufigkeit von B.||B R B B R R B R B B
+w|Untersuche einen Beutel mit drei blauen und einer roten Kugel.|Verwende gleich große Kugeln. Vermute, welche Farbe häufiger kommt.~Ziehe blind, notiere die Farbe und lege die Kugel zurück. Ziehe auf diese Weise insgesamt 20-mal.~Vergleiche die absoluten Häufigkeiten in einer Tabelle mit deiner Vermutung.|Mische vor jeder Ziehung neu.|Blau ist bei jeder Ziehung wahrscheinlicher. In einer kurzen Reihe muss Blau trotzdem nicht häufiger kommen. Zusammen ergeben die Häufigkeiten die Zahl deiner Ziehungen.
+#M4.04|Große Rechnungen prüfen
+n|Rechne 287 465 + 196 807 schriftlich.|484272|Ordne die Stellen und notiere jeden Übertrag.|287 465 + 200 000 − 3 193 ergibt zur Kontrolle 484 272.
+n|Rechne 500 000 − 78 946 schriftlich.|421054|Achte besonders auf die Nullen. Prüfe durch Addition.|421 054 + 78 946 ergibt 500 000.
+n|Rechne 12 406 mal 7 schriftlich.|86842|Übertrage auch über die Null hinweg.|12 000 mal 7 sind 84 000. Dazu kommen 2 842. Das ergibt 86 842.
+n|Berechne 3 204 mal 23 schriftlich.|73692|Schreibe die Teilprodukte für 20 und 3 auf.|64 080 + 9 612 ergibt 73 692.
+n|Dividiere 84 672 schriftlich durch 8.|10584|Vergiss die Null im Ergebnis nicht.|10 584 mal 8 ergibt 84 672.
+n|Rechne 32 832 geteilt durch 24 schriftlich.|1368|Notiere Vielfache von 24 am Rand.|1 368 mal 20 sind 27 360, dazu 5 472. Die Probe ergibt 32 832.
+c|Welcher Überschlag passt zu 4 985 mal 19 am besten?|5 000 × 20~500 × 20~5 000 × 10|Runde beide Faktoren auf einfache Zahlen.|5 000 mal 20 ergibt 100 000. Das genaue Ergebnis liegt etwas darunter.
+#M4.05|Gleich viel pro Stück
+n|Drei gleiche Hefte kosten zusammen 6 Euro. Wie viele Euro kosten acht Hefte bei gleichem Stückpreis?|16|Berechne zuerst den Preis für ein Heft.|6 durch 3 ergibt 2 Euro je Heft. Acht Hefte kosten 16 Euro.
+c|Welche Preise für 1, 2 und 4 Stück sind direkt proportional?|3 €, 6 €, 12 €~3 €, 5 €, 7 €~3 €, 6 €, 9 €|Bei doppelter Menge verdoppelt sich auch der Preis.|In der passenden Reihe kostet jedes Stück gleich viel, nämlich 3 Euro.
+w|Plane Saft für ein Fest.|Für vier Personen brauchst du 1 Liter Saft. Erstelle eine Tabelle für 4, 8, 12 und 20 Personen.~Ergänze die Mengen bei gleichem Verbrauch pro Person.~Erkläre, wie du von 8 auf 20 Personen kommst.|Nutze gleich große Vierergruppen.|Die Tabelle enthält 1, 2, 3 und 5 Liter. Für 20 Personen kannst du die Mengen für 8 und 12 addieren.
+#M4.06|Von Millimetern bis zu Landflächen
+n|Wie viele cm² sind 3 dm² und 25 cm²?|325|In ein Quadrat mit 1 dm Seitenlänge passen zehn Reihen zu zehn Quadratzentimetern.|3 mal 100 cm² und 25 cm² ergeben 325 cm².
+n|Wie viele m² sind 2 ha und 3 a?|20300|Ein Hektar hat 100 Ar. Ein Ar hat 100 Quadratmeter.|20 000 m² + 300 m² = 20 300 m².
+n|Wie viele Hektar hat ein Quadratkilometer?|100|Ein Quadratkilometer hat eine Million Quadratmeter, ein Hektar zehntausend.|1 000 000 geteilt durch 10 000 ergibt 100.
+w|Schätze und miss die Fläche eines rechteckigen Etiketts.|Schätze die Fläche in Quadratzentimetern.~Miss die Seiten in mm. Multipliziere die beiden Maßzahlen.~Gib volle cm² und übrige mm² an. Prüfe deine Schätzung.|Ein Quadratzentimeter hat hundert Quadratmillimeter.|Bei 35 mm und 20 mm sind das 700 mm² oder 7 cm². Dein Etikett kann anders sein.
+c|Welche Einheit passt für den Boden eines Klassenzimmers am besten?|m²~km²~mm²|Denke an Quadrate mit einem Meter Seitenlänge.|Mit einigen Dutzend Quadratmetern lässt sich ein Klassenraum gut beschreiben.
+#M4.07|Zeitspannen berechnen
+n|Der Zug fährt um 9 Uhr 48 ab und kommt um 11 Uhr 13 an. Wie viele Minuten fährt er?|85|Rechne über 10 Uhr und 11 Uhr.|12 + 60 + 13 ergibt 85 Minuten.
+c|Die Vorstellung dauert 95 Minuten und beginnt um 17 Uhr 40. Wann endet sie?|19 Uhr 15~18 Uhr 35~19 Uhr 05|Teile 95 Minuten in eine Stunde und die restlichen Minuten.|Nach einer Stunde ist es 18 Uhr 40. Weitere 35 Minuten führen zu 19 Uhr 15.
+n|Vier Flaschen fassen je 750 ml. Wie viele ganze Liter sind das insgesamt?|3|Zuerst multiplizieren, dann umrechnen.|4 mal 750 ml sind 3 000 ml und damit 3 Liter.
+#M4.08|Vom Netz zum Körper
+c|Welcher Körper entsteht beim Falten dieses Netzes?|Würfel~Pyramide~Kegel|Betrachte die Form und Anzahl der Flächen.|Sechs gleich große Quadrate treffen sich beim Falten zu einem Würfel.|net
+w|Prüfe, welche Flächen einander gegenüberliegen.|Zeichne das Netz auf kariertes Papier. Markiere jedes Quadrat anders.~Vermute, welche Flächen einander gegenüberliegen. Schneide das Netz aus und falte es.~Prüfe deine Vermutung. Zeichne ein weiteres mögliches Netz.|Beim Falten werden gemeinsame Kanten zu Scharnieren.|Gegenüberliegende Flächen teilen am fertigen Würfel keine Kante. Es gibt drei Paare.|net
+#M4.09|Fläche und Rand unterscheiden
+n|Ein Kästchen ist 1 cm² groß. Wie groß ist das ganze Rechteck in cm²?|12|Zähle die Kästchen in einer Reihe und die Reihen.|Drei Reihen mit je vier Kästchen ergeben 12 cm².|grid:4:3
+n|Aus einer Ecke eines Rechtecks mit 6 cm Länge und 4 cm Breite schneidest du ein Quadrat mit 2 cm Seitenlänge. Wie viele cm² bleiben?|20|Ziehe die Fläche des kleinen Quadrats ab.|6 mal 4 sind 24. Das Quadrat hat 4 cm². Die L-Form hat noch 20 cm².
+w|Zeichne die L-Form und bestimme ihren Umfang.|Zeichne ein Rechteck mit 6 cm und 4 cm Seitenlänge. Entferne oben rechts ein Quadrat mit 2 cm Seitenlänge.~Schätze die Länge des neuen Randes. Markiere alle sechs Randstrecken.~Addiere sie und vergleiche mit dem Umfang des Rechtecks.|Die Aussparung entfernt zwei Strecken und bringt zwei neue hinzu.|6 + 2 + 2 + 2 + 4 + 4 ergibt 20 cm. Der Umfang bleibt in diesem Beispiel gleich.
+n|Ein Quadrat hat 5 m Seitenlänge. Wie groß ist seine Fläche in m²?|25|Denke an fünf Reihen zu je fünf Quadratmetern.|5 mal 5 ergibt 25 Quadratmeter. Der Umfang wäre 20 Meter.
+#M4.10|Raster und Pläne
+n|Vergrößere das Rechteck im Raster. Jede Seite wird doppelt so lang. Wie viele Kästchen ist es dann breit, von links nach rechts?|8|Zähle die Kästchen einer Reihe und verdopple.|Aus vier Kästchen Breite werden acht, aus drei Kästchen Höhe sechs.|grid:4:3
+w|Zeichne einen Wegplan und verkleinere ihn.|Zeichne die Schule links. Gehe 6 Kästchen nach rechts zum Baum und weitere 4 zum Teich.~Zeichne den Weg noch einmal mit halb so langen Strecken.~Beschreibe den Rückweg auf dem kleineren Plan. Erfinde ein Zeichen für einen Spielplatz.|Die Reihenfolge der Orte bleibt gleich.|Vom Teich geht es zwei Kästchen nach links zum Baum und drei weiter nach links zur Schule.|map

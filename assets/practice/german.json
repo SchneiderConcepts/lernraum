@@ -1,0 +1,642 @@
+{
+  "D1.01": [
+    {
+      "kind": "order", "sourceTask": 2, "prompt": "Ordne das Gespräch beim gemeinsamen Basteln. Zuerst wird gefragt.",
+      "cards": ["Ihr braucht Klebstoff.", "Der Klebstoff steht auf dem anderen Tisch."],
+      "sequence": ["Wo ist der Klebstoff?", "Er steht dort auf dem Tisch.", "Danke, dann hole ich ihn."],
+      "hint": "Die Frage nennt das Ding. Danach kommt die Antwort.", "hintTr": "Soru, aranan şeyin adını söyler. Ardından yanıt gelir.",
+      "explanation": "Zuerst fragt jemand nach dem Klebstoff. Das andere Kind erklärt den Ort. Danach passt der Dank."
+    },
+    {
+      "kind": "choice", "sourceTask": 0, "prompt": "Was kannst du sagen, damit das Kind weitererzählt?",
+      "cards": ["Ein Kind erzählt: „Im Hof habe ich ein Vogelnest entdeckt.“", "Du hast zugehört und willst mehr wissen."],
+      "options": ["Wo war das Nest?", "Hast du heute Brot dabei?", "Jetzt erzähle ich von meinem neuen Stift."], "answer": "Wo war das Nest?",
+      "hint": "Frag nach etwas, das du gerade gehört hast.", "hintTr": "Az önce duyduğun şeyle ilgili bir soru sor.",
+      "explanation": "Die Frage nach dem Nest greift das Erzählte auf und lässt dem Kind Zeit zum Weiterreden."
+    }
+  ],
+  "D1.02": [
+    {
+      "kind": "order", "sourceTask": 1, "prompt": "Ordne, wie du einem Kind hinter der Scheibe ohne Stimme hilfst. Dann will das Kind wissen, wo es hinmuss.",
+      "cards": ["Trennwand aus Glas", "Hier drinnen ist es leise.", "Das Kind sucht den Ausgang."],
+      "sequence": ["Ich winke, damit das Kind mich anschaut.", "Das Kind schaut zu mir.", "Ich zeige mit der Hand zur Tür."],
+      "hint": "Eine Geste siehst du erst, wenn du hinschaust.", "hintTr": "Bir hareketi görebilmek için önce o tarafa bakman gerekir.",
+      "explanation": "Das Winken kann den Blick auf dich lenken. Sobald das Kind schaut, kannst du ihm die Richtung zeigen."
+    },
+    {
+      "kind": "choice", "sourceTask": 2, "prompt": "Welche Bewegung zeigt, dass du beim Spiel eine schwere Kiste trägst?",
+      "cards": ["Du spielst auf einer Bühne.", "Die Kiste ist nur in deiner Vorstellung."],
+      "options": ["Ich klatsche und mache einen Luftsprung.", "Ich halte beide Hände vor mich und gehe langsam.", "Ich lege beide Hände hinter den Kopf und lehne mich zurück."], "answer": "Ich halte beide Hände vor mich und gehe langsam.",
+      "hint": "Tu so, als wäre die Kiste wirklich schwer.", "hintTr": "Kutu gerçekten ağırmış gibi davran.",
+      "explanation": "Die Hände können die Kiste halten. Die langsamen Schritte zeigen, dass sie schwer ist."
+    }
+  ],
+  "D1.03": [
+    {
+      "kind": "order", "sourceTask": 0, "prompt": "Baue den Namen des Tiers aus den Lautbausteinen.",
+      "cards": ["Ein großes Tier mit einer Mähne", "Sprich „Löwe“ langsam."],
+      "sequence": ["Lö", "w", "e"],
+      "hint": "Lass die Laute nacheinander zusammenrutschen.", "hintTr": "Sesleri sırayla birbirine bağla.",
+      "explanation": "Lö, w und e ergeben „Löwe“. Beim Lesen kannst du die Teile verbinden."
+    },
+    {
+      "kind": "choice", "sourceTask": 2, "prompt": "Lies den Auftrag. Was tust du mit der Mütze?",
+      "cards": ["Auf dem Zettel steht:", "Leg die Mütze auf die Bank."],
+      "options": ["Ich setze sie auf den Kopf.", "Ich hänge sie an den Haken.", "Ich lege sie auf die Bank."], "answer": "Ich lege sie auf die Bank.",
+      "hint": "Lies die letzten Wörter zusammen.", "hintTr": "Son kelimeleri birlikte oku.",
+      "explanation": "„Auf die Bank“ sagt, wohin du die Mütze legen sollst."
+    }
+  ],
+  "D1.04": [
+    {
+      "kind": "order", "sourceTask": 0, "prompt": "Lies die Geschichte und ordne ihre drei Bilder im Kopf.",
+      "cards": ["Eine Pause auf dem Radweg", "Beim Radfahren wird Nils durstig. Er hält an und trinkt Wasser. Danach fährt er weiter."],
+      "sequence": ["Nils wird durstig.", "Nils hält an und trinkt.", "Nils fährt weiter."],
+      "hint": "Achte beim Lesen auf „danach“.", "hintTr": "Okurken „danach“ (ondan sonra) sözcüğüne dikkat et.",
+      "explanation": "Nils wird zuerst durstig. Er trinkt bei einer Pause. Dann geht die Fahrt weiter."
+    },
+    {
+      "kind": "choice", "sourceTask": 2, "prompt": "Welchen Titel wählst du, wenn du hören willst, was auf einem Bauernhof geschieht?",
+      "cards": ["Drei Hörgeschichten stehen zur Wahl.", "Du suchst eine Geschichte über Tiere auf dem Hof."],
+      "options": ["Ein Morgen im Kuhstall", "Mit dem Schiff aufs Meer", "Die Rakete landet"], "answer": "Ein Morgen im Kuhstall",
+      "hint": "Beim Auswählen hilft dir ein Wort im Titel.", "hintTr": "Başlıktaki bir kelime seçim yapmana yardım eder.",
+      "explanation": "„Kuhstall“ weist auf den Bauernhof hin. Die anderen Titel führen aufs Meer oder zur Rakete."
+    }
+  ],
+  "D1.05": [
+    {
+      "kind": "order", "sourceTask": 2, "prompt": "Baue den Satz zum Bild. Beginne mit „Das Kind“.",
+      "cards": ["Bild: Ein Kind wirft ein Brotstück ins Wasser.", "Eine Ente schwimmt heran."],
+      "sequence": ["Das Kind", "füttert", "die Ente."],
+      "hint": "Sag zuerst, wer etwas tut. Dann sag, was passiert.", "hintTr": "Önce kimin bir şey yaptığını söyle. Sonra ne olduğunu söyle.",
+      "explanation": "„Das Kind füttert die Ente.“ nennt das Kind, seine Handlung und das Tier."
+    },
+    {
+      "kind": "choice", "sourceTask": 0, "prompt": "Welcher Satz passt zu diesem Moment?",
+      "cards": ["Bild: Ein Kind kniet neben einem Beet.", "Mit einer Schaufel macht es ein Loch."],
+      "options": ["Das Kind kehrt den Weg.", "Das Kind gräbt ein Loch.", "Das Kind trägt eine Gießkanne."], "answer": "Das Kind gräbt ein Loch.",
+      "hint": "Stell dir die Bewegung mit der Schaufel vor.", "hintTr": "Kürekle yapılan hareketi gözünün önüne getir.",
+      "explanation": "„Gräbt“ passt zur Schaufel und zum Loch im Beet."
+    }
+  ],
+  "D1.06": [
+    {
+      "kind": "order", "sourceTask": 1, "prompt": "Ordne eine kurze Erzählung mit einer Rückfrage. Zuerst erzählt ein Kind von einem Geräusch.",
+      "cards": ["Du hörst „ein Geräusch“.", "Du willst wissen, wie es geklungen hat."],
+      "sequence": ["Ich hörte ein Geräusch am Fenster.", "Wie hat es geklungen?", "Es hat dreimal leise geklopft."],
+      "hint": "Die Frage kommt zwischen die unklare Stelle und das genaue Wort.", "hintTr": "Soru, belirsiz kısım ile onu açıklayan söz arasına gelir.",
+      "explanation": "Die Frage nach dem Klang hilft. Die Antwort macht aus „ein Geräusch“ ein leises Klopfen."
+    },
+    {
+      "kind": "choice", "sourceTask": 2, "prompt": "Welcher Satz macht „etwas“ besonders klar?",
+      "cards": ["„Auf der Bank lag etwas. Ich steckte es ins Federpennal.“", "Im Federpennal ist jetzt ein neuer Gegenstand."],
+      "options": ["Auf der Bank war etwas Kleines.", "Auf der Bank lag ein Ding.", "Auf der Bank lag ein Radiergummi."], "answer": "Auf der Bank lag ein Radiergummi.",
+      "hint": "Sag genau, was dort lag.", "hintTr": "Orada ne olduğunu tam olarak söyle.",
+      "explanation": "Mit „Radiergummi“ erfährt man, welcher Gegenstand gemeint ist."
+    }
+  ],
+  "D1.07": [
+    {
+      "kind": "order", "sourceTask": 1, "prompt": "Ordne die Sprechsilben zu dem Wort, das du hörst, wenn du „Kabine“ sprichst.",
+      "cards": ["Ein kleiner Raum zum Umziehen", "Sprich und klatsche dazu."],
+      "sequence": ["Ka", "bi", "ne"],
+      "hint": "Sprich jede Karte in einem kleinen Takt.", "hintTr": "Her kartı ayrı bir vuruşla söyle.",
+      "explanation": "Ka-bi-ne sind die drei Sprechsilben in „Kabine“."
+    },
+    {
+      "kind": "choice", "sourceTask": 2, "prompt": "Welche Abschrift sieht genau wie die Vorlage aus?",
+      "cards": ["Vorlage: „Opa lacht.“", "Schau auf den ersten Buchstaben und das letzte Zeichen."],
+      "options": ["Opa lacht.", "opa lacht.", "Opa lacht?"], "answer": "Opa lacht.",
+      "hint": "Vergleiche den Anfang und das Ende.", "hintTr": "Başını ve sonunu karşılaştır.",
+      "explanation": "In der Vorlage steht am Anfang ein großes O und am Ende ein Punkt."
+    }
+  ],
+  "D1.08": [
+    {
+      "kind": "choice", "sourceTask": 0, "prompt": "Welche Schreibung hat nach „Ki“ den passenden nächsten Buchstaben?",
+      "cards": ["Du willst das Wort „Kino“ schreiben.", "Sprich es in zwei Silben."],
+      "options": ["Kimo", "Kino", "Kiro"], "answer": "Kino",
+      "hint": "Hör auf den Beginn der zweiten Silbe.", "hintTr": "İkinci hecenin başını dinle.",
+      "explanation": "Das Wort heißt Ki-no. Die zweite Silbe fängt mit n an."
+    },
+    {
+      "kind": "order", "sourceTask": 1, "prompt": "Ordne die Schritte zum Schreiben aus dem Kopf. Du hast eine Vorlage mit dem Übungswort.",
+      "cards": ["Übungswort: „Sofa“", "Papier zum Zudecken", "Schreibheft zum Prüfen"],
+      "sequence": ["Vorlage ansehen und das Wort sprechen.", "Vorlage zudecken und das Wort schreiben.", "Vorlage öffnen und beide Wörter vergleichen."],
+      "hint": "Zum Schreiben aus dem Kopf darfst du das Wort kurz nicht sehen.", "hintTr": "Kelimeyi aklından yazarken bir süre örneğe bakma.",
+      "explanation": "Erst prägst du dir das Wort ein. Dann schreibst du es ohne Vorlage. Zum Schluss prüfst du es."
+    }
+  ],
+  "D1.09": [
+    {
+      "kind": "choice", "sourceTask": 1, "prompt": "Was passt zu mehreren Stühlen?",
+      "cards": ["Auf einem Bild ist ein Stuhl.", "Auf dem zweiten Bild siehst du drei davon."],
+      "options": ["drei Stuhlen", "drei Stuhl", "drei Stühle"], "answer": "drei Stühle",
+      "hint": "Sprich nacheinander „ein Stuhl“ und „drei …“.", "hintTr": "Sırayla „ein Stuhl“ ve „drei …“ de.",
+      "explanation": "„Stühle“ ist die Mehrzahl. Aus u wird ü und am Ende steht e."
+    },
+    {
+      "kind": "order", "sourceTask": 2, "prompt": "Baue zuerst das lange Wort für ein kleines Heft und setze das Satzzeichen zuletzt.",
+      "cards": ["Grundwort: „Heft“", "Für klein: „chen“", "Der Satz lautet: „Das ist ein …“"],
+      "sequence": ["Heft", "chen", "."],
+      "hint": "Setz erst das kleine Wort zusammen. Denk anschließend an das Satzende.", "hintTr": "Önce küçültülmüş kelimeyi oluştur. Sonra cümle sonunu düşün.",
+      "explanation": "Heft und chen ergeben „Heftchen“. Vollständig heißt der Satz „Das ist ein Heftchen.“"
+    }
+  ],
+  "D1.10": [
+    {
+      "kind": "order", "sourceTask": 2, "prompt": "Ordne die Wörter zu einer Aussage. Beginne mit „Der Hahn“.",
+      "cards": ["Ein Hahn auf dem Zaun", "Ein lauter Ruf am Morgen"],
+      "sequence": ["Der Hahn", "kräht", "am Morgen."],
+      "hint": "Sag nach „Der Hahn“, was er tut.", "hintTr": "„Der Hahn“ ifadesinden sonra horozun ne yaptığını söyle.",
+      "explanation": "„kräht“ sagt, was der Hahn tut. Die letzte Wortgruppe sagt, wann er kräht."
+    },
+    {
+      "kind": "choice", "sourceTask": 1, "prompt": "Welcher Buchstabe steht in der Vorlage, obwohl du am Beginn F hörst?",
+      "cards": ["Vorlage: „Vogel“", "Sprich „Vogel“ langsam."],
+      "options": ["V", "F", "W"], "answer": "V",
+      "hint": "Vergleiche, was du siehst und was du hörst.", "hintTr": "Gördüğün harfle duyduğun sesi karşılaştır.",
+      "explanation": "„Vogel“ beginnt geschrieben mit V. Hier steht V für den Laut, den du auch bei F hörst."
+    }
+  ],
+  "D2.01": [
+    {
+      "kind": "order", "sourceTask": 1, "prompt": "Bringe den kurzen Klassenrat in eine faire Reihenfolge. Am Anfang wird das Problem genannt.",
+      "cards": ["Ihr redet über einen Platz für eine Spielkiste.", "Zwei Kinder haben unterschiedliche Ideen.", "Die Regel lautet: Jedes Kind darf ausreden."],
+      "sequence": ["Das Problem benennen.", "Die Gründe beider Kinder anhören.", "Gemeinsam einen Platz wählen."],
+      "hint": "Für die Wahl musst du beide Gründe kennen.", "hintTr": "Seçim yapmadan önce iki nedeni de öğrenmelisin.",
+      "explanation": "Wenn alle das Problem kennen und beide Gründe gehört haben, können sie gemeinsam entscheiden."
+    },
+    {
+      "kind": "choice", "sourceTask": 0, "prompt": "Was könntest du sagen, damit dein Gegenüber weiß, was dich stört und was dir hilft?",
+      "cards": ["Du zeichnest an einem Tisch.", "Das Kind neben dir schiebt sein Plakat auf dein Blatt."],
+      "options": ["Immer nimmst du den ganzen Tisch ein!", "Mein Blatt wird zugedeckt. Kannst du das Plakat ein Stück zu dir schieben?", "Dein Plakat ist viel zu bunt."], "answer": "Mein Blatt wird zugedeckt. Kannst du das Plakat ein Stück zu dir schieben?",
+      "hint": "Beschreibe, was gerade passiert, und stelle eine Bitte.", "hintTr": "Şu anda ne olduğunu anlat ve bir ricada bulun.",
+      "explanation": "Die beiden Sätze nennen den Grund und bieten eine konkrete Lösung, ohne das Kind anzugreifen."
+    }
+  ],
+  "D2.02": [
+    {
+      "kind": "order", "sourceTask": 0, "prompt": "Ordne die Sprechgruppen für das Vorlesen. Sorge dafür, dass „der Wind“ zusammenbleibt. Beginne mit „Auf“.",
+      "cards": ["Du liest vor einer Gruppe.", "Du willst den Ort zuerst nennen."],
+      "sequence": ["Auf der Wiese", "dreht der Wind", "heute das Windrad."],
+      "hint": "Sprich jede Karte in einem Zug. Probe den Satz laut.", "hintTr": "Her kartı bir bütün olarak söyle. Cümleyi yüksek sesle dene.",
+      "explanation": "Die Wortgruppe „Auf der Wiese“ nennt den Ort. „Dreht der Wind“ leitet die Handlung ein. „Heute das Windrad“ beendet den Satz."
+    },
+    {
+      "kind": "choice", "sourceTask": 2, "prompt": "Wie zeigst du beim Sprechen, dass du vorsichtig warnst?",
+      "cards": ["Du siehst einen wackelnden Turm aus Bausteinen.", "Du sagst: „Pass auf, der Turm wackelt!“"],
+      "options": ["Ich singe die Wörter so, dass man sie kaum versteht.", "Ich sage „der Turm“ und lasse den Rest weg.", "Ich spreche klar und betone „wackelt“."], "answer": "Ich spreche klar und betone „wackelt“.",
+      "hint": "Deine Stimme soll die wichtige Nachricht hörbar machen.", "hintTr": "Sesin, önemli uyarının duyulmasını sağlamalı.",
+      "explanation": "Mit deutlicher Sprache und Betonung weiß das andere Kind, worauf es achten soll."
+    }
+  ],
+  "D2.03": [
+    {
+      "kind": "order", "sourceTask": 1, "prompt": "Lies den Gebrauchstext und ordne die Schritte zum Malen.",
+      "cards": ["Pinsel, Becher, Wasser und Farbe", "„Fülle den Becher mit Wasser. Mach den Pinsel nass. Nimm dann Farbe auf.“"],
+      "sequence": ["Den Becher mit Wasser füllen.", "Den Pinsel nass machen.", "Farbe mit dem nassen Pinsel aufnehmen."],
+      "hint": "Die Karte mit der Farbe passt zu „dann“.", "hintTr": "Boyayla ilgili kart „dann“ (sonra) sözcüğüne uyar.",
+      "explanation": "Der Becher liefert das Wasser für den Pinsel. „Dann“ weist auf den letzten Schritt hin."
+    },
+    {
+      "kind": "choice", "sourceTask": 2, "prompt": "Welche Zeile beantwortet die Frage, was du für den Ausflug brauchst?",
+      "cards": ["Ziel: Tiergehege", "Treffen: 9 Uhr beim Schultor", "Mitnehmen: Jause und Wasser"],
+      "options": ["Mitnehmen: Jause und Wasser", "Ziel: Tiergehege", "Treffen: 9 Uhr beim Schultor"], "answer": "Mitnehmen: Jause und Wasser",
+      "hint": "Suche eine Zeile über Dinge für die Schultasche.", "hintTr": "Çantaya koyacağın şeyleri anlatan satırı ara.",
+      "explanation": "„Mitnehmen“ nennt die beiden Sachen für den Ausflug. Die anderen Zeilen antworten auf „Wohin?“ und „Wann?“."
+    }
+  ],
+  "D2.04": [
+    {
+      "kind": "order", "sourceTask": 1, "prompt": "Ordne die Handlung so, dass man erkennt, warum das Kind auf einmal flüstert.",
+      "cards": ["Eine Stimme wird leiser.", "Lies: „Im Zimmer rief Elif nach dem Kater. Auf dem Sofa lag ein Baby und schlief. Als Elif das sah, wurde ihre Stimme ganz leise.“"],
+      "sequence": ["Elif ruft nach dem Kater.", "Elif bemerkt das schlafende Baby.", "Elif spricht ganz leise."],
+      "hint": "Such die Handlung, auf die sich „als Elif das sah“ bezieht.", "hintTr": "Elif'in neyi gördüğünü anlatan bölümü ara.",
+      "explanation": "Elif senkt die Stimme, nachdem sie das Baby gesehen hat. Wahrscheinlich möchte sie es nicht wecken."
+    },
+    {
+      "kind": "choice", "sourceTask": 2, "prompt": "In welchem Medium kannst du am ehesten nachsehen, wie lange ein Marienkäfer lebt?",
+      "cards": ["Ein kurzer Comic: „Marienkäfer auf dem Mond“", "Ein Bestimmungsbuch: „Insekten und ihr Leben“", "Ein Hörspiel: „Das letzte Geheimnis im Wald“"],
+      "options": ["Im Comic", "Im Bestimmungsbuch", "Im Hörspiel"], "answer": "Im Bestimmungsbuch",
+      "hint": "Du suchst eine nachprüfbare Information zu einem Insekt.", "hintTr": "Bir böcek hakkında doğrulanabilir bilgi arıyorsun.",
+      "explanation": "Das Bestimmungsbuch beschreibt echte Insekten. Comic und Hörspiel können erfundene Geschichten erzählen."
+    }
+  ],
+  "D2.05": [
+    {
+      "kind": "order", "sourceTask": 1, "prompt": "Ordne den Zettel. Beginne mit der Anrede und schließe mit dem Gruß.",
+      "cards": ["Eine Jause für die Gruppe", "Am Dienstag", "In der Schulküche"],
+      "sequence": ["Liebe Gruppe,", "am Dienstag machen wir in der Schulküche gemeinsam Jause.", "Bis bald!"],
+      "hint": "Zwischen Begrüßung und Gruß steht, worum es geht.", "hintTr": "Selamlama ile veda arasına asıl bilgi gelir.",
+      "explanation": "Die Anrede spricht die Gruppe an. Dann folgt die Nachricht. „Bis bald!“ schließt sie ab."
+    },
+    {
+      "kind": "choice", "sourceTask": 2, "prompt": "Welche Fassung eignet sich als erster Satz einer erfundenen Geschichte?",
+      "cards": ["Figur: ein kleiner Roboter", "Ort: im Treppenhaus", "Überraschung: aus einem Karton kommt Musik"],
+      "options": ["Bitte räumt am Freitag alle Kartons weg.", "Treppen sind meist aus Holz, Stein oder Beton.", "Auf der dritten Stufe blieb der Roboter stehen, denn aus einem Karton erklang Musik."], "answer": "Auf der dritten Stufe blieb der Roboter stehen, denn aus einem Karton erklang Musik.",
+      "hint": "Eine Geschichte kann eine Figur in einer überraschenden Lage zeigen.", "hintTr": "Bir öykü, bir karakteri şaşırtıcı bir durum içinde gösterebilir.",
+      "explanation": "Der Satz führt Figur, Ort und ein überraschendes Ereignis ein."
+    }
+  ],
+  "D2.06": [
+    {
+      "kind": "order", "sourceTask": 1, "prompt": "Ordne die Prüfschritte für die Notiz. Beginne mit Lesen und vergleiche erst nach dem Ergänzen.",
+      "cards": ["Notiz: „Komm gleich zum Tor. Die Probe dauert bis fünf.“", "Es gibt zwei Tore. Die Empfängerin weiß nicht, welches gemeint ist."],
+      "sequence": ["Die Notiz als Empfängerin lesen.", "Das genaue Tor in der Nachricht ergänzen.", "Überprüfen, ob die neue Fassung den Ort klar nennt."],
+      "hint": "Erst findest du die Lücke. Danach kannst du sie füllen und prüfen.", "hintTr": "Önce eksik yeri bul. Sonra tamamla ve kontrol et.",
+      "explanation": "Beim Lesen fällt die unklare Stelle auf. Nach dem Ergänzen kannst du prüfen, ob sie jetzt verständlich ist."
+    },
+    {
+      "kind": "choice", "sourceTask": 0, "prompt": "Welche Überarbeitung stellt zwei vollständige Aussagen wieder her?",
+      "cards": ["Entwurf: „heute scheint die Sonne wir machen einen Spaziergang“", "Beim Vorlesen hörst du nach „Sonne“ einen Abschluss."],
+      "options": ["Heute scheint die Sonne. Wir machen einen Spaziergang.", "Heute scheint. Die Sonne wir machen einen Spaziergang.", "heute scheint die Sonne. wir machen einen Spaziergang."], "answer": "Heute scheint die Sonne. Wir machen einen Spaziergang.",
+      "hint": "Ein Satz beginnt groß und endet hier mit einem Punkt.", "hintTr": "Cümle büyük harfle başlar ve burada noktayla biter.",
+      "explanation": "Der Punkt trennt die beiden Aussagen. „Heute“ und „Wir“ beginnen groß."
+    }
+  ],
+  "D2.07": [
+    {
+      "kind": "order", "sourceTask": 1, "prompt": "Ordne die Schritte, mit denen du die zwei Wörter in deiner Schulschrift übst. Schau zuerst nach der Form des großen Buchstabens.",
+      "cards": ["Schulschrift-Vorlage: großes S", "Übungswörter: „der Sand“, „der Sattel“", "Schreibheft mit Zeilen"],
+      "sequence": ["Großes S in der Vorlage ansehen und nachfahren.", "Die Wörter mit dem großen S ins Heft schreiben.", "Buchstabenform und Wortabstand mit der Vorlage vergleichen."],
+      "hint": "Vergleichen kannst du gut, sobald etwas im Heft steht.", "hintTr": "Defterine yazdıktan sonra örnekle karşılaştırabilirsin.",
+      "explanation": "Du findest zuerst die Form, schreibst dann die Wörter und prüfst zum Schluss deine Schrift."
+    },
+    {
+      "kind": "choice", "sourceTask": 0, "prompt": "Welches Wort gehört in die Lücke und ist richtig geschrieben?",
+      "cards": ["„Wir sehen Sterne am …“", "Gesucht ist das Wort für das, was sich hoch über dir wölbt."],
+      "options": ["Himel", "Himmel", "himmel"], "answer": "Himmel",
+      "hint": "Sprich das Wort. Vergleiche Anfang und Mitte mit einem bekannten Übungswort.", "hintTr": "Kelimeyi söyle. Başını ve ortasını bildiğin örnekle karşılaştır.",
+      "explanation": "„Himmel“ hat ein großes H und zwei m. Es ist hier ein Nomen."
+    }
+  ],
+  "D2.08": [
+    {
+      "kind": "order", "sourceTask": 0, "prompt": "Sortiere drei Wörter für das Wörterbuch. Alle fangen mit „Ko“ an.",
+      "cards": ["Gemeinsamer Anfang: Ko", "Schau auf r, n und p hinter dem Anfang."],
+      "sequence": ["Konto", "Kopf", "Korb"],
+      "hint": "Vergleiche bei gleichem Anfang die nächste Stelle im Alphabet.", "hintTr": "Başlangıçlar aynıysa bir sonraki harfi alfabeye göre karşılaştır.",
+      "explanation": "Nach Ko kommen die verschiedenen Buchstaben n, p und r in dieser Reihenfolge."
+    },
+    {
+      "kind": "choice", "sourceTask": 1, "prompt": "Aus welchen zwei ganzen Wörtern besteht „Wintermantel“?",
+      "cards": ["Zusammengesetztes Nomen: „Wintermantel“", "Es nennt ein Kleidungsstück und die passende Jahreszeit."],
+      "options": ["Wind und Mantel", "Winter und Mal", "Winter und Mantel"], "answer": "Winter und Mantel",
+      "hint": "Suche die Grenze zwischen Jahreszeit und Kleidungsstück.", "hintTr": "Mevsimin bittiği ve giysinin başladığı yeri bul.",
+      "explanation": "„Winter“ und „Mantel“ bleiben als ganze Wörter erkennbar. Das zusammengesetzte Nomen beginnt groß."
+    }
+  ],
+  "D2.09": [
+    {
+      "kind": "order", "sourceTask": 2, "prompt": "Lege zuerst die Vorsilbe, dann den Stamm, zuletzt die Endung des Verbs. Das neue Wort soll aus diesen drei angegebenen Teilen bestehen.",
+      "cards": ["Wortstamm: les", "Endung: en", "Vorsilbe: aus"],
+      "sequence": ["aus", "les", "en"],
+      "hint": "Vorn steht „aus“. Die Endung kommt hinter den Stamm.", "hintTr": "„aus“ öne gelir. Ek, kökün arkasına gelir.",
+      "explanation": "Der Bauplan ergibt das Wort „auslesen“. „les“ ist der gemeinsame Teil mit „lesen“."
+    },
+    {
+      "kind": "choice", "sourceTask": 0, "prompt": "Welches Wort gehört zur Familie von „kochen“?",
+      "cards": ["Grundwort: „kochen“", "Suche den gleichen Stamm „koch“."],
+      "options": ["Kochlöffel", "Kohlkopf", "Keksdose"], "answer": "Kochlöffel",
+      "hint": "Nicht jedes Wort aus der Küche hat den gesuchten Stamm.", "hintTr": "Mutfakla ilgili her kelimede aradığın kök bulunmaz.",
+      "explanation": "„Kochlöffel“ enthält Koch. Die anderen Wörter gehören zum Thema Küche, haben aber einen anderen Wortstamm."
+    }
+  ],
+  "D2.10": [
+    {
+      "kind": "order", "sourceTask": 0, "prompt": "Baue eine Frage. Fange mit dem Tunwort an und lege die Frage als ganzen Satz.",
+      "cards": ["Thema: auf jemanden warten", "Wen sprichst du an? „du“"],
+      "sequence": ["Wartest", "du", "auf mich?"],
+      "hint": "Bei dieser Ja-Nein-Frage steht das Tunwort vor „du“.", "hintTr": "Bu evet-hayır sorusunda fiil „du“dan önce gelir.",
+      "explanation": "„Wartest du auf mich?“ beginnt mit dem finiten Verb. Am Ende steht das Fragezeichen."
+    },
+    {
+      "kind": "choice", "sourceTask": 2, "prompt": "Welches Wort beschreibt, wie der Frosch ist?",
+      "cards": ["Wer? „Der … Frosch“", "Was tut er? „springt“", "Satz: „Der grüne Frosch springt.“"],
+      "options": ["Frosch", "grüne", "springt"], "answer": "grüne",
+      "hint": "Ein Eigenschaftswort beantwortet die Frage „Wie ist er?“.", "hintTr": "Sıfat, „Nasıl?“ sorusunu yanıtlar.",
+      "explanation": "„Grüne“ beschreibt die Farbe. „Frosch“ benennt das Tier. „Springt“ nennt die Handlung."
+    }
+  ],
+  "D3.01": [
+    {
+      "kind": "order", "sourceTask": 1, "prompt": "Lass dir die Meldung vorlesen oder lies sie selbst. Ordne dann die benötigten Informationen nach „Wann?“, „Wo treffen?“, „Was mitbringen?“.",
+      "cards": ["„Morgen sammeln wir Blätter. Bringt ein leeres Kuvert mit. Wir treffen uns um 10 Uhr am Schultor.“", "Drei Stichwörter reichen für die Merkliste."],
+      "sequence": ["morgen um 10 Uhr", "am Schultor", "ein leeres Kuvert"],
+      "hint": "Unterscheide die Zeit, den Treffpunkt und das Material.", "hintTr": "Zamanı, buluşma yerini ve getirilecek şeyi birbirinden ayır.",
+      "explanation": "„Morgen um 10 Uhr“ nennt die Zeit, „am Schultor“ den Ort, „ein leeres Kuvert“ das Material. Die Fragen geben die Reihenfolge vor."
+    },
+    {
+      "kind": "choice", "sourceTask": 0, "prompt": "Welche Nachfrage klärt die ungenaue Stelle im Auftrag?",
+      "cards": ["Du hörst: „Legt nach der Pause die Hefte auf den Tisch dort.“", "Im Raum stehen mehrere Tische gleich nebeneinander.", "Du möchtest das Heft an den richtigen Platz legen."],
+      "options": ["Ist die Pause schon aus?", "Welche Farbe hat das Heft?", "Welchen Tisch meinst du genau?"], "answer": "Welchen Tisch meinst du genau?",
+      "hint": "„Dort“ zeigt dir den Ort noch nicht genau.", "hintTr": "„Dort“ (orada), tam olarak hangi yerin kastedildiğini söylemiyor.",
+      "explanation": "Die Frage nach dem Tisch klärt genau die Stelle, die du zum Ausführen brauchst."
+    }
+  ],
+  "D3.02": [
+    {
+      "kind": "order", "sourceTask": 1, "prompt": "Gliedere die Vorführung. Begrüße erst, erkläre dann das Material und kündige zuletzt die Vorführung an.",
+      "cards": ["Publikum: eine Gruppe jüngerer Kinder", "Gegenstand: ein Schattentheater", "Du hast eine Lampe und Papierfiguren."],
+      "sequence": ["Guten Morgen, ich stelle euch unser Schattentheater vor.", "Dafür brauchen wir eine Lampe und diese Papierfiguren.", "Jetzt zeige ich euch, wie die Figuren als Schatten sichtbar werden."],
+      "hint": "Die Gruppe soll die Gegenstände schon kennen, wenn die Vorführung beginnt.", "hintTr": "Gösteri başlamadan önce gruptakiler kullanılacak nesneleri tanımalı.",
+      "explanation": "Mit dem Einstieg erfährt die Gruppe das Thema. Die Materialerklärung bereitet die Vorführung vor."
+    },
+    {
+      "kind": "choice", "sourceTask": 2, "prompt": "Welche Anrede passt, wenn du eine dir unbekannte Museumsmitarbeiterin bei einer Führung fragst?",
+      "cards": ["Du kommst neu in einen Ausstellungsraum.", "Du brauchst Hilfe mit dem Plan."],
+      "options": ["Entschuldigen Sie, können Sie mir bitte den Raum auf dem Plan zeigen?", "Hey, gib mir den Plan, ich weiß schon alles.", "Kannst du mir den Raum zeigen, Nachbarin?"], "answer": "Entschuldigen Sie, können Sie mir bitte den Raum auf dem Plan zeigen?",
+      "hint": "Überlege, wie du die Person höflich ansprichst.", "hintTr": "Bu kişiye nasıl nazikçe hitap edebileceğini düşün.",
+      "explanation": "Die Anrede „Sie“ und die Bitte passen zu dieser ersten Begegnung bei der Führung."
+    }
+  ],
+  "D3.03": [
+    {
+      "kind": "order", "sourceTask": 0, "prompt": "Ordne die drei Schritte einer gezielten Suche im Aushang. Du möchtest wissen, welches Material du für den Kurs brauchst.",
+      "cards": ["„Kurs: Drucken mit Formen“", "„Anmeldung: bis Freitag“", "„Material: Schürze und zwei Blatt Papier“"],
+      "sequence": ["Das Leseziel festlegen: Was brauche ich?", "Die Überschriften überfliegen und die Zeile „Material“ finden.", "Die beiden nötigen Dinge in dieser Zeile genau lesen."],
+      "hint": "Erst klärst du, was du wissen willst. Dann suchst du danach.", "hintTr": "Önce neyi öğrenmek istediğini belirle. Sonra onu ara.",
+      "explanation": "Mit dem Leseziel kannst du wichtige von weniger wichtigen Zeilen unterscheiden und gezielt nachlesen."
+    },
+    {
+      "kind": "choice", "sourceTask": 2, "prompt": "Was bedeutet das unbekannte Wort in diesem Satz?",
+      "cards": ["„Die Futterstelle ist windgeschützt. Hinter der dichten Hecke weht der Wind kaum.“", "Nutze die Wortteile „Wind“ und „geschützt“ sowie den Nachbarsatz."],
+      "options": ["Die Stelle liegt besonders hoch.", "Der Wind erreicht den Platz kaum.", "Der Wind bläst dort ungebremst."], "answer": "Der Wind erreicht den Platz kaum.",
+      "hint": "Der zweite Satz zeigt, was am Platz weniger stark zu spüren ist.", "hintTr": "İkinci cümle, o yerde neyin daha az hissedildiğini gösteriyor.",
+      "explanation": "Die Hecke hält hier einen Teil des Windes ab. Deshalb ist die Futterstelle windgeschützt."
+    }
+  ],
+  "D3.04": [
+    {
+      "kind": "order", "sourceTask": 1, "prompt": "Ordne die Handlung zum Nachspielen. Lies genau, wann die Figur zögert und wann sie handelt.",
+      "cards": ["„Mina hört hinter der Tür ein leises Wimmern. Sie hält inne. Erst danach drückt sie die Klinke hinunter.“", "Stell dir den Abstand zwischen Geräusch und Öffnen vor."],
+      "sequence": ["Sie hört ein Geräusch.", "Sie hält inne.", "Sie öffnet die Tür."],
+      "hint": "„Erst danach“ trennt das Zögern vom nächsten Tun.", "hintTr": "„Erst danach“ (ancak ondan sonra), duraksamayı bir sonraki eylemden ayırır.",
+      "explanation": "Die Pause zwischen Geräusch und Öffnen kann Spannung erzeugen. Beim Nachspielen kannst du sie hörbar oder sichtbar machen."
+    },
+    {
+      "kind": "choice", "sourceTask": 0, "prompt": "Welche Deutung lässt sich am besten mit einer Stelle aus dem Text belegen?",
+      "cards": ["„Als der Bus losfuhr, winkte Cem auch noch, als seine Freundin schon kaum zu sehen war. Im leeren Sitz neben ihm lag ihr vergessener Handschuh.“", "Achte darauf, was Cem tut und worauf sein Blick gerichtet ist."],
+      "options": ["Cem findet den Bus zu langsam, weil der Sitz leer ist.", "Cem will den Handschuh wegwerfen, weil er winkt.", "Der Abschied ist Cem wichtig, denn er winkt besonders lange."], "answer": "Der Abschied ist Cem wichtig, denn er winkt besonders lange.",
+      "hint": "Suche eine Handlung, die zur Deutung passt.", "hintTr": "Yorumla uyumlu bir davranış ara.",
+      "explanation": "Das lange Winken kann zeigen, dass der Abschied für Cem wichtig ist. Für die anderen Absichten gibt der Text keinen Beleg."
+    }
+  ],
+  "D3.05": [
+    {
+      "kind": "order", "sourceTask": 2, "prompt": "Ordne die Arbeitsschritte für eine Schablone aus Papier. Am Ende soll die Figur auf einem neuen Blatt sein.",
+      "cards": ["Du brauchst: festes Papier mit einer aufgezeichneten Figur, eine Schere, Bleistift und ein leeres Blatt.", "Das Ergebnis: Der Umriss ist auf das leere Blatt übertragen."],
+      "sequence": ["Die Figur am Rand ausschneiden.", "Die ausgeschnittene Figur auf das leere Blatt legen.", "Mit dem Stift um den Rand der Figur fahren."],
+      "hint": "Was brauchst du als Form, bevor du den Rand nachfahren kannst?", "hintTr": "Kenarından çizmeden önce hangi şekle ihtiyacın var?",
+      "explanation": "Die ausgeschnittene Form ist die Schablone. Erst wenn sie auf dem neuen Blatt liegt, kannst du ihren Rand nachfahren."
+    },
+    {
+      "kind": "choice", "sourceTask": 1, "prompt": "Welcher Satz passt als Lösung in den Erzählplan?",
+      "cards": ["Anfang: Ayla baut eine Kugelbahn.", "Problem: Die Kugel bleibt an einem zu hohen Rand hängen.", "Lösung: Eine Veränderung sorgt dafür, dass die Kugel ins Ziel rollt."],
+      "options": ["Ayla senkt den Rand und die Kugel rollt in die Schachtel.", "Ayla nimmt die Kugel aus dem Regal und beginnt zu bauen.", "Ayla merkt, dass die Kugel vor dem Rand feststeckt."], "answer": "Ayla senkt den Rand und die Kugel rollt in die Schachtel.",
+      "hint": "Die Lösung soll zeigen, was sich durch Aylas Handlung ändert.", "hintTr": "Çözüm, Ayla'nın yaptığı şeyin neyi değiştirdiğini göstermeli.",
+      "explanation": "Die Veränderung am Rand löst das Problem. Die anderen Sätze passen zum Anfang oder zum Problem."
+    }
+  ],
+  "D3.06": [
+    {
+      "kind": "order", "sourceTask": 2, "prompt": "Ordne eine Überarbeitung. Markiere zuerst, ersetze dann und lies die fertige Stelle erneut.",
+      "cards": ["Entwurf: „Der Hund ging leise durch den Garten.“", "Kriterium: Die Bewegung soll genauer und für Lesende leicht vorstellbar sein."],
+      "sequence": ["„Ging leise“ als überarbeitbare Stelle markieren.", "Ein treffenderes Verb wie „schlich“ einsetzen.", "Den ganzen Satz erneut lesen und prüfen, ob der Eindruck passt."],
+      "hint": "Du musst erst die Stelle finden, bevor du sie änderst.", "hintTr": "Bir bölümü değiştirmeden önce onu bulmalısın.",
+      "explanation": "Das Markieren zeigt, was du gezielt verbessern willst. Die Leseprobe am Schluss prüft, ob der Satz noch passt."
+    },
+    {
+      "kind": "choice", "sourceTask": 1, "prompt": "Welche Fassung eignet sich für Kinder, die beim Basteln mitmachen wollen?",
+      "cards": ["Entwurf: „Beginnt rechtzeitig und bringt das Nötige mit.“", "Die Sachangaben: Donnerstag um 14 Uhr, Werkraum, Schere und buntes Papier."],
+      "options": ["Die Veranstaltung beginnt pünktlich. Bring mit, was du brauchst.", "Komm am Donnerstag um 14 Uhr in den Werkraum. Bring eine Schere und buntes Papier mit.", "Am Donnerstag ist etwas im Werkraum. Bring bitte genug mit."], "answer": "Komm am Donnerstag um 14 Uhr in den Werkraum. Bring eine Schere und buntes Papier mit.",
+      "hint": "Prüfe, ob die Kinder Zeit, Ort und Material erfahren.", "hintTr": "Çocukların zamanı, yeri ve gerekli malzemeleri öğrenip öğrenmediğini kontrol et.",
+      "explanation": "Die erste Fassung nennt alle Angaben, die man beim Mitmachen braucht, mit vertrauten Wörtern."
+    }
+  ],
+  "D3.07": [
+    {
+      "kind": "order", "sourceTask": 1, "prompt": "Ordne die Prüfschritte für das Wort „Klei…“. Arbeite vom unsicheren Endlaut bis zur Schreibform.",
+      "cards": ["Ein Kleidungsstück: „das Klei…“", "Prüfwort: „die Kleider“", "Die Unsicherheit: d oder t?"],
+      "sequence": ["Den unsicheren Endlaut heraushören.", "Das Wort in die Mehrzahl setzen und den Mitlaut vor e hören.", "Den gehörten Mitlaut beim Schreiben der Einzahl verwenden."],
+      "hint": "Vor einem Selbstlaut hörst du den Mitlaut deutlicher.", "hintTr": "Ünsüzü, ünlüden önce daha net duyarsın.",
+      "explanation": "In „Kleider“ hörst du das d vor dem e. Deshalb steht d auch am Ende von „Kleid“."
+    },
+    {
+      "kind": "choice", "sourceTask": 2, "prompt": "Welches Wort schreibt man mit doppeltem Mitlaut, wenn du den Satz ergänzen willst?",
+      "cards": ["„Neben dem Kamin steht eine …“", "Gemeint ist ein Gefäß zum Gießen im Garten.", "Sprich das Wort und achte auf den kurzen betonten Laut."],
+      "options": ["Kane", "Kahne", "Kanne"], "answer": "Kanne",
+      "hint": "Hör auf das kurze a nach K.", "hintTr": "K'den sonraki kısa a sesine dikkat et.",
+      "explanation": "In „Kanne“ steht nach dem kurzen betonten a ein doppeltes n."
+    }
+  ],
+  "D3.08": [
+    {
+      "kind": "order", "sourceTask": 2, "prompt": "Ordne die Strategie zum Wort „Räder“. Du brauchst zuerst das verwandte Wort mit a und begründest am Schluss deine Wahl.",
+      "cards": ["Du hörst einen Laut, der als ä oder e geschrieben werden kann.", "„Räder“ ist die Mehrzahl von „Rad“."],
+      "sequence": ["Das verwandte Wort „Rad“ finden.", "Die Stelle nach dem R in beiden Wortformen vergleichen.", "Begründen, warum in der Mehrzahl ä geschrieben wird."],
+      "hint": "Prüfe, was beim Wechsel zur Mehrzahl aus a wird.", "hintTr": "Çoğul biçimde a harfinin neye dönüştüğünü incele.",
+      "explanation": "„Rad“ enthält a. Beim Bilden der Mehrzahl entsteht „Räder“ mit ä. So erklärt die Wortfamilie die Schreibung."
+    },
+    {
+      "kind": "choice", "sourceTask": 1, "prompt": "Bei „Wir fliegen mit einem …“ bist du unsicher, wie man das Wort für Hubschrauber schreibt. Welcher Wörterbucheintrag gibt dir Auskunft?",
+      "cards": ["Du bist beim Wort für das Fluggerät zwischen i und ie unsicher.", "Drei alphabetische Einträge stehen zur Auswahl."],
+      "options": ["Helikopter", "Helm", "hier"], "answer": "Helikopter",
+      "hint": "Suche den Eintrag für das Fluggerät und vergleiche die Stelle nach l.", "hintTr": "Uçan aracın sözlükteki maddesini bul ve l harfinden sonraki yeri karşılaştır.",
+      "explanation": "„Helikopter“ nennt das Fluggerät und zeigt die richtige Schreibung mit i."
+    }
+  ],
+  "D3.09": [
+    {
+      "kind": "order", "sourceTask": 2, "prompt": "Ordne die Verben vom leisesten zum lautesten im beschriebenen Gespräch.",
+      "cards": ["Eine Warnung über den Hof: brüllen", "Eine Nachricht nur fürs Nachbarkind: flüstern", "Ein Gespräch bei Zimmerlautstärke: sprechen"],
+      "sequence": ["flüstern", "sprechen", "brüllen"],
+      "hint": "Stell dir vor, wie weit die Stimme jeweils zu hören wäre.", "hintTr": "Her durumda sesin ne kadar uzaktan duyulacağını düşün.",
+      "explanation": "Beim Flüstern ist die Stimme sehr leise. Sprechen liegt hier dazwischen. Brüllen ist sehr laut."
+    },
+    {
+      "kind": "choice", "sourceTask": 1, "prompt": "Welches Adjektiv aus dem Nomen „Nebel“ passt in den Satz?",
+      "cards": ["Grundwort: „Nebel“", "„Am Morgen war es auf dem Feld …“"],
+      "options": ["Nebelbank", "neblig", "benebeln"], "answer": "neblig",
+      "hint": "Gesucht ist ein Eigenschaftswort für das Wetter.", "hintTr": "Havayı anlatan bir sıfat aranıyor.",
+      "explanation": "„Neblig“ beschreibt eine Eigenschaft des Wetters. „Nebelbank“ ist ein Nomen, „benebeln“ ein Verb."
+    }
+  ],
+  "D3.10": [
+    {
+      "kind": "order", "sourceTask": 2, "prompt": "Stelle den Satz um. Beginne mit der Ortsangabe und lass „die beiden Kinder“ zusammen.",
+      "cards": ["Ausgangssatz: „Die beiden Kinder zeichnen im Hort.“", "Eine Stelle soll beim Umstellen ganz nach vorn."],
+      "sequence": ["Im Hort", "zeichnen", "die beiden Kinder."],
+      "hint": "Das Verb bleibt im Aussagesatz an zweiter Satzgliedposition.", "hintTr": "Bildirme cümlesinde fiil ikinci öge olarak kalır.",
+      "explanation": "„Im Hort“ ist die Ortsangabe. Sie rückt als ganze Wortgruppe nach vorn. Danach folgt das Verb „zeichnen“."
+    },
+    {
+      "kind": "choice", "sourceTask": 1, "prompt": "Welche Form passt im Präteritum in den Satz für gestern?",
+      "cards": ["Heute: „Nuri findet den Zettel.“", "Gestern: „Nuri … den Zettel.“"],
+      "options": ["findet", "finden", "fand"], "answer": "fand",
+      "hint": "Sprich die Form mit „gestern“, so wie du sie in einer Erzählung lesen könntest.", "hintTr": "Biçimi „dün“ ile birlikte, bir öyküde okuyabileceğin gibi söyle.",
+      "explanation": "„Fand“ ist das Präteritum von „finden“. „Findet“ steht hier im Präsens."
+    }
+  ],
+  "D4.01": [
+    {
+      "kind": "order", "sourceTask": 2, "prompt": "Ordne, wie du als Gesprächsleitung auf eine Unterbrechung reagierst. Erst soll die unterbrochene Person zu Ende sprechen können.",
+      "cards": ["Thema: Mehr Platz im Fahrradständer", "Nora spricht gerade.", "Ein Kind ruft dazwischen und möchte widersprechen."],
+      "sequence": ["Ruhig um eine kurze Pause bitten und Nora ausreden lassen.", "Den Beitrag in einem Satz zusammenfassen und bei Nora nachfragen.", "Dann dem Kind mit dem Einwand das Wort geben."],
+      "hint": "Sichere zuerst das Rederecht. Prüfe, was du verstanden hast.", "hintTr": "Önce söz hakkını koru. Sonra neyi anladığını kontrol et.",
+      "explanation": "Die Reihenfolge sichert den laufenden Beitrag und zeigt, was die Runde gehört hat. Dann ist Platz für den Einwand."
+    },
+    {
+      "kind": "choice", "sourceTask": 1, "prompt": "Welcher Satz fasst beide Anliegen der Gruppe fair zusammen?",
+      "cards": ["Am Bach: Ein Teil der Klasse möchte Kaulquappen beobachten.", "Ein anderer Teil möchte beim Beobachten möglichst wenig am Ufer stehen.", "Gemeinsames Ziel: Die Tiere sollen ungestört bleiben."],
+      "options": ["Ein Teil möchte die Tiere beobachten. Andere wünschen Abstand zum Ufer, damit der Platz ruhig bleibt.", "Wer beobachten möchte, will die Tiere bestimmt erschrecken.", "Die ganze Gruppe hat beschlossen, dass niemand den Bach ansehen darf."], "answer": "Ein Teil möchte die Tiere beobachten. Andere wünschen Abstand zum Ufer, damit der Platz ruhig bleibt.",
+      "hint": "Halte fest, was beide Gruppen wollen. Erfinde keine Motive.", "hintTr": "İki grubun da ne istediğini belirt. Söylenmeyen niyetler ekleme.",
+      "explanation": "Die Zusammenfassung nennt sowohl den Wunsch zu beobachten als auch das Anliegen, Abstand zu halten."
+    }
+  ],
+  "D4.02": [
+    {
+      "kind": "order", "sourceTask": 1, "prompt": "Ordne drei Sätze für einen kurzen Sachbericht. Nenne zuerst den Versuch, danach das Gesehene und zuletzt eine Vermutung.",
+      "cards": ["Versuch: Eine Larve auf trockenem und feuchtem Papier beobachten.", "Im Bericht ist Platz für eine Vermutung, die sich später prüfen lässt."],
+      "sequence": ["Ich legte feuchtes und trockenes Papier nebeneinander.", "Nach kurzer Zeit kroch die Larve auf das feuchte Papier.", "Ich vermute, dass sie Feuchtigkeit bevorzugt."],
+      "hint": "Was jemand wirklich sieht, gehört vor die Erklärung dafür.", "hintTr": "Gerçekte görülen şey, onu açıklayan yorumdan önce gelir.",
+      "explanation": "Der Aufbau trennt Vorbereitung, Beobachtung und Vermutung. Eine weitere Beobachtung könnte die Vermutung überprüfen."
+    },
+    {
+      "kind": "choice", "sourceTask": 2, "prompt": "Welche Antwort erklärt einem jüngeren Kind verständlich, wo die Luft entweicht?",
+      "cards": ["Du zeigst eine Pumpe mit einem lockeren Schlauch.", "Die Frage lautet: „Warum wird der Ball nicht voll?“"],
+      "options": ["Sag: „Es liegt am pneumatischen Druckverlust im Gesamtsystem.“", "Zeig auf den losen Anschluss und sag: „Hier strömt Luft heraus. Darum kommt weniger in den Ball.“", "Zeig auf den Ball und sag: „Das macht er manchmal.“"], "answer": "Zeig auf den losen Anschluss und sag: „Hier strömt Luft heraus. Darum kommt weniger in den Ball.“",
+      "hint": "Verbinde eine Geste mit einem Satz, den das Kind versteht.", "hintTr": "Bir hareketle çocuğun anlayabileceği bir cümleyi birleştir.",
+      "explanation": "Die passende Antwort zeigt den Ort und erklärt mit einfachen Wörtern, warum weniger Luft in den Ball gelangt."
+    }
+  ],
+  "D4.03": [
+    {
+      "kind": "order", "sourceTask": 1, "prompt": "Ordne die Leseschritte, um eine passende Öffnungszeit zu finden. Du suchst einen Termin nach 15 Uhr, an dem auch das Bastelzimmer offen ist.",
+      "cards": ["Mittwoch: 14–17 Uhr, Bastelzimmer nur bis 15 Uhr", "Freitag: 16–18 Uhr, Bastelzimmer offen", "Samstag: 10–13 Uhr, Bastelzimmer offen"],
+      "sequence": ["Das Leseziel mit beiden Bedingungen festhalten.", "Einträge mit Zeiten nach 15 Uhr heraussuchen.", "Bei diesen Einträgen die Öffnung des Bastelzimmers prüfen."],
+      "hint": "Ein Termin muss die Zeit und den Raum berücksichtigen.", "hintTr": "Uygun bir tarih hem saat hem de oda koşulunu karşılamalı.",
+      "explanation": "Nach dem Überfliegen der Zeiten bleiben Mittwoch und Freitag. Erst die Angaben zum Raum zeigen, dass Freitag passt."
+    },
+    {
+      "kind": "choice", "sourceTask": 2, "prompt": "Welche Bedeutung hat das unbekannte Wort in diesem Zusammenhang?",
+      "cards": ["„Der Weg verzweigt sich. Einer der Pfade führt zur Brücke, der andere zur Almhütte.“", "Die beiden Pfade beginnen am selben Punkt."],
+      "options": ["Am Rand wachsen besonders viele Bäume.", "Der Weg ist an der Stelle zu Ende.", "Der Weg teilt sich in Richtungen auf."], "answer": "Der Weg teilt sich in Richtungen auf.",
+      "hint": "Lies, zu welchen Zielen die Pfade führen.", "hintTr": "Patikaların hangi hedeflere gittiğini oku.",
+      "explanation": "Der Nachbarsatz nennt zwei Richtungen. „Verzweigt sich“ beschreibt, dass der Weg sich dort teilt."
+    }
+  ],
+  "D4.04": [
+    {
+      "kind": "order", "sourceTask": 2, "prompt": "Ordne die Schritte, mit denen du einen großen Werbehinweis auf einem Bildschirm einschätzt. Prüfe erst seinen Zweck, dann seine Wirkung und am Schluss die geforderte Handlung.",
+      "cards": ["Spielseite: „Nur noch heute! Klick hier, um kostenlos mitzumachen!“", "Darunter blinkt ein Feld, das nach einer Telefonnummer fragt.", "Du bist dir unsicher, was du tun sollst."],
+      "sequence": ["Feststellen, dass der Hinweis für eine Teilnahme wirbt.", "Erkennen, dass die knappe Frist und das Blinken Druck machen können.", "Die Preisgabe der Telefonnummer hinterfragen und bei Unsicherheit eine vertraute erwachsene Person fragen."],
+      "hint": "Ein auffälliges Angebot kann Druck machen. Schau auch, was es von dir verlangt.", "hintTr": "Dikkat çekici bir teklif baskı yaratabilir. Senden ne istendiğine de bak.",
+      "explanation": "Zweck und Wirkung sagen dir, wie das Angebot überzeugen will. Eine Telefonnummer ist eine persönliche Angabe, mit der du sorgfältig umgehst."
+    },
+    {
+      "kind": "choice", "sourceTask": 0, "prompt": "Was unterscheidet den Textausschnitt am deutlichsten von einem sachlichen Wetterbericht?",
+      "cards": ["„Der Nebel kroch / um jede Ecke / und legte sich / auf unser Dach.“", "Vergleiche Aufbau und Wortwahl mit einem Wetterbericht."],
+      "options": ["Der Text hat Verszeilen und beschreibt den Nebel wie ein Lebewesen.", "Der Text nennt Temperaturen und genaue Messzeiten.", "Der Text erklärt, wie eine Wettermessung funktioniert."], "answer": "Der Text hat Verszeilen und beschreibt den Nebel wie ein Lebewesen.",
+      "hint": "Achte auf die Zeilen und auf das Tunwort „kroch“.", "hintTr": "Satır düzenine ve „kroch“ (süründü) fiiline dikkat et.",
+      "explanation": "Durch die Verszeilen und das sprachliche Bild entsteht ein Gedichtausschnitt, der eine Stimmung ausdrückt."
+    }
+  ],
+  "D4.05": [
+    {
+      "kind": "order", "sourceTask": 1, "prompt": "Ordne die Schritte beim Schreiben einer Mitteilung aus zwei Quellen. Prüfe die Fassung erst, wenn du sie geschrieben hast.",
+      "cards": ["Raumplan: Die Töpferwerkstatt liegt im ersten Stock.", "Heutige Mitteilung: Beginn um 15 Uhr. Bitte eine Schürze mitbringen.", "Zielgruppe: Kinder, die zum ersten Mal kommen."],
+      "sequence": ["Ort, Beginn und Material aus beiden Quellen notieren.", "Die Angaben als verständliche Mitteilung für neue Kinder formulieren.", "Den fertigen Text mit beiden Quellen vergleichen."],
+      "hint": "Vor dem Formulieren brauchst du die Angaben. Nach dem Formulieren prüfst du sie.", "hintTr": "Yazmadan önce bilgileri topla. Yazdıktan sonra kaynaklarla karşılaştır.",
+      "explanation": "Zuerst sammelst du die Angaben. Danach formulierst du sie passend. Die Schlussprüfung entdeckt Übertragungsfehler."
+    },
+    {
+      "kind": "choice", "sourceTask": 2, "prompt": "Welcher Zusatz lädt eine Kindergruppe zum Vogelstimmen-Spaziergang ein und lässt die Sachangabe richtig?",
+      "cards": ["Tafel der Naturfreunde: „Der Spaziergang beginnt um 8 Uhr.“", "Themenkarte: „Wir lauschen Amsel und Fink.“"],
+      "options": ["Hört zu, irgendwann beginnt unser Ausflug.", "Rate mit uns, welcher Vogel singt! Los geht’s um 8 Uhr.", "Wir starten um 9 Uhr und hören einem Drachen zu."], "answer": "Rate mit uns, welcher Vogel singt! Los geht’s um 8 Uhr.",
+      "hint": "Eine Einladung kann neugierig machen und trotzdem bei den Quellen bleiben.", "hintTr": "Bir davet merak uyandırabilir ve kaynaklardaki bilgilere sadık kalabilir.",
+      "explanation": "Die Frage weckt Neugier auf das Horchen. Die Zeit stimmt mit der Tafel überein."
+    }
+  ],
+  "D4.06": [
+    {
+      "kind": "order", "sourceTask": 2, "prompt": "Ordne die Durchgänge beim Überarbeiten. Beginne mit der Zielgruppe. Prüfe die Schreibung erst nach der inhaltlichen Änderung.",
+      "cards": ["Entwurf: „Die Aufbewarung erfolgt dort.“", "Ein Kind soll verstehen, wo es den Pinsel aufräumt.", "Ort laut Aufgabe: im blauen Becher am Fenster."],
+      "sequence": ["Aus der Sicht eines Kindes prüfen, was „dort“ offenlässt.", "Den konkreten Ort mit einfachen Wörtern ergänzen.", "Schreibweisen im überarbeiteten Text mit einer Hilfe prüfen."],
+      "hint": "Nach der Inhaltsprüfung suchst du eine klare Formulierung. Dann prüfst du die Wörter.", "hintTr": "İçeriği kontrol ettikten sonra açık bir anlatım bul. Sonra kelimelerin yazımını denetle.",
+      "explanation": "Wer den Inhalt zuerst klärt, kann anschließend genau die Wörter und Sätze prüfen, die im fertigen Text bleiben."
+    },
+    {
+      "kind": "choice", "sourceTask": 0, "prompt": "Welche Überarbeitung behält die genaue Angabe und versteht sich für jüngere Kinder leichter?",
+      "cards": ["Ausgangssatz: „Die Rückstellung der Materialien hat nach der Benutzung in das obere Regal zu erfolgen.“", "Das obere Regal ist wichtig. Die Kinder sollen nach dem Basteln aufräumen."],
+      "options": ["Verstaue es ordnungsgemäß nach der Benutzung.", "Räum nachher alles irgendwo auf.", "Nach dem Basteln legst du das Material ins obere Regal zurück."], "answer": "Nach dem Basteln legst du das Material ins obere Regal zurück.",
+      "hint": "Die neue Fassung braucht einfache Wörter und den genauen Ort.", "hintTr": "Yeni anlatımda kolay kelimeler ve yerin tam bilgisi bulunmalı.",
+      "explanation": "Die Fassung nennt Zeitpunkt und Regal in kurzen, vertrauten Wörtern."
+    }
+  ],
+  "D4.07": [
+    {
+      "kind": "order", "sourceTask": 1, "prompt": "Ordne den Weg zur Schreibung des letzten Mitlauts in „Sta…“. Benutze die Mehrzahl.",
+      "cards": ["Ein dünner, gerader Gegenstand aus Holz.", "Unsicher beim Schreiben: b oder p?", "Mehrzahl als Hilfe: „Stäbe“"],
+      "sequence": ["Die Stelle am Ende erkennen, an der b oder p möglich scheint.", "Die Mehrzahl sprechen und vor e genau hinhören.", "Die Endschreibung der Einzahl mit der Mehrzahl begründen."],
+      "hint": "In der Mehrzahl steht an der fraglichen Stelle ein Mitlaut vor e.", "hintTr": "Çoğul biçimde, emin olmadığın yerde e'den önce bir ünsüz durur.",
+      "explanation": "„Stäbe“ macht das b hörbar. Es gehört deshalb auch in der Einzahl ans Ende."
+    },
+    {
+      "kind": "choice", "sourceTask": 2, "prompt": "Welche Verbform setzt die Grundform richtig in den Satz ein?",
+      "cards": ["Grundform: „schlafen“", "„Das Tier … im Schatten.“", "Gesucht ist eine Verbform in der Gegenwart."],
+      "options": ["schläft", "schleft", "schlafst"], "answer": "schläft",
+      "hint": "Das a der Grundform kann in der passenden Form zu ä werden.", "hintTr": "Temel biçimdeki a, uygun çekimde ä olabilir.",
+      "explanation": "Bei „das Tier“ brauchst du die dritte Person Einzahl. „Schläft“ übernimmt die Wortfamilie mit a beziehungsweise ä."
+    }
+  ],
+  "D4.08": [
+    {
+      "kind": "order", "sourceTask": 2, "prompt": "Ordne diese drei Schritte zur Prüfung eines Korrekturvorschlags. Du willst erst verstehen, dann nachschlagen und zuletzt entscheiden.",
+      "cards": ["Entwurf: „Am Rand steht eine rote Fanne.“", "Gemeint ist ein Stück Stoff an einer Stange.", "Schreibprogramm schlägt „Pfanne“ vor."],
+      "sequence": ["Prüfen, was der Satz aussagen soll.", "Die fraglichen Wörter im Wörterbuch nachschlagen und ihre Bedeutungen vergleichen.", "Die Schreibung wählen, die zur Bedeutung des Satzes passt."],
+      "hint": "Ein Korrekturvorschlag berücksichtigt die gewünschte Bedeutung nicht immer.", "hintTr": "Yazım önerisi, anlatmak istediğin anlamı her zaman doğru yakalamaz.",
+      "explanation": "„Pfanne“ bezeichnet ein Kochgerät. Der Eintrag „Fahne“ passt zum Stoff an der Stange. Die Prüfung verhindert die falsche Korrektur."
+    },
+    {
+      "kind": "choice", "sourceTask": 1, "prompt": "Welche Strategie hilft bei der Schreibung „blind“, wenn du am Ende zwischen d und t schwankst?",
+      "cards": ["„Die Figur ist auf einem Auge blin…“", "Du kannst auch „das blinde Tier“ sagen.", "Das Wort hat keine Vorsilbe."],
+      "options": ["Den ersten Laut mit einem Lieblingswort vergleichen.", "Verlängern: „blinde“ sprechen und den Mitlaut vor e hören.", "Die Anzahl der Buchstaben als Begründung nehmen."], "answer": "Verlängern: „blinde“ sprechen und den Mitlaut vor e hören.",
+      "hint": "Suche eine Form, in der der Endlaut vor einem Selbstlaut steht.", "hintTr": "Son sesin bir ünlüden önce geldiği biçimi ara.",
+      "explanation": "In „blinde“ ist vor e ein d hörbar. So begründest du d in „blind“."
+    }
+  ],
+  "D4.09": [
+    {
+      "kind": "order", "sourceTask": 2, "prompt": "Baue ein zusammengesetztes Nomen für einen Korb, in den du beim Pflücken Beeren legst. Lege die Teile vom Artikel bis zum Grundwort.",
+      "cards": ["Mögliche Frage an das Grundwort: „Was für ein Gegenstand ist es?“", "Der Zweck des Gegenstands: Beeren sammeln."],
+      "sequence": ["der", "Beeren", "korb"],
+      "hint": "Der Gegenstand selbst steckt im letzten Teil. Der Artikel gehört davor.", "hintTr": "Nesnenin adı son parçada yer alır. Artikel sözcüğün önüne gelir.",
+      "explanation": "„Der Beerenkorb“ ist ein Korb für Beeren. Das Grundwort „Korb“ bestimmt hier den Artikel."
+    },
+    {
+      "kind": "choice", "sourceTask": 0, "prompt": "Welches Verb beschreibt genau, wie sich das Kind im Schnee bewegt?",
+      "cards": ["Ein Kind geht durch hohen Schnee.", "Bei jedem Schritt muss es den Fuß mühsam lösen und stark heben."],
+      "options": ["schlendern", "gleiten", "stapfen"], "answer": "stapfen",
+      "hint": "Das passende Verb soll die schweren Schritte hörbar oder spürbar machen.", "hintTr": "Uygun fiil, adımların ne kadar ağır olduğunu hissettirmeli.",
+      "explanation": "„Stapfen“ passt zu kräftigen, schweren Schritten. „Schlendern“ klingt gemütlich. „Gleiten“ wäre eine gleichmäßige Bewegung ohne solche Schritte."
+    }
+  ],
+  "D4.10": [
+    {
+      "kind": "order", "sourceTask": 2, "prompt": "Ordne die Karten zu einem Satz mit direkter Rede. Der Begleitsatz steht am Anfang.",
+      "cards": ["Ada möchte wissen, wann der Film beginnt.", "Die sprechende Person heißt Ada.", "Der Begleitsatz nennt die Person und das Verb „fragt“."],
+      "sequence": ["Ada fragt", ":", "„Wann beginnt der Film?“"],
+      "hint": "Das Satzzeichen zwischen Begleitsatz und Rede steht vor dem öffnenden Anführungszeichen.", "hintTr": "Aktarma cümlesi ile doğrudan söz arasındaki işaret, açılış tırnağından önce gelir.",
+      "explanation": "Vor der wörtlichen Frage steht nach dem Begleitsatz ein Doppelpunkt. Das Fragezeichen gehört in die direkte Rede."
+    },
+    {
+      "kind": "choice", "sourceTask": 1, "prompt": "Welche Fassung steht im Präteritum und erzählt von einem vergangenen Weg?",
+      "cards": ["Subjekt: „Die Gruppe“", "Handlung: „zur Hütte gehen“", "Zeit: gestern"],
+      "options": ["Die Gruppe ging zur Hütte.", "Die Gruppe ist zur Hütte gegangen.", "Die Gruppe geht zur Hütte."], "answer": "Die Gruppe ging zur Hütte.",
+      "hint": "Suche die Form des Verbs ohne Hilfsverb, die Vergangenes erzählt.", "hintTr": "Geçmişi anlatan ve yardımcı fiil içermeyen biçimi ara.",
+      "explanation": "„Ging“ ist das Präteritum. „Ist gegangen“ ist das Perfekt. „Geht“ steht im Präsens."
+    }
+  ]
+}

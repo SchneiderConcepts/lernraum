@@ -1,0 +1,461 @@
+{
+  "M1.01": {
+    "routes": [
+      ["Ein Bündel legen", "Lege zehn Stifte zusammen. Lege zwei daneben.", "Wie viele Stifte sind es?", "12", "2", "Das Bündel zählt mit. Zehn und zwei sind zwölf."],
+      ["Zahlen vergleichen", "Lege 9 Steine in eine Reihe. Lege 11 darunter.", "In welcher Reihe sind mehr?", "Unten", "Oben", "Lege immer zwei Steine als Paar. Unten bleiben zwei übrig."],
+      ["Bis zehn bündeln", "Lege neun Stifte vor dich. Für ein Bündel brauchst du zehn.", "Wie viele fehlen noch?", "Einer", "Zwei", "Ein Stift zu den neun macht das Bündel voll."],
+      ["Paare bilden", "Lege drei Knöpfe hin. Lege unter jeden einen Stein. Gib einen Stein dazu.", "Wovon hast du mehr?", "Von den Steinen", "Von den Knöpfen", "Ein Stein findet keinen Knopf. Es gibt mehr Steine."]
+    ],
+    "transfer": ["In einem Sackerl sind zehn Knöpfe. Acht liegen daneben. Wie viele sind es zusammen?", "18", "8", "Zähle von zehn acht Schritte weiter. Du kommst zu achtzehn."],
+    "reflect": "Wie kannst du die Zahl elf mit beiden Händen und einem Stift zeigen?",
+    "reason": ["Was zählt beim Sackerl mit?", "Alle Knöpfe im Sackerl und daneben", "Nur die losen Knöpfe", "Die Knöpfe im Sackerl gehören auch dazu."]
+  },
+  "M1.02": {
+    "routes": [
+      ["Striche sammeln", "Male für jede Nuss einen Strich. Du hast vier Nüsse.", "Wie viele Striche brauchst du?", "4", "3", "Jede Nuss bekommt genau einen Strich. Zeig auf alle vier."],
+      ["Sortieren", "Lege für jedes Tier einen Stein. Du hörst Hund, Hund, Katze.", "Wie viele Steine gehören zum Hund?", "2", "3", "Nur die ersten beiden Tiere sind Hunde. Die Katze bekommt einen eigenen Platz."],
+      ["Einen Strich dazumalen", "Für einen Apfel hast du einen Strich gemalt. Du bekommst noch einen Apfel.", "Wie viele Striche brauchst du insgesamt?", "Zwei", "Einen", "Jeder Apfel bekommt seinen eigenen Strich."],
+      ["Was gehört zusammen?", "Ein roter und ein blauer Stift liegen getrennt. Nimm noch einen roten Stift.", "Wohin kommt er beim Sortieren nach Farbe?", "Zum roten Stift", "Zum blauen Stift", "Die beiden roten Stifte haben dieselbe Farbe."]
+    ],
+    "transfer": ["Im Park sind zwei Tauben. Eine kommt dazu. Wie viele Striche brauchst du für alle Tauben?", "3", "2", "Zwei Striche sind schon da. Für die neue Taube kommt ein Strich dazu."],
+    "reflect": "Male für jedes Fenster im Raum einen Strich. Wie prüfst du deine Liste?",
+    "reason": ["Was machst du für die neue Taube?", "Einen Strich dazumalen", "Einen Strich wegnehmen", "Eine Taube mehr bedeutet einen Strich mehr."]
+  },
+  "M1.03": {
+    "routes": [
+      ["Zum Zehner", "Lege 9 Bohnen. Gib 3 dazu. Eine davon macht die Zehn voll.", "Wie viele bleiben von den 3 noch zum Dazulegen?", "2", "3", "Eine ist schon bei den neun. Lege jetzt die übrigen zwei dazu."],
+      ["Zurückgehen", "Du stehst bei 13. Geh 5 Schritte zurück. Nach 3 Schritten bist du bei 10.", "Wie viele Schritte fehlen noch?", "2", "5", "Von den fünf Schritten hast du drei geschafft. Geh noch zwei zurück."],
+      ["Eins dazu", "Zeig drei Finger. Streck noch einen aus.", "Wie viele siehst du nun?", "Vier", "Zwei", "Zähle nach der Drei um eins weiter. Du kommst zur Vier."],
+      ["Eins weg", "Zeig fünf Finger. Klapp einen ein.", "Wie viele Finger sind noch ausgestreckt?", "Vier", "Sechs", "Du nimmst einen weg. Zähle von fünf um eins zurück."]
+    ],
+    "transfer": ["Elf Hennen picken Korn. Vier laufen weg. Wie viele bleiben?", "7", "15", "Geh von elf einen Schritt zurück bis zehn. Dann noch drei bis sieben."],
+    "reflect": "Zeig mit Steinen, wie du erst etwas wegnimmst und dann wieder gleich viel dazulegst.",
+    "reason": ["Wie gehst du beim Zählen vor?", "Ich zähle zurück.", "Ich zähle weiter nach oben.", "Die vier Hennen laufen weg. Es werden weniger."],
+    "variants": [
+      {"tasks": [0], "transfer": ["Im Nest liegen sieben Eier. Die Henne legt noch vier. Wie viele sind es jetzt?", "11", "10", "Drei Eier machen die Zehn voll. Eins kommt noch dazu."], "reason": ["Warum zerlegst du vier in drei und eins?", "Von sieben fehlen drei bis zehn.", "Von sieben fehlen vier bis zehn.", "Mit drei kommst du zur Zehn und mit dem letzten Ei zur Elf."], "reflect": "Lege die Eier mit Knöpfen und zeige die beiden Schritte."}
+    ]
+  },
+  "M1.04": {
+    "routes": [
+      ["Vorwärts hüpfen", "Lege die Zahlen 2, 4 und 6 in eine Reihe. Hüpfe immer zwei weiter.", "Wo landest du nach der 6?", "8", "7", "Mit einem Schritt kommst du zur 7. Mit dem zweiten bist du bei 8."],
+      ["Rückwärts zählen", "Zähle 20, 15, 10. Jeder Sprung ist gleich lang.", "Wie weit springst du zurück?", "5", "10", "Von 20 bis 15 sind es fünf Schritte. Von 15 bis 10 auch."],
+      ["Zwei Schritte vor", "Starte bei eins. Geh über die Zwei zur Drei.", "Wie groß war dein Sprung?", "Zwei Schritte", "Drei Schritte", "Zähle die Schritte. Die Eins ist der Start."],
+      ["Ein Schritt zurück", "Zähle von fünf rückwärts. Du sagst fünf, vier.", "Welche Zahl kommt jetzt?", "Drei", "Sechs", "Du gehst immer um eins zurück. Vor der Vier kommt die Drei."]
+    ],
+    "transfer": ["Ein Frosch sitzt auf Feld 1. Er hüpft zu 5, dann zu 9. Wo landet er beim nächsten gleich langen Sprung?", "13", "12", "Er hüpft immer vier Felder weiter. Von 9 geht es über 10, 11 und 12 zu 13."],
+    "reflect": "Erfinde drei gleiche Sprünge. Wie springst du zum Start zurück?",
+    "reason": ["Was bleibt bei den Sprüngen gleich?", "Die Zahl der Felder pro Sprung", "Die Zahl auf dem Feld", "Bei jedem Sprung geht es gleich weit vorwärts."]
+  },
+  "M1.05": {
+    "routes": [
+      ["Mehr bekommen", "Lege 4 Äpfel. Du bekommst 2 dazu.", "Wie rechnest du mit den Äpfeln?", "4 + 2", "4 − 2", "Die zwei neuen Äpfel legst du zu den vier. Es werden mehr."],
+      ["Weniger werden", "Lege 9 Bauklötze vor dich. Räume 3 davon weg.", "Was passiert mit der Zahl der Klötze vor dir?", "Sie wird kleiner.", "Sie wird größer.", "Drei Klötze liegen jetzt woanders. Vor dir sind weniger."],
+      ["Etwas kommt dazu", "Auf dem Ast sitzt ein Vogel. Ein zweiter kommt dazu.", "Sind jetzt mehr oder weniger Vögel da?", "Mehr", "Weniger", "Der erste bleibt sitzen. Der zweite kommt dazu."],
+      ["Etwas geht weg", "Zwei Enten schwimmen im Teich. Eine steigt heraus.", "Was passiert mit der Zahl der Enten im Wasser?", "Sie wird kleiner.", "Sie wird größer.", "Nur noch eine Ente schwimmt im Teich."]
+    ],
+    "transfer": ["Im Bus sitzen 7 Kinder. 5 Kinder steigen ein. Wie viele Kinder sind jetzt im Bus?", "12", "2", "Die sieben bleiben. Fünf kommen dazu. Sieben und fünf sind zwölf."],
+    "reflect": "Erzähl die Busgeschichte so, dass es weniger Kinder werden.",
+    "reason": ["Was passiert beim Einsteigen?", "Es werden mehr Kinder.", "Es werden weniger Kinder.", "Die Kinder im Bus bleiben da. Weitere Kinder steigen ein."],
+    "variants": [
+      {"tasks": [0], "transfer": ["Auf der Leine hängen acht Socken. Zwei fallen herunter. Wie viele hängen noch?", "6", "10", "Nimm von acht zwei weg. Sechs bleiben hängen."], "reason": ["Was bedeuten die zwei Socken in der Rechnung?", "Sie werden weggenommen.", "Sie kommen dazu.", "Nur die Socken auf der Leine zählen."], "reflect": "Erfinde eine Geschichte, in der zwei Socken dazukommen."}
+    ]
+  },
+  "M1.06": {
+    "routes": [
+      ["Längen legen", "Lege gleiche Klötze aneinander. Lass keine Lücke.", "Was misst du damit an einem Band?", "Die Länge", "Das Gewicht", "Du schaust, wie viele Klötze vom Anfang bis zum Ende passen."],
+      ["Schwer oder leicht", "Denk an einen leeren Korb. Lege Bücher hinein.", "Was zeigt eine Waage nun an?", "Mehr als vorher", "Weniger als vorher", "Die Bücher wiegen etwas. Ihr Gewicht kommt dazu."],
+      ["Gefäße füllen", "Fülle einen Becher mit Wasser. Leere ihn in einen Krug.", "Womit kannst du die Wassermenge angeben?", "Mit Litern", "Mit Metern", "Liter sagen, wie viel Flüssigkeit im Krug ist. Meter sagen, wie lang etwas ist."],
+      ["Am selben Punkt starten", "Lege zwei verschieden lange Stifte nebeneinander. Lege die Spitzen genau auf eine Linie.", "Welcher Stift ist länger?", "Der am anderen Ende weiter reicht.", "Der am anderen Ende früher aufhört.", "Wenn beide am selben Punkt beginnen, siehst du den Unterschied am anderen Ende."],
+      ["Eine Waage beobachten", "Lege einen großen Stein und eine Feder auf die beiden Seiten einer Balkenwaage.", "Welche Seite sinkt nach unten?", "Die mit dem Stein", "Die mit der Feder", "An der Balkenwaage sinkt die schwerere Seite."],
+      ["Was passt hinein?", "Du willst wissen, wie viel Wasser in eine Flasche passt.", "Was hilft dir beim Messen?", "Ein Messbecher", "Ein Lineal", "Am Messbecher liest du ab, wie viel Wasser du einfüllst. Das Lineal misst die Länge."]
+    ],
+    "transfer": ["Auf einem Sack Kartoffeln steht 2 kg. Wobei hilft dir die Zahl?", "Beim Wiegen", "Beim Messen der Länge", "kg heißt Kilogramm. Auf einer Waage kannst du das Gewicht prüfen."],
+    "reflect": "Suche etwas, das du wiegen möchtest. Was würdest du mit einem Band messen?",
+    "reason": ["Was sagt dir das Zeichen kg?", "Wie schwer etwas ist", "Wie lang etwas ist", "Kilogramm geben das Gewicht an."],
+    "variants": [
+      {"tasks": [0], "transfer": ["Du möchtest einen Krug mit einem Liter Wasser füllen. Welches Gefäß hilft beim Abmessen?", "Ein Becher mit einer Markierung für einen halben Liter", "Ein Becher ohne bekannte Größe", "Zwei volle halbe Liter ergeben einen Liter."], "reason": ["Warum hilft die Markierung?", "Sie zeigt, wie viel Wasser im Becher ist.", "Sie zeigt, wie schwer der Krug ist.", "Der Strich steht für eine bestimmte Füllmenge."], "reflect": "Zeig mit einem leeren Becher, wie oft du eingießen würdest."},
+      {"tasks": [1], "transfer": ["Ein Brett ist fünf gleich lange Stifte lang. Ein zweites ist drei dieser Stifte lang. Welches ist länger?", "Das erste", "Das zweite", "Fünf gleiche Stiftlängen reichen weiter als drei."], "reason": ["Worauf musst du beim Messen achten?", "Die Stifte liegen ohne Lücken.", "Zwischen den Stiften bleibt Platz.", "Lücken würdest du mitmessen, obwohl sie keine Stiftlängen sind."], "reflect": "Miss zwei Bücher mit demselben Stift."}
+    ]
+  },
+  "M1.07": {
+    "routes": [
+      ["Volle Stunde", "Der lange Zeiger steht auf 12. Der kurze zeigt auf 5.", "Wie spät ist es?", "5 Uhr", "12 Uhr", "Bei einer vollen Stunde liest du die Stunde am kurzen Zeiger ab."],
+      ["Münzen zählen", "Lege eine Münze mit 2 Euro und eine mit 1 Euro.", "Wie viel Geld ist das?", "3 Euro", "2 Euro", "Du hast zwei Münzen. Ihr Wert ist zwei Euro und ein Euro."],
+      ["Geld zurück", "Etwas kostet 6 Cent. Du gibst 10 Cent. Zähle von 6 bis 10 weiter.", "Wie viel bekommst du zurück?", "4 Cent", "6 Cent", "Zähle 7, 8, 9, 10. Es sind vier Schritte."],
+      ["Zeiger unterscheiden", "Lege einen kurzen und einen langen Stift als Uhrzeiger auf den Tisch.", "Welcher zeigt die Stunden an?", "Der kurze", "Der lange", "Der kurze Zeiger zeigt die Stunden. Der lange zeigt die Minuten."],
+      ["Einen Euro dazulegen", "Du hast eine Münze mit einem Euro. Lege noch einen Euro dazu.", "Wie viel Geld hast du jetzt?", "Zwei Euro", "Einen Euro", "Jede Münze zählt einen Euro. Zusammen sind es zwei Euro."],
+      ["Den Rest finden", "Du hast drei Münzen zu je einem Cent. Gib zwei davon ab.", "Wie viel bleibt übrig?", "Ein Cent", "Zwei Cent", "Schieb zwei Münzen weg. Eine bleibt bei dir."]
+    ],
+    "transfer": ["Der Markt öffnet um 8 Uhr. Eine Stunde später kaufst du Obst um 2 Euro. Du gibst 5 Euro. Wie spät ist es und was bekommst du zurück?", "9 Uhr und 3 Euro", "9 Uhr und 2 Euro", "Eine Stunde nach acht ist neun. Zwei Euro kosten die Früchte. Drei Euro fehlen auf fünf."],
+    "reflect": "Spiele einen Einkauf. Wie kannst du den Preis mit verschiedenen Münzen legen?",
+    "reason": ["Wie prüfst du das Geld zurück?", "Preis und Rückgeld ergeben das gegebene Geld.", "Preis und Rückgeld sind immer gleich.", "Lege das Rückgeld zum Preis. Jetzt muss der Betrag wieder stimmen."],
+    "variants": [
+      {"tasks": [0, 1], "transfer": ["Dein Kurs beginnt um 3 Uhr am Nachmittag. Eine Stunde später gehst du heim. Wo steht der kurze Zeiger dann?", "Auf der 4", "Auf der 2", "Eine Stunde nach drei ist es vier Uhr."], "reason": ["Was macht der lange Zeiger in dieser Stunde?", "Er macht eine ganze Runde.", "Er macht eine halbe Runde.", "Von einer vollen Stunde zur nächsten läuft er einmal im Kreis."], "reflect": "Zeig beide Uhrzeiten mit zwei Stiften."}
+    ]
+  },
+  "M1.08": {
+    "routes": [
+      ["Links und rechts", "Lege ein Buch vor dich. Lege einen Stein links und einen Stift rechts daneben.", "Was liegt direkt rechts vom Buch?", "Der Stift", "Der Stein", "Gehe vom Buch nach rechts. Du kommst zum Stift."],
+      ["Einen Weg gehen", "Lege eine Figur auf ein Blatt. Schiebe sie ein Stück nach oben.", "Wie kommt sie gerade zurück?", "Gleich weit nach unten", "Weiter nach oben", "Beim Rückweg kehrst du die Richtung um."],
+      ["Die Mitte finden", "Lege drei Dinge in eine Reihe. Zuerst ein Buch, dann einen Stift, dann einen Stein.", "Was liegt zwischen Buch und Stein?", "Der Stift", "Das Buch", "Der Stift hat auf jeder Seite einen Nachbarn."],
+      ["Einen Weg beginnen", "Lege ein Blatt vor dich. Stell eine Figur unten auf das Blatt. Das Ziel ist oben.", "In welche Richtung schiebst du die Figur zum Ziel?", "Nach oben", "Nach unten", "Das Ziel liegt am oberen Rand. Jeder Schritt nach oben bringt die Figur näher."]
+    ],
+    "transfer": ["Auf dem Regal stehen von links nach rechts ein Buch, eine Tasse und ein Auto. Was steht direkt links vom Auto?", "Die Tasse", "Das Buch", "Gehe vom Auto einen Platz nach links. Dort ist die Tasse."],
+    "reflect": "Beschreibe einen Weg auf dem Tisch. Kann eine andere Person ihn nachlegen?",
+    "reason": ["Wo beginnst du zu suchen?", "Beim Auto", "Beim Buch", "Du sollst den Nachbarn des Autos finden. Beginne beim Auto."]
+  },
+  "M1.09": {
+    "routes": [
+      ["Ecken ertasten", "Fahre am Rand eines quadratischen Blattes entlang. Halte an jeder Ecke an.", "Wie viele Ecken zählst du?", "4", "2", "An jeder Ecke ändert sich die Richtung. Das Quadrat hat vier Ecken."],
+      ["Abdruck machen", "Stell eine Dose mit rundem Boden auf Papier. Fahre um den Boden herum.", "Was entsteht auf dem Blatt?", "Ein Kreis", "Eine Dose", "Du zeichnest nur den runden Rand. Die Dose selbst hat auch eine Höhe."],
+      ["Eine Ecke finden", "Fahre mit dem Finger um ein Blatt mit vier geraden Rändern.", "Wo änderst du die Richtung?", "An einer Ecke", "Mitten auf einem geraden Rand", "An der Ecke treffen zwei gerade Ränder aufeinander."],
+      ["Rollen oder stellen", "Stelle einen Würfel auf eine ebene Fläche. Lege einen Ball daneben. Stupse beide leicht an.", "Was rollt leichter?", "Der Ball", "Der Würfel", "Die runde Oberfläche des Balls lässt ihn leicht rollen."]
+    ],
+    "transfer": ["Du zeichnest um die Unterseite eines Würfels. Welche Form hat der Umriss?", "Ein Quadrat", "Ein Kreis", "Die Seite des Würfels hat vier gleich lange, gerade Ränder und vier rechtwinklige Ecken."],
+    "reflect": "Finde einen Körper im Raum. Welche Form hat sein Boden?",
+    "reason": ["Worauf achtest du am Würfel?", "Auf die Kanten der Unterseite", "Auf alle Kanten des Würfels", "Nur die Unterseite liegt auf dem Blatt."]
+  },
+  "M1.10": {
+    "routes": [
+      ["Falten", "Falte ein Blatt. Mach einen Punkt dicht am Falz. Denke an seinen Spiegelpunkt.", "Wo liegt der Spiegelpunkt?", "Auch dicht am Falz", "Weit weg vom Falz", "Beim Zusammenfalten sollen beide Punkte genau aufeinanderliegen."],
+      ["Abstand zählen", "Die Spiegellinie geht von oben nach unten. Ein Stein liegt zwei Kästchen links davon.", "Wo liegt sein Spiegelbild in derselben Reihe?", "Zwei Kästchen rechts davon", "Ein Kästchen rechts davon", "Zähle auf beiden Seiten gleich viele Kästchen von der Linie weg."],
+      ["Hälften zusammenlegen", "Falte ein quadratisches Blatt in der Mitte. Schneide am Falz ein halbes Herz aus. Klappe es auf.", "Wie groß sind die beiden Hälften des Herzens?", "Gleich groß", "Verschieden groß", "Du hast beide Papierlagen auf einmal geschnitten. Sie passen beim Falten genau aufeinander."],
+      ["Die andere Seite suchen", "Ziehe eine Linie von oben nach unten. Links liegt ein Knopf.", "Auf welcher Seite liegt sein Spiegelbild?", "Rechts", "Links", "Das Spiegelbild liegt auf der anderen Seite der Linie."]
+    ],
+    "transfer": ["Eine Linie geht von links nach rechts. Ein Stern liegt drei Kästchen darüber. Wohin malst du seinen Spiegelstern?", "Drei Kästchen genau darunter", "Drei Kästchen nach rechts", "Der Abstand zur Linie bleibt gleich. Der Spiegelstern liegt auf der unteren Seite direkt unter dem ersten Stern."],
+    "reflect": "Falte ein Blatt. Male zwei Punkte, die sich beim Falten genau treffen.",
+    "reason": ["Was bleibt beim Spiegeln gleich?", "Der Abstand zur Linie", "Die Seite der Linie", "Der Stern wechselt die Seite. Er bleibt gleich weit von der Linie weg."]
+  },
+  "M2.01": {
+    "routes": [
+      ["Tauschen", "Zeichne zehn Zehnerstangen und drei einzelne Punkte. Tausche die zehn Stangen gegen eine Hunderterplatte.", "Welche Zahl hast du gelegt?", "103", "13", "Zehn Zehner ergeben hundert. Drei Einer bleiben. Die Zehnerstelle ist leer."],
+      ["Stellen vergleichen", "Schreibe 241 und 214 untereinander. Die Hunderter sind gleich.", "Welche Zahl hat mehr Zehner?", "241", "214", "Die mittlere Ziffer zählt die Zehner. Vier Zehner sind mehr als ein Zehner."]
+    ],
+    "transfer": ["Im Lager liegen drei Schachteln zu je hundert Perlen und acht Sackerl zu je zehn Perlen. Wie viele Perlen sind es?", "380", "308", "Drei Hunderter und acht Zehner ergeben 300 und 80. Lose Einer gibt es keine."],
+    "reflect": "Lege oder zeichne zwei Zahlen aus den Ziffern 2, 0 und 5. Erkläre den Wert der 5.",
+    "reason": ["Welche Stelle bleibt leer?", "Die Einerstelle", "Die Zehnerstelle", "Es sind nur volle Hunderter und volle Zehner da."]
+  },
+  "M2.02": {
+    "routes": [
+      ["Türme vergleichen", "Baue einen Turm aus 7 und einen aus 5 gleichen Klötzen. Stelle sie nebeneinander.", "Wie viele Klötze fehlen dem kleinen Turm bis zur gleichen Höhe?", "2", "12", "Die unteren fünf Klötze passen paarweise zusammen. Oben bleiben zwei übrig."],
+      ["Zeichen lesen", "Ein Stern steht für drei gelesene Seiten. Für Dienstag sind vier Sterne eingetragen.", "Wie viele Seiten sind das?", "12", "7", "Zähle für jeden Stern drei Seiten dazu. Du kommst über 3, 6 und 9 zu 12."]
+    ],
+    "transfer": ["Ein Bild steht für 5 Flaschen. Für Montag sind 4 Bilder zu sehen, für Dienstag 2. Wie viele Flaschen mehr waren es am Montag?", "10", "2", "Der Unterschied sind zwei Bilder. Jedes Bild zählt für fünf Flaschen."],
+    "reflect": "Erfinde ein Zeichen für zwei Bücher. Wie zeigst du damit acht Bücher?",
+    "reason": ["Wie deutest du den Unterschied im Bild?", "Jedes zusätzliche Bild zählt für fünf Flaschen.", "Jedes zusätzliche Bild zählt für eine Flasche.", "Die Bedeutung eines Bildes bleibt beim Vergleichen gleich."]
+  },
+  "M2.03": {
+    "routes": [
+      ["Zehner auffüllen", "Zeichne 36 Punkte in Zehnerreihen. Ergänze zuerst 4 Punkte. Insgesamt sollen 17 dazukommen.", "Wie viele Punkte fehlen noch von den 17?", "13", "17", "Vier der siebzehn liegen schon da. Noch dreizehn kommen zu vierzig dazu."],
+      ["Beim Abziehen ausgleichen", "Rechne 62 − 19. Ziehe zuerst 20 ab. Das ergibt 42.", "Wie geht es weiter?", "1 dazu", "1 weg", "Du hast um eins zu viel weggenommen. Gib dieses eine wieder dazu."],
+      ["Gleiche Reihen", "Zeichne fünf Reihen mit je vier Punkten. Lies die Reihen der Reihe nach.", "Wie viele Punkte siehst du insgesamt?", "20", "9", "Zähle 4, 8, 12, 16, 20. In jeder Reihe kommen vier Punkte dazu."],
+      ["Gerecht teilen", "Verteile 24 Steine reihum auf 4 Schalen. In jeder Schale sollen gleich viele liegen.", "Welche Rechnung prüft 6 Steine pro Schale?", "4 × 6 = 24", "4 + 6 = 10", "Vier Schalen mit je sechs Steinen bilden wieder die ganze Menge."]
+    ],
+    "transfer": ["Für ein Spiel bilden 32 Kinder Vierergruppen. Zwei Gruppen beginnen. Wie viele Gruppen warten noch?", "6", "8", "32 geteilt durch 4 ergibt 8 Gruppen. Zwei Gruppen spielen bereits. Sechs warten."],
+    "reflect": "Erfinde zu deiner Lösung eine Probe. Woran erkennst du, ob alle Kinder mitgezählt sind?",
+    "reason": ["Welche Gruppen zählst du am Ende?", "Alle Gruppen außer den beiden spielenden", "Alle gebildeten Gruppen", "Die beiden Gruppen, die schon spielen, warten nicht mehr."],
+    "variants": [
+      {"tasks": [0], "transfer": ["Im Korb liegen 36 Äpfel. Du legst 27 dazu. Wie viele sind es jetzt?", "63", "53", "36 und 20 sind 56. Vier dazu ergeben 60. Drei fehlen noch."], "reason": ["Warum helfen vier von den sieben Einern?", "Mit vier wird der nächste Zehner voll.", "Mit vier erhältst du einen Hunderter.", "Nach 56 kommen 57, 58, 59 und 60."], "reflect": "Zeige einen zweiten Weg für dieselbe Summe."},
+      {"tasks": [1], "transfer": ["Du hast 72 Perlen und gibst 38 her. Wie viele bleiben?", "34", "32", "Ziehe zuerst 40 ab. Es bleiben 32. Gib zwei zurück."], "reason": ["Warum gibst du zwei zurück?", "Du hast zwei zu viel weggenommen.", "Du hast zwei zu wenig weggenommen.", "40 sind zwei mehr als 38. Gleiche den Unterschied aus."], "reflect": "Rechne zur Probe mit Plus."},
+      {"tasks": [2, 4], "transfer": ["In sieben Schachteln liegen je acht Kreiden. Wie viele Kreiden sind es?", "56", "15", "Fünf Achter sind 40. Zwei Achter sind 16. Zusammen sind es 56."], "reason": ["Warum rechnest du sieben mal acht?", "Jede Schachtel hat acht Kreiden.", "Sieben und acht werden zusammengezählt.", "Die Acht kommt siebenmal vor."], "reflect": "Zeichne die Schachteln als Reihen. Trenne fünf Reihen ab."}
+    ]
+  },
+  "M2.04": {
+    "routes": [
+      ["Schritte einzeichnen", "Markiere 23, 28 und 33 auf einem Zahlenstrahl. Verbinde die Nachbarzahlen mit Bögen.", "Wie groß ist jeder Sprung?", "5", "10", "Von 23 bis 28 sind es fünf Schritte. Bis 33 sind es noch einmal fünf."],
+      ["Rückwärts prüfen", "Die Folge geht von 91 über 84 zu 77. Drehe sie um. Aus Rückwärtssprüngen werden Vorwärtssprünge.", "Wie kommst du von 77 zu 84?", "7 dazu", "7 weg", "Die ursprüngliche Folge wird kleiner. Auf dem Rückweg zählst du sieben dazu."]
+    ],
+    "transfer": ["Im Aufzugsspiel siehst du 12, 20, 28 und dann eine Lücke. Die Sprünge bleiben gleich. Welche Zahl kommt als Nächstes?", "36", "38", "20 minus 12 ist 8. Auch von 20 auf 28 sind es 8. Zähle noch einmal 8 dazu."],
+    "reflect": "Baue eine Folge aus vier Zahlen. Verstecke eine Zahl und erkläre, wie du sie findest.",
+    "reason": ["Wie bestimmst du die Sprungweite?", "Ich ziehe die erste Zahl von der zweiten ab.", "Ich zähle die beiden Zahlen zusammen.", "Der Abstand zwischen zwei Nachbarzahlen gibt die Sprungweite an."]
+  },
+  "M2.05": {
+    "routes": [
+      ["Gleich große Gruppen", "Lege zwei Kreise aus Schnur. In jeden kommen fünf Steine.", "Welche Summe passt zu den Kreisen?", "5 + 5", "2 + 5", "Für jeden Kreis steht einmal die Fünf. Beide Kreise enthalten gleich viele Steine."],
+      ["In Reihen schauen", "Zeichne drei Reihen mit je sechs Kreuzen genau untereinander. Schaue nun von oben nach unten.", "Wie viele Kreuze sind in jeder der sechs Spalten?", "3", "6", "Aus jeder Reihe gehört ein Kreuz zur Spalte. Drei Reihen ergeben drei Kreuze pro Spalte."],
+      ["Paare legen", "Lege zwei Teller hin. Auf jeden kommen zwei Nüsse.", "Wie viele Nüsse brauchst du?", "Vier", "Zwei", "Du brauchst zweimal zwei Nüsse. Zwei und zwei sind vier."],
+      ["Gleiche Reihen legen", "Lege zwei Reihen mit je drei Knöpfen genau untereinander.", "Wie viele Knöpfe stehen in jeder Spalte untereinander?", "Zwei", "Drei", "Aus jeder der beiden Reihen kommt ein Knopf in die Spalte."]
+    ],
+    "transfer": ["An fünf Fahrrädern ist jeweils ein Rad vorne und eines hinten. Welche Rechnung zählt die Räder aller fünf Fahrräder?", "5 × 2", "5 + 2", "Jedes Fahrrad bringt eine Gruppe aus zwei Rädern. Fünf solche Gruppen ergeben zehn Räder."],
+    "reflect": "Zeichne zur Rechnung ein Punktefeld. Welche andere Malrechnung siehst du, wenn du das Blatt drehst?",
+    "reason": ["Was wiederholt sich bei den Rädern?", "Ein Paar Räder für jedes Fahrrad", "Ein einziges Paar für alle Fahrräder zusammen", "Jedes Fahrrad bringt vorne und hinten je ein Rad mit."]
+  },
+  "M2.06": {
+    "routes": [
+      ["Streifen messen", "Zeichne einen Streifen von 1 dm. Teile ihn in Zentimeter ein.", "Wie lang sind 3 solche Streifen hintereinander?", "30 cm", "3 cm", "Ein Dezimeter besteht aus zehn Zentimetern. Zähle drei Zehner."],
+      ["Auf der Waage", "Ein Kilogramm hat 100 dag. In der Schüssel liegen 70 dag Mehl.", "Wie viel fehlt noch auf 1 kg?", "30 dag", "3 dag", "Von 70 bis 100 fehlen drei Zehner. Drei Zehner sind 30 dag."],
+      ["Euro wechseln", "Tausche 1 Euro in 100 Cent. Gib zwei Münzen zu je 20 Cent dazu.", "Wie viel hast du jetzt?", "140 Cent", "120 Cent", "Zu den 100 Cent kommen zweimal 20 Cent dazu."],
+      ["Zeit vergleichen", "Eine Minute hat 60 Sekunden. Du hast schon 40 Sekunden gewartet.", "Wie viele Sekunden fehlen noch auf eine Minute?", "20 Sekunden", "60 Sekunden", "Ergänze 40 auf 60. Das sind noch 20 Sekunden."]
+    ],
+    "transfer": ["Ein Band ist 1 m lang. Du schneidest 3 dm ab. Wie viel bleibt?", "70 cm", "97 cm", "Ein Meter ist 100 cm lang. Drei Dezimeter sind 30 cm. Es bleiben 70 cm."],
+    "reflect": "Schätze die Länge eines Gegenstands in Dezimetern. Wie kannst du deine Schätzung in Zentimetern prüfen?",
+    "reason": ["Wie vergleichst du die Längen vor dem Abziehen?", "Ich schreibe beide Längen in Zentimetern.", "Ich ziehe die Zahl der Dezimeter direkt von den Zentimetern ab.", "Du brauchst für beide Längen dieselbe Einheit."],
+    "variants": [
+      {"tasks": [1], "transfer": ["Ein Sackerl Reis wiegt ein Kilogramm. Du nimmst 30 dag heraus. Wie viel bleibt?", "70 dag", "20 dag", "Ein Kilogramm sind 100 dag. Ziehe 30 dag ab."], "reason": ["Was musst du vor dem Abziehen tun?", "Beide Massen in derselben Einheit angeben.", "Nur die Zahlen 1 und 30 vergleichen.", "Gleiche Einheiten lassen sich direkt verrechnen."], "reflect": "Wie viele Sackerl zu je 10 dag kannst du füllen?"},
+      {"tasks": [2], "transfer": ["Eine Karte kostet 75 Cent. Du zahlst mit einem Euro. Was bekommst du zurück?", "25 Cent", "35 Cent", "Ergänze von 75 auf 100 Cent. Fünf und dann zwanzig Cent fehlen."], "reason": ["Warum ergänzt du auf hundert?", "Ein Euro sind hundert Cent.", "Eine Karte kostet hundert Cent.", "Der Euro ist der bezahlte Betrag."], "reflect": "Lege das Rückgeld auf zwei Arten mit Münzen."},
+      {"tasks": [3], "transfer": ["Du malst zwei Minuten und räumst drei Minuten auf. Wie lange dauert beides zusammen?", "Fünf Minuten", "Eine Minute", "Zwei Minuten und drei Minuten dauern zusammen fünf Minuten."], "reason": ["Warum zählst du zusammen?", "Die Zeiten folgen aufeinander.", "Gesucht ist der Unterschied.", "Beide Tätigkeiten gehören zur gesamten Dauer."], "reflect": "Zeige auf einer Uhr die Zeit für jede Tätigkeit."}
+    ]
+  },
+  "M2.07": {
+    "routes": [
+      ["Eine Uhr falten", "Zeichne einen Kreis. Teile ihn mit einem Kreuz in vier gleiche Teile. Der Minutenzeiger braucht für eine Runde 60 Minuten.", "Wie lange braucht er für einen Teil?", "15 Minuten", "25 Minuten", "Vier gleich große Teile teilen die 60 Minuten in viermal 15 Minuten."],
+      ["Bis zur vollen Stunde", "Es ist 3 Uhr 45. Zähle in Schritten zu fünf Minuten weiter, bis es vier Uhr ist.", "Wie viele Schritte brauchst du?", "3", "9", "Von 45 geht es auf 50, auf 55 und dann zur vollen Stunde. Das sind drei Schritte."]
+    ],
+    "transfer": ["Das Training beginnt um 14 Uhr 15. Es dauert zwei Viertelstunden. Wann endet es?", "14 Uhr 45", "14 Uhr 35", "Eine Viertelstunde dauert 15 Minuten. Zähle zuerst bis 14 Uhr 30, dann bis 14 Uhr 45."],
+    "reflect": "Zeichne die Uhr am Anfang und am Ende des Trainings. Wie weit ist der lange Zeiger gewandert?",
+    "reason": ["Wie gehst du beim langen Zeiger vor?", "Ich gehe zweimal um einen Viertelkreis weiter.", "Ich gehe zweimal um einen Zehnminutenabschnitt weiter.", "Vier gleich lange Viertelstunden füllen eine Stunde."]
+  },
+  "M2.08": {
+    "routes": [
+      ["Fläche und Kante", "Lege eine Seite eines Würfels auf ein Blatt. Zeichne ihren Rand nach.", "Wie viele gerade Strecken bilden den Rand dieser einen Fläche?", "4", "8", "Du zeichnest ein Quadrat. Für seinen Rand brauchst du vier gleich lange Strecken."],
+      ["Körper drehen", "Drehe eine quaderförmige Schachtel in der Hand. Fahre mit dem Finger eine Kante entlang.", "Wo verläuft eine Kante?", "Dort, wo zwei Flächen zusammentreffen", "Mitten durch eine Fläche", "Eine Kante trennt zwei angrenzende Flächen. An einer Ecke treffen mehrere Kanten zusammen."]
+    ],
+    "transfer": ["Ein Baustein hat einen rechteckigen Boden, 8 cm lang und 3 cm breit. Kann er ein Würfel sein?", "Nein", "Ja", "Beim Würfel ist jede Fläche ein Quadrat. Länge und Breite des Bodens müssten gleich sein."],
+    "reflect": "Finde zwei Körper, die du stapeln kannst. Beschreibe die Flächen, die sich berühren.",
+    "reason": ["Welche Eigenschaft prüfst du am Boden?", "Ob Länge und Breite gleich sind", "Ob der Boden vier Ecken hat", "Auch ein Rechteck mit verschieden langen Seiten hat vier Ecken. Beim Würfel müssen alle Seitenflächen Quadrate sein."]
+  },
+  "M2.09": {
+    "routes": [
+      ["Zwischenräume zählen", "Zeichne eine Strecke von der Marke 3 cm bis zur Marke 7 cm. Markiere jeden ganzen Zentimeter.", "Wie viele Zentimeterstücke liegen dazwischen?", "4", "5", "Die fünf Striche begrenzen vier Zwischenräume. Jeder Zwischenraum ist einen Zentimeter lang."],
+      ["Vom Start aus rechnen", "Deine Linie soll 5 cm lang sein. Starte am Lineal bei 4 cm.", "Bei welcher Marke endet sie?", "9 cm", "5 cm", "Zähle vom Start fünf Zentimeter weiter. Die Endmarke ist 4 plus 5."]
+    ],
+    "transfer": ["Ein Bleistift reicht von der Marke 1 cm bis zur Marke 12 cm. Wie lang ist er?", "11 cm", "12 cm", "Die Strecke bis zur Startmarke gehört nicht zum Bleistift. Ziehe 1 cm von 12 cm ab."],
+    "reflect": "Miss denselben Stift zweimal mit verschiedenen Startmarken. Was bleibt gleich?",
+    "reason": ["Wie gehst du mit der Startmarke um?", "Ich ziehe sie von der Endmarke ab.", "Ich zähle nur die Endmarke.", "Der Abschnitt vor dem Anfang des Bleistifts gehört nicht zu seiner Länge."]
+  },
+  "M2.10": {
+    "routes": [
+      ["Baustein suchen", "Lege Stern, Kreis, Stern, Kreis, Stern, Kreis. Schiebe immer den kleinsten Teil zusammen, der sich wiederholt.", "Wie viele Figuren hat dieser Teil?", "2", "3", "Stern und Kreis bilden ein Paar. Dieses Paar kommt dreimal vor."],
+      ["Lücke ergänzen", "Lege die Perlen im Muster groß, klein, klein, groß, klein, klein. Zähle von links.", "Welche Größe hat das fünfte Teil?", "Klein", "Groß", "Der zweite Block beginnt mit dem vierten Teil. Das fünfte Teil ist wieder klein."],
+      ["Ein Muster hören", "Klatsche, stampfe, klatsche, stampfe. Wiederhole immer dasselbe Paar.", "Was kommt jetzt?", "Klatschen", "Stampfen", "Nach dem Stampfen beginnt das Paar von vorn."],
+      ["Ein Paar wiederholen", "Lege immer einen Stein und ein Blatt. Du hast Stein, Blatt, Stein gelegt.", "Was fehlt zum zweiten Paar?", "Ein Blatt", "Ein Stein", "Jedes Paar endet mit einem Blatt."]
+    ],
+    "transfer": ["Eine Kette wiederholt immer Rot, Blau, Grün, Gelb. Welche Farbe hat die zehnte Perle?", "Blau", "Grün", "Acht Perlen bilden zwei ganze Folgen. Die neunte ist rot und die zehnte blau."],
+    "reflect": "Erfinde ein Muster mit vier Teilen. Wie kannst du es als Klatschfolge zeigen?",
+    "reason": ["Wie findest du die Farbe nach zwei ganzen Folgen?", "Ich beginne wieder mit der ersten Farbe.", "Ich wiederhole die letzte Farbe der Folge.", "Nach jedem vollständigen Viererblock beginnt das Muster von vorn."]
+  },
+  "M3.01": {
+    "routes": [
+      ["Nachbarn finden", "Zeichne eine Linie von 370 bis 380. Markiere 373 und zähle die Schritte zu den beiden Zehnern.", "Welcher Zehner liegt näher?", "370", "380", "Zu 370 sind es drei Schritte, zu 380 sieben. Der kleinere Abstand entscheidet."],
+      ["Ziffern lesen", "Schreibe 582 und 528 untereinander. Vergleiche bei gleichen Hundertern die Zehnerstellen.", "Welche Zahl ist größer?", "582", "528", "Acht Zehner sind mehr als zwei Zehner. Die Einer können diesen Unterschied nicht ausgleichen."]
+    ],
+    "transfer": ["Im Kino sitzen 465 Personen. Runde auf ganze Zehner. Welche Zahl meldest du?", "470", "460", "Beide Zehner sind gleich weit weg. Bei einer 5 an der Einerstelle rundest du auf den höheren Zehner."],
+    "reflect": "Finde zwei Zahlen, die du auf 340 rundest. Eine soll kleiner als 340 sein und die andere größer.",
+    "reason": ["Welche Regel gilt genau in der Mitte?", "Ich runde zum größeren Zehner.", "Ich runde zum kleineren Zehner.", "Bei der Einerziffer fünf rundest du auf den höheren Zehner."]
+  },
+  "M3.02": {
+    "routes": [
+      ["Eine Tabelle bauen", "Zeichne für jede von vier Eissorten eine Zeile. Es gibt Becher oder Stanitzel. Zeichne für jede dieser Möglichkeiten eine Spalte.", "Wie viele Felder für die Auswahl entstehen?", "8", "6", "Jede der vier Sorten gibt es auf zwei Arten. Vier Zeilen mit je zwei Feldern ergeben acht Möglichkeiten."],
+      ["Chancen vergleichen", "Lege drei runde und drei eckige Plättchen als Bild für sechs gleich große Lose. Jedes Los hat die gleiche Chance.", "Welche Form ist beim zufälligen Ziehen wahrscheinlicher?", "Beide sind gleich wahrscheinlich.", "Die runde Form.", "Jede Form kommt auf drei von sechs Losen vor. Die Anzahl ist gleich."]
+    ],
+    "transfer": ["Ein Glücksrad hat acht gleich große Felder. Fünf tragen einen Mond, drei eine Sonne. Was stimmt bei einem fairen Dreh?", "Der Mond ist wahrscheinlicher, die Sonne bleibt möglich.", "Es kommt sicher der Mond.", "Fünf Felder sind mehr als drei. Trotzdem kann der Zeiger auf einem der drei Sonnenfelder landen."],
+    "reflect": "Gestalte ein Glücksrad mit acht Feldern und zwei gleich wahrscheinlichen Zeichen. Wie begründest du die Aufteilung?",
+    "reason": ["Warum ist eine Sonne möglich?", "Einige Felder zeigen eine Sonne.", "Nur das häufigste Zeichen kann gewinnen.", "Der Zeiger kann auf jedem der gleich großen Felder landen."],
+    "variants": [
+      {"tasks": [0, 2], "transfer": ["Du hast zwei Brotsorten und drei Aufstriche. Wie viele verschiedene Brote mit genau einem Aufstrich sind möglich?", "6", "5", "Zu jeder der zwei Brotsorten passen alle drei Aufstriche."], "reason": ["Warum hilft eine Tabelle?", "Jede Zeile enthält alle Aufstriche für eine Brotsorte.", "Es reicht, die Zahl der Zeilen und Spalten zu addieren.", "Jedes Feld steht für eine andere Verbindung."], "reflect": "Zeichne die Tabelle und markiere eine Lieblingsmischung."}
+    ]
+  },
+  "M3.03": {
+    "routes": [
+      ["Überschlag", "Markiere 289 und 517 zwischen ihren Nachbarhundertern. Runde beide Zahlen auf Hunderter.", "Wie viel ist 289 + 517 ungefähr?", "800", "700", "289 liegt nahe bei 300 und 517 nahe bei 500. Das ergibt zusammen ungefähr 800."],
+      ["Einfacher abziehen", "Für 431 − 99 kannst du zuerst 100 abziehen. Dann bist du bei 331.", "Was musst du ausgleichen?", "1 dazugeben", "1 abziehen", "Du hast um eins zu viel abgezogen. Gib eins zurück."],
+      ["Ein Feld zerlegen", "Zeichne ein Feld mit 4 Reihen zu je 32 Plätzen als Rechteck. Trenne jede Reihe nach 30 Plätzen.", "Welche Rechnung gehört zum schmalen Rest?", "4 × 2", "4 + 2", "In jeder der vier Reihen bleiben zwei Plätze. Die acht Plätze kommen zu viermal dreißig dazu."],
+      ["Teile passend wählen", "Zerlege 168 für die Division durch 4 in 160 und 8. Beide Teile sind durch 4 teilbar.", "Welches Ergebnis erhältst du?", "42", "48", "160 geteilt durch 4 ist 40. Auch die 8 werden geteilt und ergeben 2. Addiere beide Ergebnisse."]
+    ],
+    "transfer": ["Ein Verein kauft fünf Bälle um je 39 Euro. Welcher Betrag bleibt von 200 Euro?", "5 Euro", "1 Euro", "Fünf Bälle zu 40 Euro kosten 200 Euro. Jeder Ball kostet einen Euro weniger. Das spart fünf Euro."],
+    "reflect": "Zeige einen zweiten Weg zur Rechnung mit den Bällen. Warum passen beide Ergebnisse zusammen?",
+    "reason": ["Wie vergleichst du den Kauf mit fünf Bällen zu je 40 Euro?", "Ich spare bei jedem Ball einen Euro.", "Ich spare beim ganzen Einkauf nur einen Euro.", "Der Preisunterschied gilt für jedes einzelne Stück."],
+    "variants": [
+      {"tasks": [0], "transfer": ["Ein Theater verkauft 286 Karten am Montag und 419 am Dienstag. Runde beide Zahlen auf Hunderter und schätze die Summe.", "700", "600", "286 liegt näher bei 300. 419 liegt näher bei 400."], "reason": ["Warum rundest du 286 auf 300?", "Bis 300 fehlen nur 14.", "Die Einerziffer ist größer als fünf.", "Beim Runden auf Hunderter vergleichst du mit der Mitte zwischen 200 und 300."], "reflect": "Prüfe, wie weit die genaue Summe von deiner Schätzung entfernt ist."},
+      {"tasks": [1], "transfer": ["Eine Bücherei hat 523 Bücher und verleiht 199 davon. Wie viele bleiben dort?", "324", "322", "523 weniger 200 sind 323. Eines kommt zurück."], "reason": ["Warum kommt ein Buch dazu?", "Du hast zuerst eines zu viel abgezogen.", "Du hast zuerst eines zu wenig abgezogen.", "199 ist um eins kleiner als 200."], "reflect": "Zeig den Ausgleich an einer Zahlengeraden."},
+      {"tasks": [3], "transfer": ["168 Hefte werden auf vier Klassen gleich verteilt. Wie viele bekommt jede?", "42", "44", "Teile 160 und 8 jeweils durch vier. 40 und 2 ergeben 42."], "reason": ["Warum ist diese Zerlegung günstig?", "Beide Teile lassen sich ohne Rest durch vier teilen.", "Nur der größere Teil muss geteilt werden.", "Alle Hefte werden verteilt. Darum teilst du beide Teile."], "reflect": "Prüfe mit einer Malrechnung."}
+    ]
+  },
+  "M3.04": {
+    "routes": [
+      ["Übertrag bei Plus", "Schreibe 246 + 187 stellengerecht auf. Bei den Einern ergeben 6 und 7 zusammen 13.", "Was gibst du zur Zehnerspalte dazu?", "1 Zehner", "3 Zehner", "Bündle zehn der dreizehn Einer. Der neue Zehner geht in die Zehnerspalte. Drei Einer bleiben."],
+      ["Tauschen bei Minus", "Zeichne 503 als fünf Hunderter und drei Einer. Tausche einen Hunderter in zehn Zehner und einen davon in zehn Einer.", "Wie ist 503 jetzt zerlegt?", "4 Hunderter, 9 Zehner und 13 Einer", "4 Hunderter, 10 Zehner und 13 Einer", "Ein Zehner wurde geöffnet. Daher sind von den zehn Zehnern noch neun da."],
+      ["Stellenweise malnehmen", "Bei 124 × 3 rechnest du zuerst 4 × 3 = 12. Schreibe 2 Einer und merke dir 1 Zehner.", "Wie viele Zehner ergeben sich im nächsten Schritt?", "7 Zehner", "6 Zehner", "Drei mal zwei Zehner sind sechs Zehner. Der gemerkte Zehner kommt dazu."],
+      ["Nullen beim Teilen", "Teile 618 durch 3. Zuerst erhält jede Gruppe zwei Hunderter. Ein einzelner Zehner reicht für drei Gruppen nicht aus.", "Welche Ziffer steht beim Ergebnis an der Zehnerstelle?", "0", "1", "Jede Gruppe hat null ganze Zehner. Tausche den Zehner und teile die 18 Einer weiter."]
+    ],
+    "transfer": ["In zwei Kisten sind 267 und 359 Karten. Du verteilst alle Karten gleich auf zwei Tische. Wie viele liegen auf jedem Tisch?", "313", "303", "267 + 359 ergibt 626. Teile 600, 20 und 6 jeweils durch 2. Das ergibt 300 + 10 + 3."],
+    "reflect": "Prüfe deine Rechnung mit der Umkehraufgabe. Wo musstest du einen Übertrag beachten?",
+    "reason": ["Warum teilst du durch zwei?", "Ich verteile alle Karten auf zwei Tische.", "Ich teile nur den Inhalt der größeren Kiste.", "Die Karten aus beiden Kisten sollen gleichmäßig verteilt werden."],
+    "variants": [
+      {"tasks": [1], "transfer": ["Ein Busunternehmen hat 805 Plätze. 367 sind belegt. Wie viele sind frei?", "438", "548", "805 weniger 300 sind 505. Ziehe 60 und dann 7 ab. Es bleiben 438."], "reason": ["Wie prüfst du das Ergebnis?", "Freie und belegte Plätze müssen 805 ergeben.", "Freie und belegte Plätze müssen gleich viele sein.", "438 und 367 ergeben zusammen 805."], "reflect": "Rechne schriftlich und erkläre, wo du tauschen musst."},
+      {"tasks": [2], "transfer": ["Eine Druckerei macht sechs Stapel zu je 124 Seiten. Wie viele Seiten sind das?", "744", "624", "Sechsmal 100 sind 600. Sechsmal 20 sind 120 und sechsmal 4 sind 24."], "reason": ["Was geschieht mit den 24 Einern?", "Zwei Zehner werden übertragen.", "Vier Zehner werden übertragen.", "24 sind zwei Zehner und vier Einer."], "reflect": "Schreibe die Rechnung auf und markiere die Überträge."}
+    ]
+  },
+  "M3.05": {
+    "routes": [
+      ["Plan zeichnen", "Zeichne vier gleiche Felder für vier Sackerl mit je 15 Kastanien. Streiche danach insgesamt 8 Kastanien weg.", "Welche Rechnung gibt die übrige Menge an?", "4 × 15 − 8", "4 × (15 − 8)", "Die acht Kastanien nimmst du nur einmal aus der Gesamtmenge. Bei 4 × (15 − 8) würdest du aus jedem Sackerl acht nehmen."],
+      ["Eine Zwischenfrage stellen", "Ein Zug hat 70 Sitzplätze. 28 Erwachsene und 19 Kinder fahren mit. Du suchst die freien Plätze.", "Was musst du zuerst herausfinden, wenn du alle belegten Plätze auf einmal abziehen willst?", "Wie viele Personen mitfahren", "Wie viele Erwachsene mehr mitfahren", "Jede Person braucht einen Platz. Zähle beide Gruppen zusammen, bevor du die belegten Plätze abziehst."]
+    ],
+    "transfer": ["Bei einem Lesefest werden 7 Tische mit je 8 Sesseln aufgestellt. 34 Kinder und 9 Erwachsene kommen. Wie viele Sessel bleiben frei?", "13", "22", "Es gibt 56 Sessel. Für die 43 Gäste sind ebenso viele Sessel belegt. 56 minus 43 ergibt 13."],
+    "reflect": "Erfinde zur Festgeschichte eine zusätzliche Angabe, die du für die Frage nicht brauchst. Warum kannst du sie weglassen?",
+    "reason": ["Wer braucht einen Sessel?", "Jedes Kind und jede erwachsene Person", "Nur die Kinder", "Alle Gäste bekommen einen Platz. Zähle beide Gruppen."]
+  },
+  "M3.06": {
+    "routes": [
+      ["Kilometer zerlegen", "Zeichne für jeden Kilometer einen langen Strich. Jeder steht für 1 000 m. Ein Rest von 9 m kommt extra dazu.", "Wie schreibst du 3 km und 9 m in Metern?", "3 009 m", "3 090 m", "Die drei Striche stehen für 3 000 m. Neun Meter sind neun Einer und keine Zehner."],
+      ["Gewichte bündeln", "Auf der Waage liegen 24 dag Reis. Jedes Dekagramm hat 10 Gramm.", "Wie viele Gramm sind das?", "240 g", "24 g", "Für jedes der 24 dag zählst du zehn Gramm. Das sind 24 Zehner."],
+      ["Füllmenge ergänzen", "Markiere auf einer Skizze eines Krugs die Füllstände 0 ml, 500 ml und 1 000 ml. Im Krug sind 600 ml.", "Wie viel fehlt auf einen Liter?", "400 ml", "500 ml", "Ein Liter sind 1 000 ml. Ergänze 600 ml bis zur oberen Marke."]
+    ],
+    "transfer": ["In zwei Flaschen sind je 500 ml Saft. In einer dritten sind 300 ml. Wie viel Saft ist es zusammen?", "1 l und 300 ml", "1 l und 30 ml", "Die beiden halben Liter ergeben einen ganzen Liter. Dazu kommen die 300 ml aus der dritten Flasche."],
+    "reflect": "Wähle ein Gefäß. Schätze zuerst, wie viel hineinpasst. Wie würdest du die Schätzung prüfen?",
+    "reason": ["Wie kannst du die ersten beiden Flaschen zusammenfassen?", "Zwei halbe Liter ergeben einen ganzen Liter.", "Zwei halbe Liter ergeben zwei ganze Liter.", "Jede dieser Flaschen enthält die Hälfte eines Liters."],
+    "variants": [
+      {"tasks": [0, 4], "transfer": ["Ein Wanderweg ist 2 km lang. Nach 650 m machst du Pause. Wie weit ist es noch?", "1 350 m", "1 450 m", "2 000 m weniger 650 m ergeben 1 350 m."], "reason": ["Warum rechnest du mit 2 000?", "Ein Kilometer hat tausend Meter.", "Ein Kilometer hat hundert Meter.", "Zwei Kilometer sind zweimal tausend Meter."], "reflect": "Zeichne den Weg und beschrifte beide Teile."},
+      {"tasks": [1, 3], "transfer": ["Ein Kilogramm Mehl wird in Sackerl zu je 25 dag abgefüllt. Wie viele Sackerl sind es?", "4", "40", "100 dag ergeben ein Kilogramm. Viermal 25 dag ergeben 100 dag."], "reason": ["Welche Angabe passt zu einem Sackerl?", "250 g", "25 g", "Ein Dekagramm sind zehn Gramm. Multipliziere 25 mit zehn."], "reflect": "Vergleiche das Gewicht mit einer vollen Packung Mehl."}
+    ]
+  },
+  "M3.07": {
+    "routes": [
+      ["Minutenstriche zählen", "Zeichne ein Zifferblatt mit der 12 oben. Der lange Zeiger wandert von der 12 bis zur 6 und dann noch drei Minutenstriche weiter.", "Wie viele Minuten sind vergangen?", "33 Minuten", "9 Minuten", "Bis zur 6 sind es sechs Abschnitte zu fünf Minuten. Zähle zu 30 noch 3 dazu."],
+      ["Über die volle Stunde", "Ein Lied beginnt um 10 Uhr 56 und endet um 11 Uhr 03. Teile die Dauer an der vollen Stunde.", "Wie lange dauert das Lied?", "7 Minuten", "47 Minuten", "Bis 11 Uhr vergehen vier Minuten. Danach vergehen noch drei Minuten."]
+    ],
+    "transfer": ["Der Bus fährt um 13 Uhr 42 los. Nach 26 Minuten steigst du aus. Wann ist das?", "14 Uhr 08", "14 Uhr 18", "Bis 14 Uhr brauchst du 18 Minuten. Von 26 Minuten bleiben 8 übrig."],
+    "reflect": "Zeichne die Abfahrtszeit und die Ankunftszeit auf zwei Zifferblättern. Was verändert sich am kurzen Zeiger?",
+    "reason": ["Welche Minuten gehören zur Fahrt nach der vollen Stunde?", "Nur der Rest der 26 Minuten", "Die ganzen 26 Minuten", "Ein Teil der Fahrt ist vor der vollen Stunde schon vergangen."]
+  },
+  "M3.08": {
+    "routes": [
+      ["Flächen ertasten", "Fahre mit der Hand über eine geschlossene Dose in Zylinderform. Oben und unten fühlst du je einen Kreis.", "Was spürst du an der Seite?", "Eine gekrümmte Fläche", "Vier ebene Rechtecke", "Die Seitenfläche geht rundherum. Fahre mit dem Finger einmal um die Dose."],
+      ["Schichten zählen", "Baue unten ein Quadrat aus vier Würfeln. Setze auf jeden einen weiteren Würfel.", "Wie viele kleine Würfel hast du verbaut?", "8", "6", "Beide Schichten enthalten je vier Würfel. Zähle auch die verdeckten Würfel in der unteren Schicht."]
+    ],
+    "transfer": ["Ein Bauwerk besteht aus drei gleichen Schichten. In jeder Schicht liegen zwei Reihen zu je drei Würfeln. Wie viele Würfel brauchst du?", "18", "9", "Zwei Reihen zu drei ergeben sechs Würfel je Schicht. Drei solcher Schichten brauchen 18 Würfel."],
+    "reflect": "Wähle einen Gegenstand mit einer gekrümmten Fläche. Wie musst du ihn hinlegen, damit er rollt?",
+    "reason": ["Wie zählst du die Schichten?", "Ich nehme alle Würfel einer Schicht dreimal.", "Ich nehme nur eine Reihe je Schicht.", "Jede der drei Schichten besteht aus zwei vollständigen Reihen."]
+  },
+  "M3.09": {
+    "routes": [
+      ["Ecken prüfen", "Falte ein Blatt zweimal so, dass die beiden Teile der ersten Faltkante genau aufeinanderliegen. Nimm die entstandene Ecke als Vergleich.", "Wie groß ist der Winkel an dieser Ecke?", "Ein rechter Winkel", "Ein halber rechter Winkel", "Die zweite Faltlinie teilt den gestreckten Winkel an der ersten Kante in zwei gleich große Winkel."],
+      ["Gleicher Abstand", "Zeichne zwei gerade Linien wie die langen Ränder eines Lineals. Miss den kürzesten Abstand an mehreren Stellen.", "Wie heißen solche Linien mit überall gleichem Abstand?", "Parallel", "Senkrecht zueinander", "Die langen Ränder laufen in derselben Richtung weiter. Sie treffen sich auch beim Verlängern nicht."],
+      ["Eine rechte Ecke suchen", "Sieh dir ein rechteckiges Heft an. Fahre mit dem Finger an zwei benachbarten Rändern entlang.", "Wo bilden die Ränder einen rechten Winkel?", "An der gemeinsamen Ecke", "In der Mitte einer Seite", "Die Ecke eines rechteckigen Hefts kannst du als Vorlage für einen rechten Winkel nehmen."],
+      ["Gegenüberliegende Seiten", "Fahre die beiden langen Seiten eines rechteckigen Blattes nach. Denk dir beide verlängert.", "Treffen sich diese Linien?", "Nein", "Ja", "Die gegenüberliegenden Seiten sind parallel. Ihr Abstand bleibt gleich."]
+    ],
+    "transfer": ["Für einen Bilderrahmen zeichnest du ein Rechteck. Welche beiden Seiten liegen sicher parallel zueinander?", "Die obere und die untere Seite", "Die obere und die linke Seite", "Gegenüberliegende Seiten des Rechtecks haben überall den gleichen Abstand. Benachbarte Seiten bilden einen rechten Winkel."],
+    "reflect": "Zeichne zwei parallele Strecken mit dem Geodreieck. Erkläre, wie du ihren Abstand kontrollierst.",
+    "reason": ["Was ist typisch für parallele Seiten?", "Ihr Abstand bleibt gleich.", "Sie treffen sich in einer Ecke.", "Parallele Seiten schneiden einander auch beim Verlängern nicht."]
+  },
+  "M3.10": {
+    "routes": [
+      ["Den Rand abgehen", "Zeichne ein Rechteck mit 5 cm Länge und 2 cm Breite. Markiere einen Startpunkt. Fahre einmal außen herum.", "Welche Rechnung zählt alle vier Seiten?", "5 + 2 + 5 + 2", "5 × 2", "Du kommst an zwei langen und zwei kurzen Seiten vorbei. Jede Länge zählt zweimal."],
+      ["Rückwärts rechnen", "Ein quadratischer Rahmen hat 36 cm Umfang. Seine vier Seiten sind gleich lang.", "Wie lang ist eine Seite?", "9 cm", "18 cm", "Teile die gesamte Länge auf vier Seiten auf. Viermal neun Zentimeter ergeben 36 cm."]
+    ],
+    "transfer": ["Ein rechteckiger Garten ist 8 m lang und 3 m breit. Für ein Tor bleiben 2 m am Rand frei. Wie viel Zaun brauchst du?", "20 m", "22 m", "Zwei lange und zwei kurze Seiten messen zusammen 22 m. Das Tor ersetzt 2 m Zaun."],
+    "reflect": "Lege mit einer Schnur zwei verschiedene Rechtecke mit gleichem Umfang. Welche Seitenlängen ändern sich?",
+    "reason": ["Wo wird der Zaun gebraucht?", "Am ganzen Rand außer beim Tor", "Am ganzen Rand einschließlich des Tors", "Das Tor nimmt einen Teil des Randes ein. Dort steht kein Zaun."]
+  },
+  "M4.01": {
+    "routes": [
+      ["Zahl in Blöcke teilen", "Schreibe die Zahl in zwei Dreierblöcken. Links stehen die Tausender, rechts Hunderter, Zehner und Einer. Für 82 Tausender steht links 82.", "Welcher rechte Block gehört zu 82 Tausendern und 7 Einern?", "007", "070", "Die 7 gehört ganz nach rechts. Hunderter und Zehner bleiben mit Nullen besetzt."],
+      ["Große Zahlen vergleichen", "Markiere in 235 910 und 253 190 die erste Stelle von links, an der sich die Ziffern unterscheiden.", "Welche Zahl liegt weiter rechts auf dem Zahlenstrahl?", "253 190", "235 910", "Beide Zahlen beginnen mit 2. Danach ist die 5 größer als die 3. Das entscheidet den Vergleich."],
+      ["Auf Tausender runden", "Zeichne einen Zahlenstrahl von 48 000 bis 49 000. Trage die Mitte bei 48 500 ein.", "Wo liegt 48 620 näher?", "Bei 49 000", "Bei 48 000", "48 620 liegt rechts von der Mitte. Bis 49 000 fehlen nur 380."]
+    ],
+    "transfer": ["Eine Ausstellung hatte neunhundertneunundneunzigtausendsechshundert Gäste. Wie viele sind es auf Tausender gerundet?", "1 000 000", "999 000", "999 600 liegt nur 400 unter einer Million. Der Abstand zu 999 000 ist 600."],
+    "reflect": "Erfinde eine sechsstellige Zahl mit drei Nullen. Lies sie laut oder schreibe sie in Worten.",
+    "reason": ["Was vergleichst du beim Runden auf ganze Tausender?", "Den Abstand zum kleineren und zum größeren Tausender", "Den Abstand zu den benachbarten Zehnern", "Die Zahl 600 im letzten Dreierblock gibt an, wie weit du schon vom kleineren Tausender entfernt bist."]
+  },
+  "M4.02": {
+    "routes": [
+      ["Gleich große Teile", "Zeichne zwei gleich lange und gleich breite Streifen. Teile den ersten in drei, den zweiten in sechs gleich lange Abschnitte. Markiere je einen Abschnitt.", "Welcher Anteil ist größer?", "Ein Drittel", "Ein Sechstel", "Zwei Sechstel sind so lang wie ein Drittel. Bei gleichem Ganzen sind weniger gleich große Teile jeweils größer."],
+      ["Einen Anteil legen", "Verteile 20 Knöpfe auf fünf gleich große Gruppen. Jede Gruppe ist ein Fünftel der Menge.", "Wie viele Knöpfe sind zwei Fünftel?", "8", "10", "Ein Fünftel sind vier Knöpfe. Nimm zwei der fünf Gruppen, also zweimal vier."]
+    ],
+    "transfer": ["Ein Weg ist 30 km lang. Du bist schon zwei Drittel gegangen. Wie viele Kilometer fehlen noch?", "10 km", "20 km", "Vom ganzen Weg bleibt ein Drittel übrig. Teile 30 km durch drei, um diesen Rest zu finden."],
+    "reflect": "Zeichne zwei gleich große Rechtecke. Zeige darin mit verschiedenen Einteilungen denselben Anteil.",
+    "reason": ["Welchen Teil des Weges suchst du?", "Den Rest vom ganzen Weg", "Den schon gegangenen Anteil", "Teile den Weg in drei gleich lange Abschnitte. Streiche die beiden gegangenen Abschnitte."]
+  },
+  "M4.03": {
+    "routes": [
+      ["Striche ordnen", "Für jeden Versuch notierst du einen Buchstaben. Die Reihe lautet A, B, A, A, B, B, B. Lege für jedes B einen Stein ab.", "Wie oft wurde B gezogen?", "4-mal", "3-mal", "Das zweite, fünfte, sechste und siebente Zeichen sind B. Zähle jedes nur einmal."],
+      ["Mit Zurücklegen", "Ein Beutel enthält gleich große Kugeln, zwei gelbe und eine grüne. Du ziehst blind eine gelbe Kugel, legst sie zurück und mischst.", "Was ist beim nächsten blinden Ziehen wahrscheinlicher?", "Gelb", "Grün", "Nach dem Zurücklegen liegen wieder zwei gelbe und eine grüne Kugel im Beutel. Die vorige Ziehung ändert daran nichts."]
+    ],
+    "transfer": ["In einem Sackerl sind gleich viele helle und dunkle Kugeln gleicher Größe. Du ziehst blind mit Zurücklegen und Mischen. Bei acht Ziehungen waren sechs Kugeln hell. Was folgt daraus für die nächste Ziehung?", "Beide Farben sind gleich wahrscheinlich.", "Dunkel muss jetzt häufiger kommen.", "Die Kugeln im Sackerl sind weiter gleich verteilt. Die bisherige Strichliste zwingt die nächste Ziehung zu keinem Ergebnis."],
+    "reflect": "Plane zehn Ziehungen mit Zurücklegen. Wie unterscheidest du deine Vermutung von den gezählten Ergebnissen?",
+    "reason": ["Warum spielt das Zurücklegen eine Rolle?", "Die Zusammensetzung bleibt vor jedem Zug gleich.", "Die zuletzt gezogene Farbe ist beim nächsten Zug seltener.", "Zurücklegen und Mischen stellen die ursprüngliche Ausgangslage wieder her."]
+  },
+  "M4.04": {
+    "routes": [
+      ["Überträge notieren", "Schreibe 28 764 + 15 859 untereinander. 4 und 9 ergeben 13 Einer. Übertrage einen Zehner.", "Was erhältst du in der Zehnerspalte vor dem nächsten Bündeln?", "12 Zehner", "11 Zehner", "6 Zehner plus 5 Zehner plus 1 übertragener Zehner ergeben 12 Zehner. Schreibe 2 und übertrage 1 Hunderter."],
+      ["Differenz überprüfen", "Bei 40 000 − 17 685 ist dein Ergebnis 22 315. Prüfe, ob du mit beiden Teilen wieder zum Ausgangswert kommst.", "Welche Rechnung eignet sich als Probe?", "22 315 + 17 685", "22 315 − 17 685", "Die Differenz und die abgezogene Zahl ergeben zusammen den Ausgangswert. Hier erhältst du 40 000."],
+      ["Malnehmen mit Zehnern", "Zerlege bei 1 302 × 14 die 14 in 10 und 4. Berechne zwei Teilprodukte.", "Welchen Wert hat das Teilprodukt für den Zehner?", "13 020", "1 302", "Die 1 in 14 bedeutet einen Zehner. Du rechnest 1 302 mal zehn und addierst später noch viermal 1 302."],
+      ["Beim Teilen schätzen", "Für 9 936 geteilt durch 12 weißt du, dass 12 mal 800 genau 9 600 ergibt. Ziehe dieses Teilprodukt ab.", "Wie viel musst du noch durch 12 teilen?", "336", "36", "9 936 minus 9 600 ergibt 336. Die 336 enthalten noch 28 Zwölfer. Das Gesamtergebnis ist 828."],
+      ["Mit Überschlag prüfen", "Runde bei 2 978 × 31 die erste Zahl auf Tausender und die zweite auf Zehner.", "In welcher Größenordnung liegt das Ergebnis?", "Etwa 90 000", "Etwa 9 000", "Dreitausend mal drei sind neuntausend. Für dreißig brauchst du das Zehnfache."]
+    ],
+    "transfer": ["Eine Druckerei liefert 18 Schachteln mit je 1 250 Karten. Ein Lieferschein nennt 22 500 Karten. Stimmt das?", "Ja, 22 500 Karten passen.", "Nein, es sind 12 500 Karten.", "Zwanzig Schachteln enthalten 25 000 Karten. Ziehe für zwei Schachteln 2 500 Karten ab. Es bleiben 22 500."],
+    "reflect": "Schreibe zu einer großen Rechnung die Probe auf. An welcher Stelle könnte ein vergessener Übertrag auffallen?",
+    "reason": ["Wie kontrollierst du die Kartenzahl mit zwanzig Schachteln?", "Ich ziehe den Inhalt von zwei Schachteln ab.", "Ich ziehe zwei einzelne Karten ab.", "Für zwei Schachteln musst du zweimal die Anzahl der Karten in einer Schachtel berücksichtigen."],
+    "variants": [
+      {"tasks": [0], "transfer": ["Ein Museum zählt 126 795 Gäste im Frühjahr und 87 508 im Herbst. Wie viele sind es zusammen?", "214 303", "204 303", "126 795 und 87 000 ergeben 213 795. Dazu kommen 508."], "reason": ["Was passiert bei den Einern?", "13 Einer ergeben einen Zehner und drei Einer.", "13 Einer ergeben drei Zehner und einen Einer.", "Fünf und acht ergeben dreizehn. Der Zehner zählt in der nächsten Spalte mit."], "reflect": "Rechne schriftlich und prüfe mit einer Subtraktion."},
+      {"tasks": [1], "transfer": ["Von 300 000 Eintrittskarten sind 84 735 verkauft. Wie viele sind noch da?", "215 265", "225 265", "Ziehe zuerst 80 000 und dann 4 735 ab."], "reason": ["Welche Probe passt?", "215 265 und 84 735 ergeben 300 000.", "215 265 weniger 84 735 ergeben 300 000.", "Die verkauften und übrigen Karten bilden zusammen die Gesamtzahl."], "reflect": "Zeig an der schriftlichen Rechnung, wie du über die Nullen hinweg tauschst."},
+      {"tasks": [4, 5], "transfer": ["Eine Firma verteilt 36 288 Schrauben gleich auf 12 Kisten. Wie viele liegen in jeder Kiste?", "3 024", "324", "36 000 durch 12 sind 3 000. 288 durch 12 sind 24."], "reason": ["Warum steht an der Hunderterstelle eine Null?", "Nach den 3 000 bleiben weniger als 12 Hunderter übrig.", "Beim Teilen durch 12 steht dort immer eine Null.", "Der Rest von 288 reicht für 24 weitere Schrauben pro Kiste."], "reflect": "Prüfe mit der Multiplikation und erkläre die Null."},
+      {"tasks": [6], "transfer": ["Ein Stadion verkauft 198 Karten zu je 49 Euro. Welcher Überschlag passt?", "10 000 Euro", "1 000 Euro", "Runde auf 200 und 50. 200 mal 50 sind 10 000."], "reason": ["Wie liegt die genaue Summe zum Überschlag?", "Sie ist kleiner, weil beide Zahlen aufgerundet wurden.", "Sie ist größer, weil beide Zahlen aufgerundet wurden.", "Beide positiven Faktoren wurden vergrößert. Dadurch steigt das Produkt."], "reflect": "Finde die genaue Summe und vergleiche sie mit der Schätzung."}
+    ]
+  },
+  "M4.05": {
+    "routes": [
+      ["Auf ein Stück zurückgehen", "Zeichne vier gleich teure Karten. Zusammen kosten sie 12 Euro. Verteile die 12 Euro gleichmäßig auf die Karten.", "Wie viel kostet eine Karte?", "3 Euro", "4 Euro", "Teile den Gesamtpreis durch die Anzahl der Karten. Viermal drei Euro ergeben zwölf Euro."],
+      ["Beide Werte verändern", "Für zwei Portionen brauchst du 150 g Reis. Verdopple die Anzahl der Portionen bei gleicher Menge pro Portion.", "Wie viel Reis brauchst du für vier Portionen?", "300 g", "152 g", "Für doppelt so viele Portionen verdoppelst du auch die Reismenge."]
+    ],
+    "transfer": ["Sechs gleich lange Stoffstücke ergeben zusammen 18 m. Wie viele Meter brauchst du für neun solche Stücke?", "27 m", "21 m", "Ein Stück ist 18 m geteilt durch 6, also 3 m lang. Neun Stücke zu je 3 m ergeben 27 m."],
+    "reflect": "Erstelle eine Tabelle für zwei, vier und acht gleiche Stücke. Wie erkennst du, dass die Länge pro Stück gleich bleibt?",
+    "reason": ["Was bleibt bei allen Stoffstücken gleich?", "Die Länge eines einzelnen Stücks", "Die Gesamtlänge bei jeder Stückzahl", "Jedes zusätzliche Stück verlängert die Gesamtstrecke um dieselbe Länge."]
+  },
+  "M4.06": {
+    "routes": [
+      ["Quadrate auslegen", "Zeichne ein Quadrat mit 1 dm Seitenlänge. Markiere jeden Zentimeter und zeichne ein Raster mit Kästchen von 1 cm Seitenlänge.", "Wie viele Kästchen füllen die Fläche?", "100", "10", "Es gibt zehn Reihen mit je zehn Kästchen. Bei Flächen musst du beide Richtungen zählen."],
+      ["Landflächen vergleichen", "Ein Quadrat mit 10 m Seitenlänge ist ein Ar groß. Ein Quadrat mit 100 m Seitenlänge ist einen Hektar groß.", "Wie viele Ar passen in einen Hektar?", "100 a", "10 a", "In eine Reihe passen zehn Quadrate von je einem Ar. Davon passen zehn Reihen in den Hektar."],
+      ["Kleine Flächen messen", "Ein Quadrat ist 1 cm breit und 1 cm hoch. Unterteile jede Seite in Millimeter.", "Wie groß ist die Fläche in Quadratmillimetern?", "100 mm²", "10 mm²", "Ein Zentimeter hat zehn Millimeter. Zehn Reihen mit je zehn Quadratmillimetern ergeben 100 mm²."],
+      ["Kästchen zählen", "Zeichne zwei Reihen mit je drei gleich großen Kästchen.", "Wie viele Kästchen bedecken das ganze Rechteck?", "Sechs", "Fünf", "Zähle Reihe für Reihe. Drei und drei ergeben sechs."],
+      ["Ein Quadrat in Reihen teilen", "Ein quadratisches Beet ist zehn Meter lang und zehn Meter breit. Lege es in Gedanken mit Quadraten von einem Meter Seitenlänge aus.", "Wie viele Quadrate sind es?", "100", "20", "Zehn Reihen mit je zehn Quadraten bedecken das Beet."],
+      ["Eine Fläche messen", "Du willst die Tischplatte mit Papier bedecken. Du hast gleich große Quadrate.", "Wie legst du sie für eine genaue Messung auf?", "Kante an Kante", "Mit Lücken", "Bedecke jeden Teil der Tischplatte genau einmal. So kannst du die Quadrate zählen."]
+    ],
+    "transfer": ["Eine Spielwiese hat 1 ha Fläche. Für einen Weg werden 6 a davon verwendet. Wie viele Quadratmeter Wiese bleiben?", "9 400 m²", "9 994 m²", "Ein Hektar sind 10 000 m². Sechs Ar sind 600 m². Ziehe 600 von 10 000 ab."],
+    "reflect": "Finde für eine Briefmarke und einen Sportplatz passende Flächeneinheiten. Wie begründest du deine Wahl?",
+    "reason": ["Wie rechnest du ein Ar in Quadratmeter um?", "Ich multipliziere 10 m mit 10 m.", "Ich übernehme die Seitenlänge als Fläche.", "Ein quadratisches Grundstück von einem Ar enthält zehn Reihen mit je zehn Quadratmetern."],
+    "variants": [
+      {"tasks": [0, 3, 4], "transfer": ["Eine Karte bedeckt 2 dm² und 15 cm². Wie viele Quadratzentimeter sind das?", "215 cm²", "35 cm²", "Ein Quadratdezimeter hat 100 Quadratzentimeter. Zu 200 kommen noch 15."], "reason": ["Warum rechnest du mit hundert?", "Es gibt zehn Reihen mit je zehn Zentimeterquadraten.", "Eine Seite ist hundert Zentimeter lang.", "Beide Seiten des Dezimeterquadrats sind zehn Zentimeter lang."], "reflect": "Zeige die Umrechnung auf kariertem Papier."}
+    ]
+  },
+  "M4.07": {
+    "routes": [
+      ["Zeitstrahl zeichnen", "Markiere 7 Uhr 35, 8 Uhr und 8 Uhr 20 auf einem Zeitstrahl. Rechne die beiden Teilstrecken aus.", "Wie lange dauert der ganze Weg von 7 Uhr 35 bis 8 Uhr 20?", "45 Minuten", "85 Minuten", "Bis zur vollen Stunde sind es 25 Minuten. Dazu kommen 20 Minuten."],
+      ["Stunden umwandeln", "Ein Kurs dauert 135 Minuten. Ziehe zweimal 60 Minuten ab.", "Wie kannst du die Dauer noch schreiben?", "2 Stunden und 15 Minuten", "1 Stunde und 35 Minuten", "Zwei Stunden haben 120 Minuten. Von 135 Minuten bleiben 15 übrig."],
+      ["Flüssigkeiten zusammenfassen", "Ein Becher fasst 250 ml. Stelle dir vier gleich volle Becher vor.", "Wie viele volle Becher ergeben 2 Liter?", "8 Becher", "4 Becher", "Viermal 250 ml ergeben 1 000 ml, also einen Liter. Für zwei Liter brauchst du doppelt so viele Becher."]
+    ],
+    "transfer": ["Ein Schwimmkurs endet um 16 Uhr 10. Er hat 75 Minuten gedauert. Wann hat er begonnen?", "14 Uhr 55", "15 Uhr 05", "Gehe zuerst eine Stunde zurück bis 15 Uhr 10. Weitere 15 Minuten zurück führen über 15 Uhr zu 14 Uhr 55."],
+    "reflect": "Erfinde einen Zeitplan mit einer Pause. Zeige, welche Zeitspannen zur reinen Übungszeit gehören.",
+    "reason": ["Wie rechnest du 15 Minuten von 15 Uhr 10 zurück?", "Ich gehe 10 Minuten bis zur vollen Stunde und dann noch 5 zurück.", "Ich ziehe nur den Unterschied zwischen 15 und 10 Minuten ab.", "Auch beim Wechsel zur vorherigen Stunde vergehen beim Zurückrechnen insgesamt 15 Minuten."],
+    "variants": [
+      {"tasks": [2], "transfer": ["Eine Kanne enthält zwei Liter. Du füllst fünf Gläser mit je 250 ml. Wie viel bleibt in der Kanne?", "750 ml", "1 750 ml", "Fünfmal 250 ml sind 1 250 ml. Ziehe das von 2 000 ml ab."], "reason": ["Wofür steht die Zahl 1 250?", "Für die Menge in allen fünf Gläsern", "Für die Menge in einem Glas", "Jedes Glas enthält einen Viertelliter. Zusammen sind es ein Liter und ein Viertelliter."], "reflect": "Zeig, wie viele weitere gleich volle Gläser du noch füllen kannst."}
+    ]
+  },
+  "M4.08": {
+    "routes": [
+      ["Eine Schachtel öffnen", "Zeichne den quadratischen Boden einer würfelförmigen Schachtel. Klappe in Gedanken jede Seitenwand an ihrer Bodenkante nach außen.", "Wie viele Seitenflächen grenzen direkt an den Boden?", "4", "5", "An jeder der vier Bodenkanten hängt eine Seitenfläche. Der Deckel liegt dem Boden gegenüber."],
+      ["Gegenüber erkennen", "Lege vier gleiche Quadrate in einer Reihe. Beschrifte sie von links nach rechts mit A, B, C und D. Falte sie gedanklich zu den vier Seitenwänden eines Würfels.", "Welche Wand liegt A gegenüber?", "C", "D", "B und D berühren A nach dem Schließen des Rings. C liegt auf der anderen Seite des Würfels."]
+    ],
+    "transfer": ["Ein Netz besteht aus vier Quadraten in einer Reihe. Am dritten Quadrat hängt oben ein Sternquadrat und unten ein Punktquadrat. Wo liegen Stern und Punkt nach dem Falten?", "Auf gegenüberliegenden Flächen", "Auf Flächen mit gemeinsamer Kante", "Die Reihe bildet die vier Seitenwände. Stern und Punkt schließen den Körper oben und unten."],
+    "reflect": "Zeichne einen anderen Vorschlag für ein Netz. Wie kannst du durch Falten prüfen, ob sich zwei Flächen überdecken?",
+    "reason": ["Was entsteht aus den vier Quadraten in der Reihe?", "Ein Ring aus vier Seitenwänden", "Eine geschlossene Fläche ohne Öffnung", "Die Seitenwände umschließen zwei Öffnungen, die von den übrigen Quadraten geschlossen werden."]
+  },
+  "M4.09": {
+    "routes": [
+      ["Fläche zerlegen", "Zeichne ein Rechteck aus 7 Spalten und 3 Reihen mit je 1 cm² großen Kästchen. Decke eine ganze Spalte ab.", "Wie groß ist der sichtbare Teil?", "18 cm²", "20 cm²", "Die abgedeckte Spalte enthält drei Kästchen. Sichtbar bleiben sechs Spalten mit je drei Kästchen."],
+      ["Den Rand verfolgen", "Ein rechteckiger Teppich ist 4 m lang und 3 m breit. Du nähst ein Band einmal um den ganzen Rand.", "Welche Länge brauchst du ohne Überstand?", "14 m", "12 m", "Gehe jede Seite einmal entlang. Vier plus drei plus vier plus drei ergibt vierzehn Meter."]
+    ],
+    "transfer": ["Ein rechteckiger Garten ist 9 m lang und 2 m breit. Welche Angabe passt zur Rasenfläche und welche zum Zaun rundherum?", "18 m² Rasen und 22 m Zaun", "22 m² Rasen und 18 m Zaun", "Für die Fläche rechnest du 9 mal 2. Für den Zaun addierst du zweimal 9 m und zweimal 2 m."],
+    "reflect": "Zeichne zwei Rechtecke mit je 16 Kästchen Fläche und verschieden langem Rand. Vergleiche die Formen.",
+    "reason": ["Welche Rechnung beschreibt die Rasenfläche?", "Länge mal Breite", "Alle vier Seitenlängen zusammen", "Quadratmeter zählen das Innere. Die Summe der Seitenlängen beschreibt den Rand."]
+  },
+  "M4.10": {
+    "routes": [
+      ["Kästchen verdreifachen", "Zeichne einen Weg, der zwei Kästchen nach rechts und ein Kästchen nach oben führt. Verdreifache jede Strecke.", "Wie sieht der größere Weg aus?", "6 nach rechts, 3 nach oben", "6 nach rechts, 1 nach oben", "Alle Strecken werden verdreifacht. Die Richtungen bleiben gleich."],
+      ["Einen Plan verkleinern", "Auf einem Plan entspricht jedes Kästchen zwei Metern. Ein gerader Gang ist 14 m lang.", "Wie lang zeichnest du den Gang?", "7 Kästchen", "28 Kästchen", "Fasse immer zwei Meter zu einem Kästchen zusammen. 14 geteilt durch 2 ergibt 7."]
+    ],
+    "transfer": ["Ein Beet ist auf einem Plan 5 Kästchen lang und 3 Kästchen breit. Ein Kästchen entspricht in jeder Richtung 2 m. Welche Maße hat das Beet in Wirklichkeit?", "10 m und 6 m", "7 m und 5 m", "Zähle für jedes Kästchen zwei Meter. Fünf mal zwei ergibt zehn, drei mal zwei ergibt sechs."],
+    "reflect": "Zeichne das Beet so, dass ein Kästchen für einen Meter steht. Wie verändert sich das Bild?",
+    "reason": ["Wie wendest du die Angabe pro Kästchen an?", "Ich verdopple beide Kästchenzahlen.", "Ich zähle in beiden Richtungen zwei Meter dazu.", "Jedes Kästchen steht in beiden Richtungen für zwei Meter. Deshalb multiplizierst du beide Strecken mit zwei."]
+  }
+}

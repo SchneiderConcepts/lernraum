@@ -1,0 +1,23 @@
+{
+  "@@locale": "de_AT",
+  "Practice_split": "Schieb zuerst eine Perle nach A. Zähle nach jedem Zug die Perlen in A.",
+  "Practice_compare": "Nimm aus beiden Schalen je eine Perle. Wo bleiben Perlen übrig?",
+  "Practice_regroup": "Packe eine Gruppe. Reichen die losen Perlen für noch eine Gruppe?",
+  "Practice_dots": "Schau zuerst auf eine kleine Gruppe. Zähle dann die übrigen Punkte dazu.",
+  "Practice_sounds": "Sprich das Wort langsam. Achte auf den Laut, den du suchst.",
+  "Practice_syllables": "Sprich das Wort langsam und klatsche zu jeder Silbe.",
+  "Practice_wordFamilies": "Sprich die Wörter nacheinander. Welcher Teil klingt gleich?",
+  "Practice_listening": "Hör noch einmal hin. Du kannst dir auch die Karten ansehen.",
+  "Practice_spelling": "Lies dein Wort langsam. Prüfe einen Buchstaben nach dem anderen.",
+  "Practice_table": "In jeder Reihe stehen zehn Zahlen. Schau erst auf die Reihe, dann auf die Spalte.",
+  "Practice_line": "Suche die Zehner links und rechts von deiner Zahl. Gehe dann in kleinen Schritten weiter.",
+  "Practice_neighbors": "Suche den nächsten Zehner unter der Zahl und den nächsten darüber.",
+  "Practice_house": "Die beiden Zahlen im Haus ergeben zusammen die Zahl im Dach.",
+  "Practice_strategies": "Schau dir die Zahlen an. Du kannst dir auch das Material zeigen lassen.",
+  "Practice_stories": "Was weißt du schon? Suche die Zahlen und lies die Frage noch einmal.",
+  "Practice_everyday": "Wähle ein Beispiel. Wo ist dir so etwas schon begegnet?",
+  "Practice_question": "Suche den Satz mit dem Fragezeichen.",
+  "Practice_action": "Was verändert sich in der Geschichte? Suche das passende Tunwort.",
+  "Practice_hearQuestion": "Frage vorlesen",
+  "Practice_hearStory": "Geschichte anhören"
+}

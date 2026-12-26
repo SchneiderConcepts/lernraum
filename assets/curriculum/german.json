@@ -1,0 +1,1864 @@
+[
+  {
+    "id": "D1.01",
+    "area": "Hören und Sprechen",
+    "title": "Ein Gespräch führen",
+    "goals": [
+      "A1.03"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Was kannst du sagen?",
+        "context": "Ihr wollt beide denselben Ball.",
+        "hint": "Du kannst sagen, was du möchtest.",
+        "explanation": "Mit einer ruhigen Bitte könnt ihr eine Lösung finden.",
+        "options": [
+          "Können wir uns abwechseln?",
+          "Gib ihn sofort her!",
+          "Du darfst nie mitspielen!"
+        ],
+        "answer": "Können wir uns abwechseln?"
+      },
+      {
+        "kind": "work",
+        "prompt": "Macht eine Gesprächsregel für eure Runde.",
+        "context": "Zwei Kinder wollen zugleich vom Wochenende erzählen.",
+        "hint": "Eine Person erzählt, die andere hört zu.",
+        "explanation": "Eine Gesprächsregel kann helfen, damit alle zu Wort kommen.",
+        "steps": [
+          "Besprecht, was beide Kinder brauchen.",
+          "Sagt gemeinsam eine Regel.",
+          "Probiert sie aus. Prüft, ob ihr beide erzählen konntet."
+        ]
+      },
+      {
+        "kind": "work",
+        "prompt": "Spielt ein Gespräch über euer Pausenspiel.",
+        "hint": "Beginne zum Beispiel mit „Was möchtest du spielen?“",
+        "explanation": "Fragen und Antworten helfen euch, euch zu einigen.",
+        "steps": [
+          "Frage nach einer Spielidee.",
+          "Höre die Antwort an und sage deine eigene Idee.",
+          "Sagt, worauf ihr euch geeinigt habt."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D1.02",
+    "area": "Hören und Sprechen",
+    "title": "Mit Gesicht, Händen und Stimme sprechen",
+    "goals": [
+      "A1.01",
+      "A1.02"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Wie kannst du leise um Hilfe bitten?",
+        "context": "In der Bücherei lesen gerade alle.",
+        "hint": "Überlege, wie die anderen weiterlesen können.",
+        "explanation": "Leise zu sprechen passt hier zur Situation.",
+        "options": [
+          "Hilfe! (rufen)",
+          "Kannst du mir bitte helfen? (flüstern)",
+          "Auf den Tisch klopfen."
+        ],
+        "answer": "Kannst du mir bitte helfen? (flüstern)"
+      },
+      {
+        "kind": "work",
+        "prompt": "Spielt zwei Begrüßungen.",
+        "context": "Du siehst ein Kind am Spielplatz. Du kommst dann in die Schulbibliothek.",
+        "hint": "Mit einem Lächeln kannst du auch ohne Worte grüßen.",
+        "explanation": "Worte, Gesicht und Hände können zusammen zeigen, wie du jemanden begrüßt.",
+        "steps": [
+          "Grüße das Kind mit deiner Stimme und einer Bewegung.",
+          "Grüße in der Bibliothek zuerst ohne Stimme, dann leise.",
+          "Tauscht die Rollen. Sag, welche Begrüßung wo gut gepasst hat."
+        ]
+      },
+      {
+        "kind": "work",
+        "prompt": "Zeig beim Sprechen, was du meinst.",
+        "context": "„Hier kommt eine kleine Maus. Jetzt kommt ein großer Bär.“",
+        "hint": "Mach dich einmal klein und einmal groß.",
+        "explanation": "Stimme und Bewegung können die Größe zeigen.",
+        "steps": [
+          "Sprich beide Sätze und bewege dich passend.",
+          "Zeig die beiden Tiere nur mit Bewegungen.",
+          "Lass raten und prüfe, ob deine Bewegungen zu den Tieren passen."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D1.03",
+    "area": "Lesen",
+    "title": "Laute verbinden und Wörter lesen",
+    "goals": [
+      "A1.04"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welches Wort hörst du, wenn du die Laute verbindest?",
+        "context": "M – au – s",
+        "hint": "Zieh M und au langsam zusammen.",
+        "explanation": "M, au und s ergeben zusammen Maus.",
+        "options": [
+          "Haus",
+          "Mus",
+          "Maus"
+        ],
+        "answer": "Maus"
+      },
+      {
+        "kind": "choice",
+        "prompt": "Was sollst du tun?",
+        "context": "Lies den Zettel.\nMal ein Rad.",
+        "hint": "Lies erst „Mal“. Was sollst du malen?",
+        "explanation": "Auf dem Zettel steht, dass du ein Rad malen sollst.",
+        "options": [
+          "Ein Rad malen.",
+          "Einen Hut malen.",
+          "Ein Rad holen."
+        ],
+        "answer": "Ein Rad malen."
+      },
+      {
+        "kind": "work",
+        "prompt": "Lies die Wortgruppen und führe den Auftrag aus.",
+        "context": "Hol Papier. Mal ein Haus.",
+        "hint": "Lies zuerst „Hol Papier“ und dann „Mal ein Haus“.",
+        "explanation": "Der erste Satz sagt, was du brauchst. Der zweite sagt, was du damit tust.",
+        "steps": [
+          "Verbinde die Laute in „Haus“.",
+          "Lies jede Wortgruppe zusammenhängend laut vor.",
+          "Führe beide Sätze aus und vergleiche dein Bild mit dem Auftrag."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D1.04",
+    "area": "Lesen",
+    "title": "Einer Geschichte folgen",
+    "goals": [
+      "A1.05"
+    ],
+    "tasks": [
+      {
+        "kind": "order",
+        "prompt": "Bringe die Geschichte in die richtige Reihenfolge.",
+        "context": "Mira findet einen glatten Stein. Sie malt einen Stern darauf. Am Abend schenkt sie den Stein ihrem Opa.",
+        "hint": "Was findet Mira zuerst?",
+        "explanation": "Mira findet den Stein, bemalt ihn und schenkt ihn her.",
+        "sequence": [
+          "Mira findet den Stein.",
+          "Mira malt einen Stern.",
+          "Mira schenkt Opa den Stein."
+        ]
+      },
+      {
+        "kind": "work",
+        "prompt": "Spiele die Geschichte mit Händen und Geräuschen nach.",
+        "context": "In einem Büchlein steht: „Tropf, tropf! Lea geht durch den Regen. Unter einem Baum sieht sie eine Schnecke. Sie wartet, bis die Schnecke im Gras ist.“",
+        "hint": "Klopfe mit zwei Fingern wie Regen.",
+        "explanation": "Geräusche und Bewegungen können dir helfen, die Geschichte wiederzuerzählen.",
+        "steps": [
+          "Hör dir die Geschichte an oder lies sie.",
+          "Mach Regengeräusche und lass deine Finger wie die Schnecke kriechen.",
+          "Erzähle danach, was Lea tat. Vergleiche mit der Geschichte."
+        ]
+      },
+      {
+        "kind": "work",
+        "prompt": "Wähle mit jemandem eine kurze Geschichte aus.",
+        "context": "Du kannst ein Kinderbuch oder eine digitale Vorlesegeschichte öffnen.",
+        "hint": "Schau das Titelbild an und frage, worum es geht.",
+        "explanation": "Titel, Bild und eine kurze Hör- oder Leseprobe helfen dir bei der Wahl.",
+        "steps": [
+          "Schau zwei Angebote an und wähle eines aus.",
+          "Hör zu oder lies einige Sätze.",
+          "Erzähle, wer dabei war und was zuerst passiert ist."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D1.05",
+    "area": "Verfassen von Texten",
+    "title": "Ein Erlebnis schreiben oder zeichnen",
+    "goals": [
+      "A1.07"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welcher Satz passt zum Bild?",
+        "context": "Auf dem Bild gießt Ada eine Blume.",
+        "hint": "Wer macht etwas? Was macht sie?",
+        "explanation": "Der Satz erzählt, was Ada auf dem Bild tut.",
+        "options": [
+          "Ada pflückt eine Blume.",
+          "Ada gießt eine Blume.",
+          "Die Blume gießt Ada."
+        ],
+        "answer": "Ada gießt eine Blume."
+      },
+      {
+        "kind": "writing",
+        "prompt": "Erzähle und zeichne oder schreibe von deiner Pause.",
+        "hint": "Du kannst beginnen mit „Ich spiele …“ oder „Ich sehe …“.",
+        "explanation": "Dein Bild oder Satz hält einen Moment aus deiner Pause fest.",
+        "steps": [
+          "Erzähle laut, was du erlebt hast.",
+          "Zeichne den Moment oder schreibe einen passenden Satz.",
+          "Zeige dein Bild oder lies deinen Satz vor. Erkennen andere deinen Moment?"
+        ]
+      },
+      {
+        "kind": "writing",
+        "prompt": "Schreibe einen Satz zu einem Bild, das du selbst zeichnest.",
+        "context": "Zeichne ein Tier, das etwas tut.",
+        "hint": "Beginne mit „Die Katze …“ oder „Der Hund …“, wenn dein Tier passt.",
+        "explanation": "Ein Satz kann sagen, wer etwas macht und was geschieht.",
+        "steps": [
+          "Zeichne dein Tier und seine Bewegung.",
+          "Sprich einen passenden Satz und schreibe ihn auf.",
+          "Lies ihn vor und prüfe, ob er zum Bild passt."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D1.06",
+    "area": "Verfassen von Texten",
+    "title": "Eine Erzählung klar machen",
+    "goals": [],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welche Frage hilft beim Zuhören?",
+        "context": "Ivo erzählt: „Dann ist sie in den Garten gelaufen.“ Du weißt noch nicht, wer „sie“ ist.",
+        "hint": "Frage nach der Person oder dem Tier.",
+        "explanation": "Mit der Frage kannst du herausfinden, wer gelaufen ist.",
+        "options": [
+          "War es gestern?",
+          "Ist der Garten groß?",
+          "Wer ist in den Garten gelaufen?"
+        ],
+        "answer": "Wer ist in den Garten gelaufen?"
+      },
+      {
+        "kind": "work",
+        "prompt": "Erzähle den Weg eines verschwundenen Balls.",
+        "context": "Zuerst rollt der Ball los. Am Ende ist er unter einer Bank.",
+        "hint": "Überlege, woran der Ball vorbeigerollt sein könnte.",
+        "explanation": "Eine Antwort auf eine Frage kann deine Erzählung klarer machen.",
+        "steps": [
+          "Erzähle Anfang, Mitte und Ende.",
+          "Bitte jemanden, eine Frage zu einer unklaren Stelle zu stellen.",
+          "Erzähle die Stelle noch einmal mit der fehlenden Antwort."
+        ]
+      },
+      {
+        "kind": "writing",
+        "prompt": "Ergänze einen fehlenden Teil.",
+        "context": "„Ich nahm etwas aus der Schultasche und zeichnete damit.“",
+        "hint": "Womit kannst du zeichnen?",
+        "explanation": "Ein genaues Wort sagt, was aus der Schultasche kam.",
+        "steps": [
+          "Lies den Satz laut.",
+          "Schreibe ihn mit einem genauen Wort für „etwas“.",
+          "Lies vor und frage, ob man nun weiß, womit du gezeichnet hast."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D1.07",
+    "area": "Rechtschreiben und Sprachbetrachtung",
+    "title": "Laute, Silben und Schriftzeichen",
+    "goals": [
+      "A1.08"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welchen Laut hörst du am Anfang von „Lampe“?",
+        "hint": "Sprich „Lampe“ langsam und halte am Anfang kurz an.",
+        "explanation": "Das Wort „Lampe“ beginnt mit L.",
+        "options": [
+          "L",
+          "M",
+          "P"
+        ],
+        "answer": "L"
+      },
+      {
+        "kind": "work",
+        "prompt": "Spiele mit Lauten und Silben.",
+        "context": "Lama, Limo, Lama",
+        "hint": "Bei „La-ma“ kannst du zweimal klatschen.",
+        "explanation": "Silben kannst du klatschen. Die einzelnen Laute hörst du beim langsamen Sprechen.",
+        "steps": [
+          "Klatsche die Silben von „Lama“ und „Limo“.",
+          "Sag „Limo“ langsam in seinen einzelnen Lauten.",
+          "Schreib L und M auf und zeige auf den Anfangsbuchstaben beider Wörter."
+        ]
+      },
+      {
+        "kind": "writing",
+        "prompt": "Schreibe den kurzen Satz ab und dann aus dem Kopf.",
+        "context": "Lili malt.",
+        "hint": "Schau auf das große L und den Punkt.",
+        "explanation": "Der Satz beginnt mit einem großen L und endet mit einem Punkt.",
+        "steps": [
+          "Fahre L und l mit dem Finger in der Luft nach.",
+          "Schreibe den Satz ab. Decke ihn zu und schreibe ihn noch einmal.",
+          "Vergleiche Buchstaben, Wortabstände und Punkt mit der Vorlage."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D1.08",
+    "area": "Rechtschreiben und Sprachbetrachtung",
+    "title": "Genau hören und richtig schreiben",
+    "goals": [],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welches Wort passt zu den Lauten?",
+        "context": "Du willst „Nase“ schreiben.",
+        "hint": "Sprich Na-se langsam. Was hörst du am Anfang?",
+        "explanation": "„Nase“ beginnt mit N und hat die Silben Na und se.",
+        "options": [
+          "Mase",
+          "Nase",
+          "Base"
+        ],
+        "answer": "Nase"
+      },
+      {
+        "kind": "writing",
+        "prompt": "Übe drei Wörter mit Augen, Ohren und Hand.",
+        "context": "Rose, Tafel, Dose",
+        "hint": "Sprich das Wort in Silben und merke dir alle Buchstaben.",
+        "explanation": "Beim Prüfen merkst du, welcher Buchstabe dir schon sicher gelingt.",
+        "steps": [
+          "Lies und sprich jedes Wort in Silben.",
+          "Sieh die Wörter genau an und schreibe sie ab.",
+          "Decke sie zu, schreibe sie erneut und vergleiche."
+        ]
+      },
+      {
+        "kind": "work",
+        "prompt": "Suche den Unterschied beim Sprechen und Lesen.",
+        "context": "Dose – Rose",
+        "hint": "Nur der erste Laut ist anders.",
+        "explanation": "Ein anderer Anfangslaut kann die Bedeutung des ganzen Wortes ändern.",
+        "steps": [
+          "Sprich beide Wörter und höre auf den Beginn.",
+          "Zeige auf die Buchstaben, die verschieden sind.",
+          "Schreibe abwechselnd beide Wörter und prüfe die Anfänge."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D1.09",
+    "area": "Rechtschreiben und Sprachbetrachtung",
+    "title": "Verwandte Wörter entdecken",
+    "goals": [],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Wie heißt es, wenn du mehrere Bälle siehst?",
+        "context": "ein Ball – viele …",
+        "hint": "Sprich „Ball“ und dann seine Mehrzahl.",
+        "explanation": "Die Mehrzahl von „Ball“ ist „Bälle“. Aus a wird ä.",
+        "options": [
+          "Ballen",
+          "Ball",
+          "Bälle"
+        ],
+        "answer": "Bälle"
+      },
+      {
+        "kind": "work",
+        "prompt": "Zeige eins und viele.",
+        "context": "Hund – Hunde; Bild – Bilder",
+        "hint": "Male zu beiden Wörtern ein Bild und daneben mehrere.",
+        "explanation": "Beim Sprechen und Schreiben kannst du erkennen, wie sich die Wortform ändert.",
+        "steps": [
+          "Sag „ein Hund“ und „viele Hunde“. Wiederhole es mit „Bild“.",
+          "Schreib die vier Formen zu den Bildern.",
+          "Kreise die Teile ein, die bei der Mehrzahl dazukommen."
+        ]
+      },
+      {
+        "kind": "writing",
+        "prompt": "Mache Dinge mit Wörtern klein.",
+        "context": "Haus, Maus",
+        "hint": "Für eine kleine Maus kannst du „Mäuschen“ sagen.",
+        "explanation": "In „Häuschen“ und „Mäuschen“ wird aus au ein äu. Beide enden mit „chen“.",
+        "steps": [
+          "Sag die kleinen Formen laut.",
+          "Schreib zu einem der kleinen Tiere oder Dinge einen Satz.",
+          "Prüfe, ob dein kleines Wort mit „chen“ endet."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D1.10",
+    "area": "Rechtschreiben und Sprachbetrachtung",
+    "title": "Sprechen, Schreiben und Sätze erkennen",
+    "goals": [
+      "A1.06"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Was ist ein ganzer Satz?",
+        "hint": "Ein ganzer Satz kann sagen, wer etwas tut.",
+        "explanation": "„Mia holt den Ball.“ sagt, wer etwas tut und was sie holt.",
+        "options": [
+          "Mia holt den Ball.",
+          "Der rote Ball",
+          "Mia und Ali"
+        ],
+        "answer": "Mia holt den Ball."
+      },
+      {
+        "kind": "work",
+        "prompt": "Hört und schreibt ein Wort aus einer anderen Sprache.",
+        "context": "Das Wort „Team“ kommt aus dem Englischen. Es wird ungefähr „Tiem“ gesprochen.",
+        "hint": "Ein Team ist eine Gruppe, die zusammenarbeitet.",
+        "explanation": "Manche Wörter werden anders geschrieben, als du es nach dem Hören erwartest.",
+        "steps": [
+          "Sprich „Team“ und schau auf ea.",
+          "Schreibe einen Satz mit „Team“.",
+          "Lest eure Sätze vor und besprecht gemeinsam, was ihr bei „Team“ hört und seht."
+        ]
+      },
+      {
+        "kind": "work",
+        "prompt": "Finde die Satzgrenze in einem gesprochenen Text.",
+        "context": "Lies mit einer Pause nach „heute“: „Ali malt heute. Mia spielt draußen.“",
+        "hint": "Ein Punkt trennt hier zwei Gedanken.",
+        "explanation": "Die Sprechpause kann dir helfen, beim Schreiben einen Satz zu beenden.",
+        "steps": [
+          "Lies beide Sätze laut mit Pause.",
+          "Schreib beide Sätze auf und kreise die Punkte ein.",
+          "Zeig jemandem, wo deine Pause im geschriebenen Text zu finden ist."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D2.01",
+    "area": "Hören und Sprechen",
+    "title": "Fair miteinander reden",
+    "goals": [
+      "A2.03"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welcher Satz hilft in diesem Gespräch?",
+        "context": "Im Spiel nimmt Toni den Würfel, bevor du fertig bist.",
+        "hint": "Sag, was passiert ist und was du brauchst.",
+        "explanation": "Du beschreibst die Situation und bittest um eine konkrete Lösung.",
+        "options": [
+          "Du bist immer gemein!",
+          "Ich bin noch dran. Gibst du mir den Würfel bitte zurück?",
+          "Jetzt bist du nie mehr dran."
+        ],
+        "answer": "Ich bin noch dran. Gibst du mir den Würfel bitte zurück?"
+      },
+      {
+        "kind": "work",
+        "prompt": "Findet eine Regel für ein gemeinsames Spiel.",
+        "context": "Manche rufen die Lösung, bevor jemand nachdenken konnte.",
+        "hint": "Überlegt, wie alle mitspielen können.",
+        "explanation": "Eine gemeinsam besprochene Regel gibt allen eine Gelegenheit zum Antworten.",
+        "steps": [
+          "Lass jede Person ausreden.",
+          "Wiederhole einen Vorschlag und begründe deinen eigenen.",
+          "Legt eine Regel fest und prüft sie in einer Proberunde."
+        ]
+      },
+      {
+        "kind": "work",
+        "prompt": "Einigt euch auf ein Pausenspiel.",
+        "context": "Eine Person will laufen, die andere möchte im Schatten bleiben.",
+        "hint": "Frage nach dem Grund für den Wunsch.",
+        "explanation": "Wer nachfragt und gut zuhört, kann einen Vorschlag für beide machen.",
+        "steps": [
+          "Nennt abwechselnd eure Gründe.",
+          "Sucht zwei Lösungen und wählt gemeinsam eine aus.",
+          "Erklärt beide, warum eure Wahl passt."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D2.02",
+    "area": "Hören und Sprechen",
+    "title": "Deutlich und lebendig sprechen",
+    "goals": [
+      "A2.01",
+      "A2.02"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Wie sprichst du den Satz, damit alle beim Vorlesen merken, dass du Hilfe brauchst?",
+        "context": "„Warte auf mich!“",
+        "hint": "Achte auch auf die Wortenden.",
+        "explanation": "Deutliche Wörter und eine passende Betonung machen den Ruf verständlich.",
+        "options": [
+          "So schnell wie möglich.",
+          "Ganz leise und undeutlich.",
+          "Deutlich und mit betontem „warte“."
+        ],
+        "answer": "Deutlich und mit betontem „warte“."
+      },
+      {
+        "kind": "work",
+        "prompt": "Spielt eine Fundsachen-Szene.",
+        "context": "Ein Kind hat in der Turnhalle eine Kappe gefunden, das andere sucht sie.",
+        "hint": "„Ich suche meine blaue Kappe.“ ist ein möglicher Anfang.",
+        "explanation": "Standardsprache, gut hörbare Wortenden und passende Gesten helfen beim Verstehen.",
+        "steps": [
+          "Beschreibt die Kappe mit ganzen Sätzen.",
+          "Wechselt die Rollen und verändert Mimik und Gestik passend.",
+          "Sagt einander, welches Wort besonders deutlich zu hören war."
+        ]
+      },
+      {
+        "kind": "work",
+        "prompt": "Sprich dieselben Wörter mit zwei Gefühlen.",
+        "context": "„Da bist du ja!“",
+        "hint": "Du kannst einmal erleichtert und einmal überrascht klingen.",
+        "explanation": "Die Stimme kann zeigen, wie ein Satz gemeint ist.",
+        "steps": [
+          "Sprich den Satz zweimal mit anderer Betonung.",
+          "Zeige das Gefühl auch mit deinem Gesicht.",
+          "Lass jemanden beide Gefühle erraten und hör dir die Begründung an."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D2.03",
+    "area": "Lesen",
+    "title": "Flüssig lesen und Wichtiges finden",
+    "goals": [
+      "A2.04"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Was muss vor dem Gießen passieren?",
+        "context": "Bohnen säen\nFülle den Becher mit Erde. Drücke die Bohne in die Erde. Gieße ein wenig Wasser dazu.",
+        "hint": "Suche den Satz vor „Gieße“.",
+        "explanation": "Die Bohne kommt vor dem Gießen in die Erde.",
+        "options": [
+          "Die Bohne in die Erde drücken.",
+          "Den Becher ausleeren.",
+          "Die Bohne aus der Erde holen."
+        ],
+        "answer": "Die Bohne in die Erde drücken."
+      },
+      {
+        "kind": "work",
+        "prompt": "Lies die Anleitung zweimal laut.",
+        "context": "Falte ein Blatt in der Mitte. Öffne es wieder. Zeichne auf jede Hälfte einen Kreis.",
+        "hint": "Mache an jedem Punkt eine kleine Pause.",
+        "explanation": "Die Sätze geben je einen Arbeitsschritt an. Mit Pausen versteht man sie leichter.",
+        "steps": [
+          "Lies zunächst langsam und finde zu jedem Satz das Tunwort.",
+          "Lies erneut mit Pausen zwischen den Schritten.",
+          "Führe die Anleitung aus und prüfe dein Blatt."
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Welches Wort verrät dir sofort, worum es geht?",
+        "context": "Gib der Pflanze Licht und Wasser. Stell sie ans Fenster.",
+        "hint": "Suche etwas, um das du dich kümmern kannst.",
+        "explanation": "„Pflanze“ nennt den Gegenstand, um den sich alle Hinweise drehen.",
+        "options": [
+          "gib",
+          "Pflanze",
+          "ans"
+        ],
+        "answer": "Pflanze"
+      }
+    ]
+  },
+  {
+    "id": "D2.04",
+    "area": "Lesen",
+    "title": "Zwischen den Zeilen lesen",
+    "goals": [
+      "A2.05"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Was ist wahrscheinlich passiert?",
+        "context": "Noa stellt die nassen Stiefel zur Tür. Aus dem Schirm tropft Wasser. „Jetzt ist mir wieder warm“, sagt Noa.",
+        "hint": "Weshalb braucht jemand einen Schirm?",
+        "explanation": "Nasse Stiefel und der tropfende Schirm sind Hinweise auf Regen.",
+        "options": [
+          "Noa hat im Bett gelesen.",
+          "Noa war in trockener Turnkleidung.",
+          "Noa war draußen im Regen."
+        ],
+        "answer": "Noa war draußen im Regen."
+      },
+      {
+        "kind": "work",
+        "prompt": "Lies die Szene und spiele sie nach.",
+        "context": "Im Bilderbuch steht: „Auf einmal hörte Daria ein Rascheln. Sie hielt den Atem an. Dann sprang der kleine Kater aus dem Laub.“",
+        "hint": "Knülle Papier für das Rascheln und achte darauf, wie lange du die Spannung hältst.",
+        "explanation": "Geräusche und Pausen können Spannung zeigen. Der Fund löst sie auf.",
+        "steps": [
+          "Lies die Szene aus dem Buch oder vom Bildschirm.",
+          "Spiele sie mit einem Raschelgeräusch nach.",
+          "Sage jemandem, wie du die Szene findest, und nenne eine passende Textstelle."
+        ]
+      },
+      {
+        "kind": "work",
+        "prompt": "Wähle zwei Angebote für zwei verschiedene Zwecke.",
+        "context": "Du möchtest wissen, was ein Igel frisst. Abends möchtest du eine Geschichte vorgelesen bekommen.",
+        "hint": "Suche ein Sachbuch oder einen Sachtext und eine Geschichte.",
+        "explanation": "Ein Sachtext beantwortet Fragen. Eine Geschichte kannst du zum Vergnügen lesen oder hören.",
+        "steps": [
+          "Wähle einen Text, in dem du etwas über Igel findest.",
+          "Wähle eine Geschichte aus einem Buch oder einer digitalen Sammlung.",
+          "Nenne etwas, das du aus dem Sachtext gelernt hast, und etwas, das dir an der Geschichte gefällt."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D2.05",
+    "area": "Verfassen von Texten",
+    "title": "Eine Nachricht und eine eigene Geschichte schreiben",
+    "goals": [
+      "A2.06",
+      "A2.07"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welche Nachricht lädt zum Lesen ein?",
+        "context": "Das Lesetreffen ist am Dienstag in der Bibliothek.",
+        "hint": "Gib in der Nachricht an, wann und wo ihr euch trefft.",
+        "explanation": "Diese Einladung nennt den Anlass, den Tag und den Ort.",
+        "options": [
+          "Komm am Dienstag zum Lesetreffen in die Bibliothek!",
+          "Am Dienstag regnet es vielleicht.",
+          "Meine Bücher stehen im Regal."
+        ],
+        "answer": "Komm am Dienstag zum Lesetreffen in die Bibliothek!"
+      },
+      {
+        "kind": "writing",
+        "prompt": "Schreibe eine Einladung zu einem Spiel deiner Wahl.",
+        "hint": "Sag sie zuerst laut. „Komm am …“ kann dir beim Schreiben helfen.",
+        "explanation": "Eine Einladung nennt, wer willkommen ist, was geplant ist, wann und wo es stattfindet.",
+        "steps": [
+          "Erzähle, welches Spiel du aussuchst.",
+          "Schreibe deine Einladung mit Anrede und Gruß.",
+          "Prüfe, ob Spiel, Tag, Zeit und Ort klar sind."
+        ]
+      },
+      {
+        "kind": "writing",
+        "prompt": "Schreibe eine kurze Geschichte zu deinem liebsten Spielzeug.",
+        "context": "Stell dir vor, es erwacht für einen Tag zum Leben.",
+        "hint": "Wähle ein Geräusch, eine Überraschung oder eine lustige Bewegung.",
+        "explanation": "Ein Anfang, eine Überraschung und ein Ende helfen beim Lesen.",
+        "steps": [
+          "Erzähle einem Menschen oder dir selbst deine Idee.",
+          "Schreibe drei bis fünf Sätze.",
+          "Lies vor und prüfe, ob die Überraschung verständlich ist."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D2.06",
+    "area": "Verfassen von Texten",
+    "title": "Kurze Texte verbessern",
+    "goals": [],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Was fehlt der Nachricht?",
+        "context": "„Komm um drei Uhr zu meiner Feier!“",
+        "hint": "Eine eingeladene Person muss den Weg finden.",
+        "explanation": "In der Nachricht fehlt der Ort der Feier.",
+        "options": [
+          "Wie alt der Stift ist.",
+          "Wo die Feier ist.",
+          "Welche Schuhe du trägst."
+        ],
+        "answer": "Wo die Feier ist."
+      },
+      {
+        "kind": "writing",
+        "prompt": "Verbessere die Nachricht.",
+        "context": "„am Freitag fahren wir schwimmen Bring etwas mit.“",
+        "hint": "Prüfe den Satzanfang, den Punkt und den genauen Gegenstand.",
+        "explanation": "Ein genauer Gegenstand und klare Satzgrenzen machen die Nachricht leichter lesbar.",
+        "steps": [
+          "Markiere den fehlenden Punkt und den kleinen Satzanfang.",
+          "Sag, was jemand zum Schwimmen mitbringen soll. Schreibe die ganze Nachricht neu.",
+          "Lies sie vor und prüfe, ob der Auftrag klar ist."
+        ]
+      },
+      {
+        "kind": "writing",
+        "prompt": "Lies deinen eigenen kurzen Text laut und verbessere eine Stelle.",
+        "context": "Nimm zum Beispiel deine letzte Einladung oder schreibe zwei Sätze über die Pause.",
+        "hint": "Stockst du beim Vorlesen, schau dir die Stelle genauer an.",
+        "explanation": "Lautes Lesen und eine kleine Prüfliste helfen beim Überarbeiten.",
+        "steps": [
+          "Prüfe, ob jemand beim Lesen weiß, wer was tut.",
+          "Prüfe große Satzanfänge und Satzzeichen.",
+          "Verbessere eine Stelle und lies sie noch einmal."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D2.07",
+    "area": "Rechtschreiben und Sprachbetrachtung",
+    "title": "Schulschrift und Übungswörter",
+    "goals": [
+      "A2.09"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welches Wort steht richtig im Satz?",
+        "context": "Die … hängt an der Wand. Man kann die Zeit darauf sehen.",
+        "hint": "Sprich das Wort und sieh auf die Schreibweise.",
+        "explanation": "„Uhr“ hat ein h nach dem U und wird hier als Nomen großgeschrieben.",
+        "options": [
+          "Ur",
+          "uhr",
+          "Uhr"
+        ],
+        "answer": "Uhr"
+      },
+      {
+        "kind": "writing",
+        "prompt": "Schreibe „die Uhr“ und „die Schule“ in deiner Schulschrift.",
+        "context": "Nimm dein Schreibheft oder eine Schulschrift-Vorlage aus der Klasse.",
+        "hint": "Vergleiche bei jedem Wort die Form und Höhe der Buchstaben mit der Vorlage.",
+        "explanation": "Die Vorlage hilft bei Buchstabenform und Verbindungen. Beim Wort „Uhr“ bleibt das h stehen.",
+        "steps": [
+          "Fahre U, h und S in der Vorlage nach.",
+          "Schreibe beide Wortgruppen und „Die Uhr ist in der Schule.“ ins Heft.",
+          "Prüfe Form, Abstände und Schreibweise, dann vergleiche mit der Vorlage."
+        ]
+      },
+      {
+        "kind": "work",
+        "prompt": "Spiele mit Reimen und schreibe sie auf.",
+        "context": "Haus, Maus, Hase, Nase",
+        "hint": "Höre jeweils ab dem betonten Selbstlaut bis zum Ende.",
+        "explanation": "Haus und Maus reimen sich. Hase und Nase reimen sich ebenfalls.",
+        "steps": [
+          "Sag alle Wörter laut.",
+          "Lege oder schreibe die Reimpaare nebeneinander.",
+          "Erfinde einen Reim mit einem der Paare und lies ihn laut."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D2.08",
+    "area": "Rechtschreiben und Sprachbetrachtung",
+    "title": "Wörter zerlegen und alphabetisch suchen",
+    "goals": [
+      "A2.08"
+    ],
+    "tasks": [
+      {
+        "kind": "order",
+        "prompt": "Ordne die Wörter nach dem Alphabet.",
+        "context": "Ball, Boot, Blume",
+        "hint": "Alle beginnen mit B. Sieh auf den zweiten Buchstaben.",
+        "explanation": "Nach B folgen hier a, l und o in dieser Reihenfolge.",
+        "sequence": [
+          "Ball",
+          "Blume",
+          "Boot"
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Aus welchen Wörtern besteht „Schultasche“?",
+        "hint": "Suche ein Wort für einen Ort und ein Wort für etwas zum Tragen.",
+        "explanation": "Schultasche setzt sich aus Schule und Tasche zusammen. Bei „Schule“ fällt das e weg.",
+        "options": [
+          "Schule und Tasche",
+          "Schuh und Tasche",
+          "Schule und Tasse"
+        ],
+        "answer": "Schule und Tasche"
+      },
+      {
+        "kind": "writing",
+        "prompt": "Baue und prüfe Wörter mit „Tür“.",
+        "context": "Garten, Haus, Keller",
+        "hint": "Zusammengesetzte Nomen beginnen groß.",
+        "explanation": "Gartentür, Haustür und Kellertür sind zusammengesetzte Nomen.",
+        "steps": [
+          "Bilde drei Wörter und markiere jeweils die Stelle zwischen den Teilen.",
+          "Schreibe sie zuerst aus dem Kopf und dann nach dem Alphabet geordnet.",
+          "Suche eines im Wörterbuch. Prüfe den großen Anfangsbuchstaben und erkläre die Regel."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D2.09",
+    "area": "Rechtschreiben und Sprachbetrachtung",
+    "title": "Wörter verändern und Wortfamilien bilden",
+    "goals": [],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welches Wort gehört zu „spielen“?",
+        "context": "Wortfamilie „spiel“",
+        "hint": "Suche den Wortteil spiel.",
+        "explanation": "„Spielplatz“ hat den gemeinsamen Wortstamm spiel.",
+        "options": [
+          "Sprungbrett",
+          "Spielplatz",
+          "Platsch"
+        ],
+        "answer": "Spielplatz"
+      },
+      {
+        "kind": "choice",
+        "prompt": "Was ändert die Vorsilbe?",
+        "context": "aufmachen – zumachen",
+        "hint": "Denk an eine Tür.",
+        "explanation": "„Zumachen“ bedeutet hier schließen. „Aufmachen“ bedeutet öffnen.",
+        "options": [
+          "Die Tür geht höher hinauf.",
+          "Die Tür wird blau.",
+          "Die Tür wird geschlossen."
+        ],
+        "answer": "Die Tür wird geschlossen."
+      },
+      {
+        "kind": "writing",
+        "prompt": "Sammle Wörter zum Stamm „mal“.",
+        "context": "malen, bemalen, Malstift",
+        "hint": "Du kannst „ausmalen“ ergänzen.",
+        "explanation": "Der gemeinsame Stamm verbindet Wörter einer Familie. Andere Wortteile verändern ihre Bedeutung.",
+        "steps": [
+          "Schreibe die drei Wörter ab und unterstreiche mal oder Mal.",
+          "Ergänze ein weiteres Wort und sprich über seine Bedeutung.",
+          "Schreibe Sätze mit „bemalen“ und „ausmalen“ und prüfe, ob beide verschiedenes Tun zeigen."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D2.10",
+    "area": "Rechtschreiben und Sprachbetrachtung",
+    "title": "Sätze bauen und Satzzeichen sprechen",
+    "goals": [
+      "A2.10"
+    ],
+    "tasks": [
+      {
+        "kind": "order",
+        "prompt": "Baue den Satz. Beginne mit „Lina“.",
+        "context": "Ein Aussagesatz.",
+        "hint": "Das Tunwort kommt in diesem Satz nach Lina.",
+        "explanation": "„Lina liest ein Buch.“ sagt, wer etwas tut und was sie liest.",
+        "sequence": [
+          "Lina",
+          "liest",
+          "ein Buch."
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Welches Zeichen passt zur Frage?",
+        "context": "Kommt Jona heute…",
+        "hint": "Du willst eine Antwort wissen.",
+        "explanation": "Das Fragezeichen steht am Ende einer Frage.",
+        "options": [
+          "?",
+          ".",
+          "!"
+        ],
+        "answer": "?"
+      },
+      {
+        "kind": "work",
+        "prompt": "Lest, verändert und besprecht einen Satz.",
+        "context": "Der flinke Hund läuft.",
+        "hint": "„Hund“ nennt ein Tier. „läuft“ sagt, was es tut. „flink“ beschreibt, wie der Hund ist.",
+        "explanation": "Beim Verändern merkst du, was ein Namenwort, ein Tunwort und ein Eigenschaftswort im Satz beitragen.",
+        "steps": [
+          "Schreibt den Satz ab und markiert die drei Wortarten.",
+          "Ersetzt „flinke“ oder „Hund“ und schreibt den neuen Satz.",
+          "Macht daraus eine Frage. Lest beide Sätze vor und besprecht Satzzeichen und Betonung."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D3.01",
+    "area": "Hören und Sprechen",
+    "title": "Zuhören, nachfragen und zusammenfassen",
+    "goals": [
+      "A3.01",
+      "A3.02"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welche Nachfrage hilft, den Vorschlag umzusetzen?",
+        "context": "„Wir könnten am Donnerstag im Schulhof Müll sammeln.“",
+        "hint": "Prüfe, welche wichtige Einzelheit du noch nicht gehört hast.",
+        "explanation": "Mit der Frage nach der Uhrzeit kann die Gruppe das Vorhaben planen.",
+        "options": [
+          "Findest du Mathe spannend?",
+          "Um wie viel Uhr treffen wir uns?",
+          "Ist heute Dienstag?"
+        ],
+        "answer": "Um wie viel Uhr treffen wir uns?"
+      },
+      {
+        "kind": "work",
+        "prompt": "Hört eine Meldung und plant, wie ihr einem Tier Raum gebt.",
+        "context": "Lasst euch vorlesen: „Am Rand des Schulhofs sitzt ein Igel. Er hat sich unter einem Laubhaufen versteckt. Die Hausmeisterin bittet euch, dort Abstand zu halten.“",
+        "hint": "Merke dir Tier, Ort und Bitte.",
+        "explanation": "Eine Zusammenfassung hält den Ort und die Bitte fest. Der Abstand lässt dem Igel seine Ruhe.",
+        "steps": [
+          "Hör erst zu und fasse die drei wichtigen Angaben zusammen.",
+          "Besprecht, was der Igel und die spielenden Kinder brauchen.",
+          "Gebt den Tipp mit ruhiger Stimme und einer passenden Handbewegung weiter."
+        ]
+      },
+      {
+        "kind": "writing",
+        "prompt": "Spielt einen Klassenrat und haltet euren Beschluss fest.",
+        "context": "Ein Kind möchte in der Pause lesen. Andere möchten am selben Ort mit einem Ball spielen.",
+        "hint": "Wechselt vor einer Entscheidung die Rollen.",
+        "explanation": "Ein guter Beschluss berücksichtigt beide Sichtweisen und sagt, wer was tun soll.",
+        "steps": [
+          "Spielt je eine Rolle, hört genau zu und fragt bei Unklarheiten nach.",
+          "Tauscht die Rollen. Sucht anschließend eine Lösung, die für beide passt.",
+          "Schreibt den Beschluss in zwei Sätzen auf und prüft, ob beide Anliegen vorkommen."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D3.02",
+    "area": "Hören und Sprechen",
+    "title": "Einen Beitrag passend vortragen",
+    "goals": [
+      "A3.03"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welcher Einstieg passt zu einer Präsentation vor der Klasse?",
+        "context": "Du willst zeigen, wie ein selbst gebauter Kompass funktioniert.",
+        "hint": "Sage gleich, was die Klasse erfahren wird.",
+        "explanation": "Mit einer Begrüßung und einer klaren Ankündigung wissen die Zuhörenden, worum es geht.",
+        "options": [
+          "Was willst du?",
+          "Also, da ist halt so ein Ding.",
+          "Guten Morgen! Ich zeige euch heute, wie mein Kompass funktioniert."
+        ],
+        "answer": "Guten Morgen! Ich zeige euch heute, wie mein Kompass funktioniert."
+      },
+      {
+        "kind": "work",
+        "prompt": "Stelle einen Lieblingsgegenstand vor.",
+        "hint": "Nenne den Namen, zwei Merkmale und einen Grund, warum du ihn gewählt hast.",
+        "explanation": "Ein klarer Aufbau und passende Gesten helfen dem Publikum beim Zuhören.",
+        "steps": [
+          "Trage deinen Beitrag in Standardsprache vor und zeige dabei auf ein Merkmal.",
+          "Lass dir eine Frage stellen und antworte in einem ganzen Satz.",
+          "Bitte um Rückmeldung zu Aussprache und Gestik und übe den Einstieg erneut."
+        ]
+      },
+      {
+        "kind": "work",
+        "prompt": "Spielt zwei kurze Gespräche über ein verlorenes Heft.",
+        "context": "Frag zuerst ein befreundetes Kind, dann eine erwachsene Person im Sekretariat.",
+        "hint": "Überlege, wie du grüßt, wen du mit „du“ oder „Sie“ ansprichst und was du fragst.",
+        "explanation": "Die Wortwahl und die Anrede können sich ändern, obwohl es in beiden Gesprächen um dasselbe Heft geht.",
+        "steps": [
+          "Spielt zuerst das Gespräch mit dem Kind.",
+          "Spielt dann das Gespräch im Sekretariat und nutzt ganze Sätze.",
+          "Vergleicht Anrede, Wortwahl und Gestik bei beiden Gesprächen."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D3.03",
+    "area": "Lesen",
+    "title": "Nach einem Leseziel suchen",
+    "goals": [
+      "A3.04"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Wo findest du am schnellsten, wann Bücher zurückgegeben werden müssen?",
+        "context": "Aushang der Bibliothek\nÖffnungszeiten: Montag und Donnerstag\nAusleihe: höchstens zwei Bücher\nRückgabe: spätestens nach drei Wochen",
+        "hint": "Überfliege die Wörter vor den Doppelpunkten.",
+        "explanation": "Der Abschnitt „Rückgabe“ nennt die Frist.",
+        "options": [
+          "Unter „Rückgabe“.",
+          "Unter „Ausleihe“.",
+          "Unter „Öffnungszeiten“."
+        ],
+        "answer": "Unter „Rückgabe“."
+      },
+      {
+        "kind": "work",
+        "prompt": "Finde zwei Angaben in einem Aushang.",
+        "context": "Fahrradwerkstatt\nWann: Freitag, 15 Uhr\nOrt: Werkraum\nMitbringen: Fahrrad und eine Luftpumpe, falls vorhanden",
+        "hint": "Suche nur in den Zeilen, die deine Fragen beantworten.",
+        "explanation": "Die Angaben „Wann“ und „Mitbringen“ beantworten deine Fragen, ohne dass du jede Zeile genau lesen musst.",
+        "steps": [
+          "Frag dich, wann die Werkstatt beginnt und was du mitnehmen sollst.",
+          "Überfliege den Aushang und zeige auf passende Stichwörter.",
+          "Lies die Fundstellen genau und erkläre, was „falls vorhanden“ hier bedeutet."
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Welche Strategie hilft bei dem unbekannten Wort?",
+        "context": "„Der Igel ist nachtaktiv. Tagsüber schläft er meist.“ Du kennst „nachtaktiv“ noch nicht.",
+        "hint": "Sieh auf die Wortteile und den zweiten Satz.",
+        "explanation": "„Nacht“ und der Hinweis auf das Schlafen am Tag helfen beim Erschließen.",
+        "options": [
+          "Den ganzen Text auswendig lernen.",
+          "Wortteile und Nachbarsatz nutzen.",
+          "Nur die Satzzeichen zählen."
+        ],
+        "answer": "Wortteile und Nachbarsatz nutzen."
+      }
+    ]
+  },
+  {
+    "id": "D3.04",
+    "area": "Lesen",
+    "title": "Über eine Geschichte nachdenken",
+    "goals": [
+      "A3.05"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welche Deutung passt zur Szene?",
+        "context": "Lena wollte allein gewinnen. Als sie sah, dass Amirs Brücke wackelte, legte sie ihren letzten Holzklotz darunter. „Testen wir beide zusammen“, sagte sie.",
+        "hint": "Achte darauf, was Lena am Anfang will und was sie am Ende tut.",
+        "explanation": "Lena hilft Amir mit ihrem letzten Klotz und schlägt eine gemeinsame Probe vor.",
+        "options": [
+          "Amir nimmt Lena den Klotz weg.",
+          "Lena möchte die Brücke kaputt machen.",
+          "Am Ende ist Lena Zusammenarbeit wichtig."
+        ],
+        "answer": "Am Ende ist Lena Zusammenarbeit wichtig."
+      },
+      {
+        "kind": "work",
+        "prompt": "Spielt die Brückenszene und besprecht ihre Wirkung.",
+        "context": "Lena hilft Amir, obwohl sie gern gewinnen wollte.",
+        "hint": "Klacke mit zwei Holzstücken für das Wackeln. Wähle eine Haltung, die zu deiner Figur passt.",
+        "explanation": "Die Sichtweisen der Figuren und deine Erfahrungen können zu verschiedenen begründeten Deutungen führen.",
+        "steps": [
+          "Lest die Szene auf dem Bildschirm und spielt sie mit Bauklötzen nach.",
+          "Wechselt die Rollen und verändert den Schluss einmal.",
+          "Vergleicht beide Schlüsse. Erzähle von einer ähnlichen Situation und begründe, welcher Schluss dir besser gefällt."
+        ]
+      },
+      {
+        "kind": "work",
+        "prompt": "Vergleiche eine Figur aus einem Buch mit einer Figur vom Bildschirm.",
+        "context": "Wähle zwei kurze Geschichten, die du kennst.",
+        "hint": "Suche in jeder Geschichte eine schwierige Entscheidung.",
+        "explanation": "An einzelnen Entscheidungen kannst du Gemeinsamkeiten und Unterschiede zeigen.",
+        "steps": [
+          "Lies eine Stelle aus jeder Geschichte nach.",
+          "Erkläre, was beide Figuren wollen und wie sie handeln.",
+          "Sage, mit welcher Figur du dich leichter identifizieren kannst. Nenne eine Textstelle."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D3.05",
+    "area": "Verfassen von Texten",
+    "title": "Eine Erzählung und eine Anleitung planen",
+    "goals": [
+      "A3.06"
+    ],
+    "tasks": [
+      {
+        "kind": "order",
+        "prompt": "Ordne die Arbeitsschritte einer Faltanleitung.",
+        "context": "Ein Blatt für eine Grußkarte",
+        "hint": "Zum Endergebnis kommt man über Festlegen der Falte und Glattstreichen.",
+        "explanation": "Du legst das Blatt zuerst hin, führst die Kanten zusammen und drückst danach die Falte fest.",
+        "sequence": [
+          "Lege ein Blatt quer vor dich.",
+          "Führe die beiden kurzen Kanten zusammen.",
+          "Streiche die entstandene Falte glatt."
+        ]
+      },
+      {
+        "kind": "writing",
+        "prompt": "Plane und schreibe eine Erzählung zu einem Hobby deiner Wahl.",
+        "context": "Mitten im Hobby geht plötzlich etwas schief.",
+        "hint": "Notiere für Anfang, Problem und Lösung jeweils ein Stichwort.",
+        "explanation": "Die drei Teile machen sichtbar, was sich in deiner Erzählung verändert.",
+        "steps": [
+          "Erzähle deine Idee in eigenen Worten.",
+          "Ordne deine Stichwörter und schreibe deine Geschichte.",
+          "Unterstreiche Anfang, Problem und Lösung mit verschiedenen Farben."
+        ]
+      },
+      {
+        "kind": "writing",
+        "prompt": "Schreibe eine Anleitung zu einem Spiel, das du gut kennst.",
+        "context": "Eine Person soll das Spiel mit deinem Text lernen können.",
+        "hint": "Sage zuerst mündlich, was man braucht und wie man beginnt.",
+        "explanation": "Eine brauchbare Anleitung nennt Material, Schritte und das Spielende.",
+        "steps": [
+          "Sammle Material und Regeln in Stichwörtern.",
+          "Schreibe die Schritte in der richtigen Reihenfolge.",
+          "Lass jemanden nach deiner Anleitung anfangen. Ergänze einen fehlenden Hinweis."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D3.06",
+    "area": "Verfassen von Texten",
+    "title": "Leserfreundlich überarbeiten",
+    "goals": [
+      "A3.07"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welche Stelle ist gut gelungen, weil sie eine Bewegung genau beschreibt?",
+        "context": "Drei Sätze über eine Katze",
+        "hint": "Bei welchem Satz kannst du dir den Weg der Katze vorstellen?",
+        "explanation": "„Huschte unter die Bank“ zeigt die Art und Richtung der Bewegung.",
+        "options": [
+          "Die Katze huschte unter die Bank.",
+          "Die Katze war da.",
+          "Ich sah eine Katze."
+        ],
+        "answer": "Die Katze huschte unter die Bank."
+      },
+      {
+        "kind": "writing",
+        "prompt": "Überarbeite eine Ankündigung für jüngere Kinder.",
+        "context": "„Die Veranstaltung beginnt pünktlich. Die Teilnehmenden benötigen Schreibmaterial.“\nEs geht um eine Malstunde im Werkraum am Mittwoch um 14 Uhr.",
+        "hint": "Wähle einfache Wörter und ergänze die Angaben, die ein Gast braucht.",
+        "explanation": "Ein klarer Name, Tag, Zeit und Ort helfen den Kindern, den Termin zu finden.",
+        "steps": [
+          "Markiere schwierige Wörter sowie fehlende Zeit- und Ortsangaben.",
+          "Schreibe eine passende Einladung und prüfe schwierige Wörter mit Wörterbuch oder Suchfunktion.",
+          "Lies sie wie ein eingeladener Gast und prüfe, ob du weißt, wann und wohin du kommen sollst."
+        ]
+      },
+      {
+        "kind": "work",
+        "prompt": "Überarbeitet eine Stelle in einem eigenen Text.",
+        "context": "Wählt eine Geschichte aus eurem Heft oder am Bildschirm.",
+        "hint": "Sucht zuerst eine Stelle, an der ihr eine Bewegung oder Stimmung gut erkennt.",
+        "explanation": "Ein Kriterium für eine gelungene Stelle kannst du auf eine schwächere Stelle übertragen.",
+        "steps": [
+          "Markiert eine gelungene Stelle und benennt das Merkmal.",
+          "Wählt eine unklare Stelle und überarbeitet sie anhand desselben Merkmals.",
+          "Vergleicht beide Fassungen und entscheidet, welche verständlicher wirkt."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D3.07",
+    "area": "Rechtschreiben und Sprachbetrachtung",
+    "title": "Rechtschreibregeln beim Schreiben anwenden",
+    "goals": [
+      "A3.08"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welche Form begründet das d in „Hund“?",
+        "hint": "Verlängere das Wort, damit nach dem letzten Laut ein Selbstlaut folgt.",
+        "explanation": "Bei „Hunde“ hörst du das d deutlich.",
+        "options": [
+          "Hut",
+          "Hunde",
+          "Huhn"
+        ],
+        "answer": "Hunde"
+      },
+      {
+        "kind": "writing",
+        "prompt": "Zerlege, verlängere und übe deine Wörter.",
+        "context": "Hund, Hand, Korb, Spielplatz",
+        "hint": "Schreibe zuerst Hund – Hunde. Bei Spielplatz hilft das Zerlegen.",
+        "explanation": "Verlängern macht den letzten Mitlaut hörbar. Zusammensetzungen kannst du in bekannte Wörter zerlegen.",
+        "steps": [
+          "Verlängere Hund, Hand und Korb und unterstreiche die hörbaren Mitlaute.",
+          "Zerlege Spielplatz und bilde ein weiteres Wort mit „Spiel“.",
+          "Schreibe alle Wörter einmal aus dem Kopf und prüfe sie mit den verlängerten oder zerlegten Formen."
+        ]
+      },
+      {
+        "kind": "writing",
+        "prompt": "Schreibe zwei Wörter mit kurzem betontem Selbstlaut sicher.",
+        "context": "Sonne, Tasse",
+        "hint": "Hinter o und a steht hier je ein doppelter Mitlaut.",
+        "explanation": "„Sonne“ hat nn und „Tasse“ hat ss. Vergleiche die Stellen nach den kurzen Selbstlauten.",
+        "steps": [
+          "Lies die Wörter laut und markiere o und a.",
+          "Schreibe zu jedem Wort einen Satz und decke die Vorlage zu.",
+          "Schreibe die Wörter noch einmal alleine. Prüfe, wo ein Mitlaut doppelt ist."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D3.08",
+    "area": "Rechtschreiben und Sprachbetrachtung",
+    "title": "Strategien und Nachschlagehilfen nutzen",
+    "goals": [],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welche Schreibweise kannst du mit „Baum“ erklären?",
+        "context": "Viele … stehen im Park.",
+        "hint": "Die Mehrzahl gehört zum Wort Baum.",
+        "explanation": "Beim Ableiten von „Baum“ erkennst du, warum „Bäume“ mit äu geschrieben wird.",
+        "options": [
+          "Beume",
+          "Bäuhme",
+          "Bäume"
+        ],
+        "answer": "Bäume"
+      },
+      {
+        "kind": "choice",
+        "prompt": "Bei welchem Wort hilft Nachschlagen für die Schreibweise des langen i?",
+        "context": "i oder ie?",
+        "hint": "Ein Merkwort kann eine seltener vorkommende Schreibweise haben.",
+        "explanation": "„Biber“ hat ein lang gesprochenes i, wird aber mit einfachem i geschrieben.",
+        "options": [
+          "Biber",
+          "Wiese",
+          "Brief"
+        ],
+        "answer": "Biber"
+      },
+      {
+        "kind": "work",
+        "prompt": "Prüfe drei schwierige Schreibstellen.",
+        "context": "Bäume, Biber, gelb",
+        "hint": "Nutze Ableiten, Nachschlagen und Verlängern.",
+        "explanation": "Baum erklärt äu, das Wörterbuch bestätigt Biber und „gelbe“ macht das b hörbar.",
+        "steps": [
+          "Leite „Bäume“ ab und verlängere „gelb“.",
+          "Suche „Biber“ im Wörterbuch oder in einer digitalen Wörterliste.",
+          "Schreibe alle Wörter aus dem Kopf und nenne zu jedem deine Hilfe."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D3.09",
+    "area": "Rechtschreiben und Sprachbetrachtung",
+    "title": "Wörter bilden und nach Bedeutung ordnen",
+    "goals": [],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welches Adjektiv entsteht aus „Freund“ und „lich“?",
+        "context": "Wortbildung",
+        "hint": "Hänge die Endung direkt an das Nomen.",
+        "explanation": "„freundlich“ beschreibt zum Beispiel, wie jemand spricht oder handelt.",
+        "options": [
+          "Freundschaft",
+          "freundlich",
+          "befreunden"
+        ],
+        "answer": "freundlich"
+      },
+      {
+        "kind": "writing",
+        "prompt": "Bilde aus verschiedenen Wortarten neue Wörter.",
+        "context": "Mut, schön, lesen",
+        "hint": "Versuche es mit „-ig“, „-heit“ und „-er“.",
+        "explanation": "Aus dem Nomen Mut wird „mutig“, aus dem Adjektiv schön wird „Schönheit“, aus dem Verb lesen wird „Leser“.",
+        "steps": [
+          "Bilde ein Adjektiv aus „Mut“ und je ein Nomen aus „schön“ und „lesen“.",
+          "Schreibe zu zwei neuen Wörtern passende Sätze.",
+          "Markiere den alten und den hinzugekommenen Wortteil."
+        ]
+      },
+      {
+        "kind": "work",
+        "prompt": "Ordne Wörter nach Bewegung und Tempo.",
+        "context": "schlendern, rennen, flüstern, gehen, sprinten",
+        "hint": "Welche Wörter bedeuten eine Bewegung? Welche davon bedeuten besonders schnelles Laufen?",
+        "explanation": "„gehen“ und „schlendern“ bezeichnen Gehen. „rennen“ und „sprinten“ bezeichnen schnelles Laufen. Flüstern ist eine Art zu sprechen.",
+        "steps": [
+          "Sortiere die Wörter zunächst in Bewegung und Sprechen.",
+          "Ordne die Bewegungswörter in Gehen und schnelles Laufen.",
+          "Sage zu „schlendern“ und „sprinten“ je einen Satz, der das Tempo zeigt."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D3.10",
+    "area": "Rechtschreiben und Sprachbetrachtung",
+    "title": "Wortarten, Zeit und Satzbau untersuchen",
+    "goals": [
+      "A3.09"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welches Wort ist das Adjektiv?",
+        "context": "Der rote Drachen flog über die Wiese.",
+        "hint": "Ein Adjektiv beschreibt, wie etwas ist.",
+        "explanation": "„rote“ beschreibt den Drachen und ist ein Adjektiv.",
+        "options": [
+          "Drachen",
+          "flog",
+          "rote"
+        ],
+        "answer": "rote"
+      },
+      {
+        "kind": "work",
+        "prompt": "Untersucht gemeinsam Wortarten und Zeiten.",
+        "context": "Heute fährt der Bus. Gestern fuhr der Bus.",
+        "hint": "Suche je ein Nomen und ein Verb.",
+        "explanation": "„Bus“ bleibt ein Nomen. Die Verbform wechselt mit der Zeitstufe von „fährt“ zu „fuhr“.",
+        "steps": [
+          "Lest beide Sätze vor und markiert Nomen und Verb.",
+          "Schreibt einen Satz im Präsens über morgen, zum Beispiel „Morgen fährt der Bus auch.“",
+          "Besprecht, woran ihr die Zeitstufe erkennt und wie die Verbform heißt."
+        ]
+      },
+      {
+        "kind": "writing",
+        "prompt": "Stelle Satzteile um und prüfe, was zusammenbleibt.",
+        "context": "Die kleine Katze schläft auf dem Sessel.",
+        "hint": "Beginne einmal mit „Auf dem Sessel“.",
+        "explanation": "„Auf dem Sessel“ kann gemeinsam an den Satzanfang. „Die kleine Katze“ bleibt ebenfalls zusammen.",
+        "steps": [
+          "Schreibe den Satz auf und schneide ihn in verschiebbare Teile, wenn du Papier hast.",
+          "Schreibe eine umgestellte Version. Markiere Verb, Nomen und Adjektiv.",
+          "Lies beide Sätze und prüfe, ob sie dieselbe Situation beschreiben."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D4.01",
+    "area": "Hören und Sprechen",
+    "title": "Ein Gespräch leiten und Beschlüsse festhalten",
+    "goals": [
+      "A4.01",
+      "A4.03"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Mit welchem Satz holst du beide Sichtweisen ins Gespräch?",
+        "context": "Im Klassenrat geht es um die Frage, ob Laub im Schulgarten liegen bleiben soll.",
+        "hint": "Bitte um einen Grund für beide Wünsche.",
+        "explanation": "Die Frage lädt zu einer fairen Abwägung ein.",
+        "options": [
+          "Wer erklärt, wozu das Laub bleiben soll und warum andere es wegräumen möchten?",
+          "Wir stimmen ab, bevor jemand einen Grund nennt.",
+          "Es gibt nur eine richtige Meinung."
+        ],
+        "answer": "Wer erklärt, wozu das Laub bleiben soll und warum andere es wegräumen möchten?"
+      },
+      {
+        "kind": "writing",
+        "prompt": "Führt einen Klassenrat zum Laub im Schulgarten.",
+        "context": "Unter einer Hecke kann Laub Tieren Schutz bieten. Auf dem nassen Gehweg kann Laub rutschig sein.",
+        "hint": "Vergleicht die Bedürfnisse von Tieren und Menschen. Haltet die Ortsangaben fest.",
+        "explanation": "Eine mögliche Lösung lässt das Laub unter der Hecke und macht den Gehweg frei.",
+        "steps": [
+          "Hört die zwei Aussagen und fasst sie mit eigenen Worten zusammen.",
+          "Vertretet erst den Wunsch nach einem sicheren Weg und dann den Wunsch nach einem geschützten Platz für Tiere.",
+          "Einigt euch auf einen Beschluss und schreibt auf, wo wer etwas tun soll."
+        ]
+      },
+      {
+        "kind": "work",
+        "prompt": "Übt, eine Regel im Gespräch freundlich einzufordern.",
+        "context": "Jemand unterbricht einen Beitrag über ein Wassersparprojekt.",
+        "hint": "Bitte um das Ende des Beitrags und wiederhole einen wichtigen Punkt.",
+        "explanation": "Eine ruhige Bitte schützt das Rederecht. Die Zusammenfassung zeigt, was ihr gehört habt.",
+        "steps": [
+          "Spielt die Szene mit einem unterbrochenen Beitrag.",
+          "Bitte die Runde um Ruhe und gib der Person das Wort zurück.",
+          "Fasse den Beitrag zusammen und lass die Person prüfen, ob du ihn richtig verstanden hast."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D4.02",
+    "area": "Hören und Sprechen",
+    "title": "Etwas erklären und auf Fragen eingehen",
+    "goals": [
+      "A4.02"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welche Aussage trennt Beobachtung und Erklärung am klarsten?",
+        "context": "Nach einem Regenschauer siehst du Wasserperlen auf einem Blatt.",
+        "hint": "Sage zuerst, was du siehst. Kennzeichne deine Vermutung.",
+        "explanation": "Der erste Satz nennt die Beobachtung. „Ich vermute“ kündigt die Erklärung an.",
+        "options": [
+          "Das Blatt hat sicher Wasser ausgeschwitzt.",
+          "Auf dem Blatt sehe ich Perlen. Ich vermute, dass es Regentropfen sind.",
+          "Das Wetter ist halt so."
+        ],
+        "answer": "Auf dem Blatt sehe ich Perlen. Ich vermute, dass es Regentropfen sind."
+      },
+      {
+        "kind": "work",
+        "prompt": "Berichte einer jüngeren Gruppe über eine eigene Beobachtung.",
+        "context": "Beobachte einen Schatten, einen Gegenstand im Wind oder Wasser auf einem Blatt.",
+        "hint": "Ordne: Was sah ich? Wann oder wo? Was vermute ich?",
+        "explanation": "Eine klare Gliederung, verständliche Wörter und gezielte Gesten helfen deinem Publikum.",
+        "steps": [
+          "Berichte in Standardsprache und zeige mit einer Geste, was du meinst.",
+          "Lass dir eine Frage stellen und kläre einen Fachbegriff mit einem Beispiel.",
+          "Bitte die Zuhörenden, die Beobachtung und die Vermutung getrennt zu wiederholen."
+        ]
+      },
+      {
+        "kind": "work",
+        "prompt": "Spielt ein kurzes Interview nach deiner Präsentation.",
+        "context": "Eine Person ist Gast, eine berichtet von einer Beobachtung.",
+        "hint": "Stelle eine offene Frage, etwa „Woran hast du das erkannt?“",
+        "explanation": "Frage und Antwort geben dem Publikum zusätzliche, verständliche Einzelheiten.",
+        "steps": [
+          "Tragt eine Beobachtung in zwei bis drei Sätzen vor.",
+          "Stellt eine Nachfrage und beantwortet sie sachlich und deutlich.",
+          "Tauscht die Rollen und besprecht, ob Stimme und Gesten zum Publikum passten."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D4.03",
+    "area": "Lesen",
+    "title": "Gezielt lesen und Wörter klären",
+    "goals": [
+      "A4.04"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welche Haltestelle brauchst du für den frühesten Bus nach 14 Uhr zum Stadtpark?",
+        "context": "Aushang\n13:55 Bahnhof → Stadtpark\n14:10 Schule → Sportplatz\n14:20 Hauptplatz → Stadtpark",
+        "hint": "Suche erst nach dem Ziel, dann nach der Zeit.",
+        "explanation": "Der Bus ab Hauptplatz fährt nach 14 Uhr zum Stadtpark.",
+        "options": [
+          "Schule",
+          "Bahnhof",
+          "Hauptplatz"
+        ],
+        "answer": "Hauptplatz"
+      },
+      {
+        "kind": "work",
+        "prompt": "Suche schnell eine Lösung und prüfe sie genau.",
+        "context": "Hinweis am Naturpfad\nRoute A: 25 Minuten, mit Stufen\nRoute B: 40 Minuten, barrierefrei und stufenlos\nRoute C: 15 Minuten, derzeit gesperrt",
+        "hint": "Deine Gruppe braucht einen Weg ohne Stufen.",
+        "explanation": "Route B erfüllt die Bedingung. „Barrierefrei“ wird hier durch „stufenlos“ konkretisiert.",
+        "steps": [
+          "Überfliege den Text und markiere, welche Route ohne Stufen auskommt.",
+          "Lies ihre Zeile genau. Schlage „barrierefrei“ analog oder digital nach.",
+          "Erkläre das Wort in eigenen Worten und nenne die passende Route mit Dauer."
+        ]
+      },
+      {
+        "kind": "work",
+        "prompt": "Erweitere deinen Wortschatz beim Lesen.",
+        "context": "Der Boden ist durchlässig. Regenwasser kann durch kleine Lücken nach unten sickern.",
+        "hint": "Nutze den zweiten Satz, bevor du nachschlägst.",
+        "explanation": "Ein Nachbarsatz kann ein unbekanntes Wort erklären. Ein Wörterbuch kann deine Deutung bestätigen.",
+        "steps": [
+          "Erkläre „durchlässig“ mithilfe des zweiten Satzes.",
+          "Vergleiche deine Erklärung mit einem Wörterbuch oder einer digitalen Wörterliste.",
+          "Schreibe einen Beispielsatz über einen anderen durchlässigen Stoff."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D4.04",
+    "area": "Lesen",
+    "title": "Textgattungen vergleichen und Bücher besprechen",
+    "goals": [
+      "A4.05",
+      "A4.10"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welches Merkmal zeigt, dass dieser Text eine Anleitung ist?",
+        "context": "Lege die Bohnen über Nacht in Wasser. Pflanze sie am nächsten Morgen in Erde.",
+        "hint": "Welche Wirkung haben „Lege“ und „Pflanze“?",
+        "explanation": "Die Aufforderungen geben in einer Reihenfolge an, was du tun sollst.",
+        "options": [
+          "Er fordert in zwei Schritten zu einer Handlung auf.",
+          "Er reimt sich in jeder Zeile.",
+          "Er erzählt von Gefühlen einer erfundenen Figur."
+        ],
+        "answer": "Er fordert in zwei Schritten zu einer Handlung auf."
+      },
+      {
+        "kind": "work",
+        "prompt": "Führt ein Literaturgespräch und spielt eine Szene.",
+        "context": "Wählt eine kurze Szene aus einem Kinderbuch oder einer digitalen Geschichte.",
+        "hint": "Wählt eine Stelle, an der sich eine Figur entscheiden muss.",
+        "explanation": "Ein Textbeleg macht verständlich, warum du eine Figur oder Geschichte so einschätzt.",
+        "steps": [
+          "Lest die Stelle, verteilt die Rollen und spielt die Entscheidung mit einem passenden Geräusch nach.",
+          "Stellt euch Fragen zur Figur und belegt eure Antworten mit Textstellen.",
+          "Nennt, wem ihr die Geschichte empfehlen würdet und was eure Empfehlung begründet."
+        ]
+      },
+      {
+        "kind": "work",
+        "prompt": "Vergleiche eine Buchseite und eine digitale Empfehlung.",
+        "context": "Auf einer Buchseite steht eine Geschichte. In einem kurzen erfundenen Video wirbt jemand dafür und blendet „Gratis lesen! Gib deine Adresse ein“ ein.",
+        "hint": "Überlege, was Ton und Bilder hinzufügen und welche Daten die Empfehlung verlangt.",
+        "explanation": "Digitale Empfehlungen können auf Bücher aufmerksam machen. Persönliche Daten solltest du nur mit einer vertrauten erwachsenen Person und bei einem guten Grund angeben.",
+        "steps": [
+          "Beschreibe eine Erfahrung mit Geschichten im Buch oder am Bildschirm.",
+          "Vergleiche, woran du den Erzähltext und die Werbung erkennst und wie ihr Ton und ihre Bilder wirken.",
+          "Erkläre einen Vorteil digitaler Empfehlungen und begründe, was du bei der Adressfrage tust."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D4.05",
+    "area": "Verfassen von Texten",
+    "title": "Aus Quellen einen Text für einen klaren Zweck schreiben",
+    "goals": [
+      "A4.06"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welche Angabe eignet sich für einen Infotext über den Bibliotheksbesuch?",
+        "context": "Quelle A, Aushang: „Heute von 14 bis 17 Uhr geöffnet.“\nQuelle B, Comic: „Hier wohnen geheime Bücherdrachen!“",
+        "hint": "Überlege, welche Quelle eine nachprüfbare Angabe zu heute macht.",
+        "explanation": "Die Öffnungszeit stammt aus dem Aushang und passt zum Zweck des Infotextes.",
+        "options": [
+          "In der Bibliothek wohnen heimlich Drachen.",
+          "Die Bibliothek hat heute von 14 bis 17 Uhr geöffnet.",
+          "Die Bibliothek ist um 18 Uhr offen."
+        ],
+        "answer": "Die Bibliothek hat heute von 14 bis 17 Uhr geöffnet."
+      },
+      {
+        "kind": "writing",
+        "prompt": "Schreibe einen Infotext über ein Angebot, das dich interessiert.",
+        "context": "Du kannst etwa eine Bibliothek, einen Sportplatz oder eine Ausstellung wählen.",
+        "hint": "Nutze zwei Quellen, zum Beispiel einen Aushang und eine Auskunft.",
+        "explanation": "Ein guter Infotext beantwortet Fragen deiner Lesenden und macht deutlich, woher die Angaben kommen.",
+        "steps": [
+          "Sammle aus zwei Quellen zum Beispiel Ort, Zeit und eine Besonderheit. Notiere die Quellen.",
+          "Ordne die Angaben und schreibe für ein Kind aus einer anderen Klasse.",
+          "Prüfe, ob jede Sachangabe aus einer Quelle stammt und ob dein Text die wichtigsten Fragen beantwortet."
+        ]
+      },
+      {
+        "kind": "writing",
+        "prompt": "Verwandle eine sachliche Notiz in eine kreative Einladung.",
+        "context": "„Freitag, 15 Uhr, Schulhof. Wir tauschen Kinderbücher.“",
+        "hint": "Du kannst mit einer Frage oder einem kurzen Bild beginnen.",
+        "explanation": "Eine Einladung darf Neugier wecken. Sie braucht auch die verlässlichen Angaben aus der Notiz.",
+        "steps": [
+          "Überlege, wen du einladen willst und welches Sprachmittel passt.",
+          "Schreibe die Einladung mit einem erfundenen Einstieg.",
+          "Prüfe, ob Ort, Zeit und Anlass stimmen und zur Einladung passen."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D4.06",
+    "area": "Verfassen von Texten",
+    "title": "Texte nach Kriterien prüfen und verbessern",
+    "goals": [
+      "A4.07"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welche Fassung erklärt jüngeren Kindern den ersten Schritt genauer?",
+        "context": "Es geht um das Bauen eines Windrads aus einem quadratischen Blatt.",
+        "hint": "Die Kinder brauchen einen sichtbaren Anfang und die Richtung der Falte.",
+        "explanation": "Die genaue Fassung nennt das Material und beschreibt, welche Ecken zusammenkommen.",
+        "options": [
+          "Falte es richtig.",
+          "Mach einfach das Gleiche wie immer.",
+          "Lege das quadratische Blatt vor dich und falte eine Ecke zur gegenüberliegenden Ecke."
+        ],
+        "answer": "Lege das quadratische Blatt vor dich und falte eine Ecke zur gegenüberliegenden Ecke."
+      },
+      {
+        "kind": "writing",
+        "prompt": "Überarbeite eine Ankündigung und begründe deine Änderungen.",
+        "context": "„Wir treffen uns dann beim Eingang, die Ausstelung hat Vogelstimmen und Fotos von Vögeln. Das dauert.“\nZusatzinfo: Freitag um 10 Uhr, Haupteingang, 45 Minuten.",
+        "hint": "Prüfe zuerst fehlende Angaben, dann Satzgrenzen und Schreibweisen.",
+        "explanation": "„Vogelstimmen und Fotos von Vögeln“ nennt anschauliche Einzelheiten. Genaue Treffpunkt- und Zeitangaben helfen beim Planen.",
+        "steps": [
+          "Markiere die anschauliche Stelle und benenne, was gut gelingt.",
+          "Ergänze die Informationen und prüfe „Ausstellung“ mit einer Nachschlagehilfe.",
+          "Vergleiche beide Fassungen. Übernimm ein Merkmal der gelungenen Stelle in eine weitere Ankündigung."
+        ]
+      },
+      {
+        "kind": "work",
+        "prompt": "Prüfe einen eigenen Text in zwei Durchgängen.",
+        "context": "Wähle eine Nachricht oder einen Sachtext aus deinem Heft oder am Bildschirm.",
+        "hint": "Lies beim ersten Mal aus Sicht der Zielgruppe. Prüfe danach einzelne Sätze und Wörter.",
+        "explanation": "Verschiedene Durchgänge helfen, Inhalt und Schreibweisen gründlich zu prüfen.",
+        "steps": [
+          "Markiere eine gelungene Textstelle und eine Stelle, die noch unklar ist.",
+          "Überarbeite die unklare Stelle. Nutze bei Unsicherheit ein Wörterbuch oder die Korrekturhilfe.",
+          "Lies beide Fassungen vor und nenne das Merkmal, das du beim nächsten Text wieder nutzen willst."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D4.07",
+    "area": "Rechtschreiben und Sprachbetrachtung",
+    "title": "Schreibweisen aus bekannten Formen ableiten",
+    "goals": [
+      "A4.08"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welche bekannte Wortform erklärt das g in „Weg“?",
+        "hint": "Suche eine Form, in der du das g deutlich hörst.",
+        "explanation": "In „Wege“ hörst du das g zwischen den Selbstlauten.",
+        "options": [
+          "Wege",
+          "weggehen",
+          "Wetter"
+        ],
+        "answer": "Wege"
+      },
+      {
+        "kind": "writing",
+        "prompt": "Arbeite mit zusammengesetzten und verwandten Wörtern.",
+        "context": "Weg, Wege, Waldweg, Waldwege, Fußweg",
+        "hint": "Trenne bei zusammengesetzten Wörtern den ersten Teil von „Weg“. Nutze die Mehrzahl.",
+        "explanation": "Bei „Wege“ bleibt das g hörbar. Es wird auch in „Weg“, „Waldweg“ und „Fußweg“ geschrieben.",
+        "steps": [
+          "Schreibe die Wörter und zerlege die Zusammensetzungen.",
+          "Bilde die Mehrzahl von „Fußweg“ und beschreibe die Schreibstrategie.",
+          "Schreibe drei Wörter aus dem Kopf und markiere in jedem das g."
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Welche Form kommt von „laufen“?",
+        "context": "„Heute … Anni zur Schule.“",
+        "hint": "In einer verwandten Form kann aus au ein äu werden.",
+        "explanation": "„läuft“ gehört zu „laufen“ und wird mit äu geschrieben.",
+        "options": [
+          "leuft",
+          "läuft",
+          "laufst"
+        ],
+        "answer": "läuft"
+      }
+    ]
+  },
+  {
+    "id": "D4.08",
+    "area": "Rechtschreiben und Sprachbetrachtung",
+    "title": "Rechtschreibstrategien erklären und prüfen",
+    "goals": [],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welche Strategie zeigt, warum „kräftig“ ein ä hat?",
+        "hint": "Suche die verwandte Grundform.",
+        "explanation": "„kräftig“ kommt von „Kraft“. Das a in Kraft hilft beim Ableiten des ä.",
+        "options": [
+          "Nach Silbenzahl schreiben.",
+          "Den Endbuchstaben verlängern.",
+          "Ableiten von „Kraft“."
+        ],
+        "answer": "Ableiten von „Kraft“."
+      },
+      {
+        "kind": "work",
+        "prompt": "Wähle für jedes Wort eine passende Hilfe.",
+        "context": "kräftig, Laub, Fahrrad, Maschine",
+        "hint": "Versuche ableiten, verlängern, zerlegen oder nachschlagen.",
+        "explanation": "Kraft hilft bei kräftig, „des Laubes“ bei Laub, Fahr + Rad bei Fahrrad. Maschine ist ein Merkwort mit langem i in der Schreibung „i“.",
+        "steps": [
+          "Ordne jedem Wort eine Strategie zu und sage, welche Stelle sie klärt.",
+          "Schlage „Maschine“ im Wörterbuch oder einem digitalen Wörterbuch nach.",
+          "Schreibe alle vier Wörter aus dem Kopf und begründe jede schwierige Stelle."
+        ]
+      },
+      {
+        "kind": "writing",
+        "prompt": "Prüfe einen Korrekturvorschlag mit einer zweiten Hilfe.",
+        "context": "„Die Katze rast auf den weichen Tepich.“ Eine Korrekturhilfe schlägt „Teppich“ vor.",
+        "hint": "Sag das Wort. Achte auf das kurze e und schlage den vorgeschlagenen Eintrag nach.",
+        "explanation": "„Teppich“ wird mit pp geschrieben. Das kurze betonte e und das Wörterbuch helfen bei der Prüfung.",
+        "steps": [
+          "Schreibe den Satz in der verbesserten Form.",
+          "Vergleiche „Teppich“ mit dem Wörterbucheintrag.",
+          "Begründe in einem weiteren Satz, warum du den Vorschlag übernommen hast."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D4.09",
+    "area": "Rechtschreiben und Sprachbetrachtung",
+    "title": "Zusammensetzungen und genaue Bedeutungen nutzen",
+    "goals": [],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welches Wort passt am besten?",
+        "context": "Die Kinder bewegen sich auf Zehenspitzen durch den Gang, damit niemand sie hört.",
+        "hint": "Das Verb soll die leise Bewegung zeigen.",
+        "explanation": "„schleichen“ bedeutet hier, sich leise und vorsichtig zu bewegen.",
+        "options": [
+          "schleichen",
+          "spazieren",
+          "stampfen"
+        ],
+        "answer": "schleichen"
+      },
+      {
+        "kind": "choice",
+        "prompt": "Welches Wort bezeichnet einen Becher für Zahnputzsachen?",
+        "hint": "Das letzte Wort sagt, um welchen Gegenstand es geht.",
+        "explanation": "Ein Zahnputzbecher ist ein Becher, den man beim Zähneputzen benutzt.",
+        "options": [
+          "Becherzahn",
+          "Zahnputzbecher",
+          "Zahnbürste"
+        ],
+        "answer": "Zahnputzbecher"
+      },
+      {
+        "kind": "writing",
+        "prompt": "Bilde Zusammensetzungen und wähle genaue Verben.",
+        "context": "Schule, Garten, Klasse, Tür; flüstern, murmeln, rufen",
+        "hint": "Eine „Schultür“ ist eine Tür an einer Schule. „Murmeln“ kann leises, undeutliches Sprechen meinen.",
+        "explanation": "Die Zusammensetzung benennt den Gegenstand genauer. Ein treffendes Verb lässt die Stimme hörbar werden.",
+        "steps": [
+          "Bilde drei Wörter mit „Tür“ am Ende und erkläre, wozu jede Tür gehört.",
+          "Schreibe zwei Sätze mit unterschiedlichen Sprechverben.",
+          "Begründe, welches Verb zu einem leise weitergegebenen Geheimnis passt."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D4.10",
+    "area": "Rechtschreiben und Sprachbetrachtung",
+    "title": "Zeitformen, direkte Rede und Satzglieder",
+    "goals": [
+      "A4.09"
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Welches Satzglied beantwortet die Frage „Wem gibt Mira das Buch?“",
+        "context": "Gestern gab Mira ihrem Bruder das Buch.",
+        "hint": "Frage im Satz nach „wem“.",
+        "explanation": "„ihrem Bruder“ ist das Dativobjekt. Es antwortet auf „wem?“",
+        "options": [
+          "Gestern",
+          "das Buch",
+          "ihrem Bruder"
+        ],
+        "answer": "ihrem Bruder"
+      },
+      {
+        "kind": "choice",
+        "prompt": "Welcher Satz steht im Perfekt?",
+        "hint": "Suche eine Form mit „hat“ oder „ist“ und einem weiteren Verbteil.",
+        "explanation": "„hat gelesen“ ist die Perfektform des Verbs „lesen“.",
+        "options": [
+          "Lea hat gelesen.",
+          "Lea liest.",
+          "Lea las."
+        ],
+        "answer": "Lea hat gelesen."
+      },
+      {
+        "kind": "writing",
+        "prompt": "Schreibe direkte Rede und untersuche Satzglieder.",
+        "context": "Mira gab ihrem Bruder ein Buch. Sie sagte, dass er darin lesen dürfe.",
+        "hint": "Beginne die Rede mit „Mira sagte:“ und verwende Anführungszeichen. Danach kannst du mit „Wer?“, „Was?“ und „Wem?“ fragen.",
+        "explanation": "Eine mögliche Fassung lautet: Mira sagte: „Du darfst darin lesen.“ In „Mira gab ihrem Bruder ein Buch“ ist „Mira“ das Subjekt, „gab“ das Prädikat, „ihrem Bruder“ das Dativobjekt und „ein Buch“ das Akkusativobjekt.",
+        "steps": [
+          "Schreibe, was Mira wörtlich sagen könnte, mit passender Zeichensetzung.",
+          "Schreibe den ersten Satz im Präsens und im Perfekt. Unterstreiche beide Teile des Prädikats im Perfekt.",
+          "Lies die Sätze vor und prüfe Subjekt, Prädikat und beide Objekte mit den Frageproben."
+        ]
+      }
+    ]
+  }
+]

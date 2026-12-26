@@ -1,0 +1,23 @@
+{
+  "@@locale": "tr_TR",
+  "Practice_split": "Önce A’ya bir boncuk taşı. Her hamleden sonra A’daki boncukları say.",
+  "Practice_compare": "İki kâseden de birer boncuk al. Hangisinde boncuk kaldı?",
+  "Practice_regroup": "Bir grup oluştur. Kalan boncuklar bir gruba daha yeter mi?",
+  "Practice_dots": "Önce küçük bir gruba bak. Sonra diğer noktaları buna ekle.",
+  "Practice_sounds": "Kelimeyi yavaşça söyle. Aradığın sesi dinle.",
+  "Practice_syllables": "Kelimeyi yavaşça söyle ve her hecede el çırp.",
+  "Practice_wordFamilies": "Kelimeleri sırayla söyle. Hangi bölüm aynı duyuluyor?",
+  "Practice_listening": "Tekrar dinle. Kartlara da bakabilirsin.",
+  "Practice_spelling": "Kelimeyi yavaşça oku. Harfleri tek tek kontrol et.",
+  "Practice_table": "Her satırda on sayı var. Önce satıra, sonra sütuna bak.",
+  "Practice_line": "Sayının solundaki ve sağındaki onlukları bul. Sonra küçük adımlarla ilerle.",
+  "Practice_neighbors": "Sayının hemen altındaki ve üstündeki onlukları bul.",
+  "Practice_house": "Evdeki iki sayının toplamı çatıdaki sayıdır.",
+  "Practice_strategies": "Sayılara bak. İstersen malzemeyi de gösterebilirsin.",
+  "Practice_stories": "Neyi biliyorsun? Sayıları bul ve soruyu tekrar oku.",
+  "Practice_everyday": "Bir örnek seç. Daha önce nerede böyle bir şey gördün?",
+  "Practice_question": "Soru işareti olan cümleyi bul.",
+  "Practice_action": "Hikâyede ne değişiyor? Uygun fiili bul.",
+  "Practice_hearQuestion": "Soruyu dinle",
+  "Practice_hearStory": "Öyküyü dinle"
+}

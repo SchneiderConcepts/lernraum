@@ -1,0 +1,455 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "reviewStatus": "pending",
+  "sources": [
+    {
+      "id": "ris-annex",
+      "title": "RIS · Lehrplan der Volksschule, Anlage A",
+      "url": "https://ris.bka.gv.at/eli/bgbl/1963/134/ANL1/NOR40271469",
+      "edition": "NOR40271469 · gültig ab 01.09.2025",
+      "rights": "Amtlicher Rechtstext, § 7 UrhG",
+      "accessed": "2026-12-17"
+    },
+    {
+      "id": "ris-effective",
+      "title": "RIS · Inkrafttreten, Artikel 1 § 5",
+      "url": "https://ris.bka.gv.at/eli/bgbl/1963/134/A1P5/NOR40271468",
+      "edition": "NOR40271468",
+      "rights": "Amtlicher Rechtstext, § 7 UrhG",
+      "accessed": "2026-12-17"
+    },
+    {
+      "id": "eef-feedback",
+      "title": "Education Endowment Foundation · Feedback",
+      "url": "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/Feedback",
+      "edition": "Teaching and Learning Toolkit",
+      "rights": "Eigene Zusammenfassung mit Quellenverweis",
+      "accessed": "2026-12-17"
+    },
+    {
+      "id": "eef-strategies",
+      "title": "Education Endowment Foundation · Metacognition and self-regulation",
+      "url": "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/metacognition-and-self-regulation/",
+      "edition": "Teaching and Learning Toolkit",
+      "rights": "Eigene Zusammenfassung mit Quellenverweis",
+      "accessed": "2026-12-17"
+    },
+    {
+      "id": "wwc-math",
+      "title": "What Works Clearinghouse · Assisting Students Struggling with Mathematics",
+      "url": "https://ies.ed.gov/ncee/wwc/practiceguide/26",
+      "edition": "Praxisleitfaden 2021 · WWC 2021006",
+      "rights": "Eigene Zusammenfassung mit Quellenverweis",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "competencies": [
+    {
+      "id": "round.math.geometry",
+      "title": "Formen und geometrische Größen untersuchen",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Mathematik",
+      "section": "Ebene und Raum",
+      "source": "ris-annex"
+    },
+    {
+      "id": "round.math.measurement",
+      "title": "Größen messen und vergleichen",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Mathematik",
+      "section": "Größen",
+      "source": "ris-annex"
+    },
+    {
+      "id": "round.math.addition",
+      "title": "Addieren",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Mathematik",
+      "section": "Operationen",
+      "source": "ris-annex"
+    },
+    {
+      "id": "round.math.division",
+      "title": "Dividieren",
+      "grades": [
+        3,
+        4
+      ],
+      "subject": "Mathematik",
+      "section": "Operationen",
+      "source": "ris-annex"
+    },
+    {
+      "id": "round.math.multiplication",
+      "title": "Multiplizieren",
+      "grades": [
+        3,
+        4
+      ],
+      "subject": "Mathematik",
+      "section": "Operationen",
+      "source": "ris-annex"
+    },
+    {
+      "id": "round.math.subtraction",
+      "title": "Subtrahieren",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Mathematik",
+      "section": "Operationen",
+      "source": "ris-annex"
+    },
+    {
+      "id": "bundling",
+      "title": "Bündeln",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Mathematik",
+      "section": "Zahlen und Daten",
+      "source": "ris-annex"
+    },
+    {
+      "id": "round.math.data",
+      "title": "Daten lesen und auswerten",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Mathematik",
+      "section": "Zahlen und Daten",
+      "source": "ris-annex"
+    },
+    {
+      "id": "unbundling",
+      "title": "Entbündeln",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Mathematik",
+      "section": "Zahlen und Daten",
+      "source": "ris-annex"
+    },
+    {
+      "id": "quantity",
+      "title": "Mengen erkennen",
+      "grades": [
+        1,
+        2
+      ],
+      "subject": "Mathematik",
+      "section": "Zahlen und Daten",
+      "source": "ris-annex"
+    },
+    {
+      "id": "place-value",
+      "title": "Stellenwerte lesen",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Mathematik",
+      "section": "Zahlen und Daten",
+      "source": "ris-annex"
+    },
+    {
+      "id": "number.round-boundary",
+      "title": "Volle Zehner und Hunderter finden",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Mathematik",
+      "section": "Zahlen und Daten",
+      "source": "ris-annex"
+    },
+    {
+      "id": "number.neighbors",
+      "title": "Vorgänger und Nachfolger finden",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Mathematik",
+      "section": "Zahlen und Daten",
+      "source": "ris-annex"
+    },
+    {
+      "id": "number.compare",
+      "title": "Zahlen vergleichen",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Mathematik",
+      "section": "Zahlen und Daten",
+      "source": "ris-annex"
+    },
+    {
+      "id": "decomposition",
+      "title": "Zahlen zerlegen",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Mathematik",
+      "section": "Zahlen und Daten",
+      "source": "ris-annex"
+    },
+    {
+      "id": "number.sequence",
+      "title": "Zahlenfolgen fortsetzen",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Mathematik",
+      "section": "Zahlen und Daten",
+      "source": "ris-annex"
+    },
+    {
+      "id": "language.sound.comparison",
+      "title": "Gesprochene Wörter mit Schriftbild vergleichen",
+      "grades": [
+        1
+      ],
+      "subject": "Deutsch",
+      "section": "(Recht-)Schreiben und Sprachbetrachtung",
+      "source": "ris-annex"
+    },
+    {
+      "id": "language.spelling.strategies",
+      "title": "Rechtschreibmuster anwenden",
+      "grades": [
+        3,
+        4
+      ],
+      "subject": "Deutsch",
+      "section": "(Recht-)Schreiben und Sprachbetrachtung",
+      "source": "ris-annex"
+    },
+    {
+      "id": "language.sentence.formation",
+      "title": "Sätze und Satzzeichen untersuchen",
+      "grades": [
+        2,
+        3
+      ],
+      "subject": "Deutsch",
+      "section": "(Recht-)Schreiben und Sprachbetrachtung",
+      "source": "ris-annex"
+    },
+    {
+      "id": "language.grammar.word_classes",
+      "title": "Tätigkeitswörter im Satz erkennen",
+      "grades": [
+        3,
+        4
+      ],
+      "subject": "Deutsch",
+      "section": "(Recht-)Schreiben und Sprachbetrachtung",
+      "source": "ris-annex"
+    },
+    {
+      "id": "language.word.formation",
+      "title": "Wörter aus Bausteinen zusammensetzen",
+      "grades": [
+        1,
+        2
+      ],
+      "subject": "Deutsch",
+      "section": "(Recht-)Schreiben und Sprachbetrachtung",
+      "source": "ris-annex"
+    },
+    {
+      "id": "language.syllable.segmentation",
+      "title": "Wörter in Silben zerlegen",
+      "grades": [
+        1,
+        2
+      ],
+      "subject": "Deutsch",
+      "section": "(Recht-)Schreiben und Sprachbetrachtung",
+      "source": "ris-annex"
+    },
+    {
+      "id": "language.listening.comprehension",
+      "title": "Vorgelesenen Text mit Schriftbild verstehen",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Deutsch",
+      "section": "(Zu-)Hören und Sprechen, Lesen",
+      "source": "ris-annex"
+    },
+    {
+      "id": "round.reading.inference",
+      "title": "Aus dem Text etwas erschließen",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Deutsch",
+      "section": "Lesen",
+      "source": "ris-annex"
+    },
+    {
+      "id": "round.reading.sequence",
+      "title": "Eine Abfolge aus dem Text erkennen",
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "subject": "Deutsch",
+      "section": "Lesen",
+      "source": "ris-annex"
+    },
+    {
+      "id": "round.reading.detail",
+      "title": "Eine Information im Text finden",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Deutsch",
+      "section": "Lesen",
+      "source": "ris-annex"
+    },
+    {
+      "id": "round.reading.purpose",
+      "title": "Einen Zweck oder eine Absicht im Text erkennen",
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "subject": "Deutsch",
+      "section": "Lesen",
+      "source": "ris-annex"
+    },
+    {
+      "id": "language.grapheme.recognition",
+      "title": "Schriftliche Buchstabenbausteine erkennen",
+      "grades": [
+        1
+      ],
+      "subject": "Deutsch",
+      "section": "Lesen",
+      "source": "ris-annex"
+    },
+    {
+      "id": "language.vocabulary.comprehension",
+      "title": "Wortbedeutungen zuordnen",
+      "grades": [
+        2,
+        3
+      ],
+      "subject": "Deutsch",
+      "section": "Lesen",
+      "source": "ris-annex"
+    },
+    {
+      "id": "language.reading.comprehension",
+      "title": "Zusammenhänge in kurzen Texten erfassen",
+      "grades": [
+        3,
+        4
+      ],
+      "subject": "Deutsch",
+      "section": "Lesen",
+      "source": "ris-annex"
+    },
+    {
+      "id": "language.instruction.sequencing",
+      "title": "Schritte eines Arbeitsauftrags ordnen",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Deutsch",
+      "section": "Lesen und Sprachhandeln",
+      "source": "ris-annex"
+    },
+    {
+      "id": "language.story.sequencing",
+      "title": "Handlungsschritte einer Geschichte ordnen",
+      "grades": [
+        3,
+        4
+      ],
+      "subject": "Deutsch",
+      "section": "Verfassen von Texten",
+      "source": "ris-annex"
+    }
+  ],
+  "articles": [
+    {
+      "id": "feedback",
+      "title": "Rückmeldungen zu Aufgaben",
+      "body": "In Untersuchungen zu schulischem Feedback sind konkrete Rückmeldungen zum Bearbeiten einer Aufgabe hilfreich. Die Ergebnisse variieren je nach Form, Kontext und Umsetzung. Lernraum zeigt, welcher Schritt gelang oder wo eine Aufgabe weiterbearbeitet werden kann. Die Wirksamkeit dieser Umsetzung ist offen.",
+      "source": "eef-feedback"
+    },
+    {
+      "id": "strategies",
+      "title": "Über Lösungswege nachdenken",
+      "body": "Die Forschung zum selbstregulierten Lernen untersucht Strategien zum Planen, Überprüfen und Reflektieren. Ansätze in der Schule verbinden solche Strategien mit konkreten fachlichen Aufgaben und angeleiteter Übung. Ein beobachteter Lösungsweg in Lernraum beschreibt eine einzelne Lernsituation.",
+      "source": "eef-strategies"
+    },
+    {
+      "id": "math",
+      "title": "Mathematische Darstellungen",
+      "body": "Ein US-Praxisleitfaden für schulische Mathematikförderung beschreibt systematische Anleitung und den Einsatz konkreter Darstellungen sowie von Zahlenstrahlen. Diese Darstellungen veranschaulichen mathematische Beziehungen, etwa die Lage von Zahlen zueinander. Lernraum nutzt ausgewählte Darstellungen in der Zahlenwerkstatt. Die Übertragbarkeit der Forschung auf Lernraum ist offen.",
+      "source": "wwc-math"
+    }
+  ]
+}

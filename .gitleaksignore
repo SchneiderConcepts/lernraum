@@ -1,0 +1,2 @@
+# Debian dependency polkit-1-auth-agent in the original Recommends field.
+88a1711a654c885c2b5ef35660277303ed13ea07:tools/package-linux.sh:generic-api-key:98

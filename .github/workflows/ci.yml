@@ -1,0 +1,210 @@
+name: Native MVP
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 5 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-mvp-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: dart format --output=none --set-exit-if-changed lib test
+      - name: Validate source size and platform scope
+        run: |
+          test ! -d web
+          find lib test -name '*.dart' ! -path 'lib/model/messages_de_at.g.dart' ! -path 'lib/model/messages_tr_tr.g.dart' -exec awk 'FNR > 1000 { print FILENAME; bad = 1; nextfile } END { exit bad }' {} +
+      - run: python3 tool/check_native_boundaries.py
+      - run: python3 tool/check_learning_release.py
+      - run: python3 tool/generate_messages.py --check
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test --coverage
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: lernraum-flutter-coverage
+          path: coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 30
+
+  build:
+    if: github.event_name != 'schedule'
+    name: Build ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: linux
+            runner: ubuntu-24.04
+          - target: android
+            runner: ubuntu-24.04
+          - target: windows
+            runner: windows-2025
+          - target: macos
+            runner: macos-15
+          - target: ios
+            runner: macos-15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: matrix.target == 'android'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+      - name: Linux toolchain
+        if: matrix.target == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang cmake ninja-build pkg-config libgtk-3-dev binutils dpkg-dev xvfb xauth dbus-daemon at-spi2-core python3-gi gir1.2-atspi-2.0 libgl1-mesa-dri
+      - run: flutter pub get --enforce-lockfile
+      - name: Linux package
+        if: matrix.target == 'linux'
+        run: |
+          flutter build linux --release
+          bash tools/package-linux.sh
+      - name: Linux accessibility tree and actions
+        if: matrix.target == 'linux'
+        env:
+          GDK_BACKEND: x11
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: xvfb-run -a /usr/bin/python3 tool/linux_atspi_smoke.py
+      - name: Android sideload APK
+        if: matrix.target == 'android'
+        run: |
+          flutter build apk --release
+          mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-release.apk dist/lernraum-android-testing.apk
+      - name: Windows installer
+        if: matrix.target == 'windows'
+        shell: pwsh
+        run: |
+          flutter build windows --release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $compiler)) {
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          $version = ((Select-String '^version:' pubspec.yaml).Line -replace '^version:\s*','').Split('+')[0]
+          New-Item -ItemType Directory -Force dist | Out-Null
+          & $compiler "/DAppVersion=$version" tools/lernraum.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: macOS disk image
+        if: matrix.target == 'macos'
+        run: |
+          flutter build macos --release
+          mkdir -p dist "${RUNNER_TEMP}/lernraum-dmg"
+          ditto build/macos/Build/Products/Release/lernraum.app "${RUNNER_TEMP}/lernraum-dmg/Lernraum.app"
+          ln -s /Applications "${RUNNER_TEMP}/lernraum-dmg/Programme"
+          hdiutil create -volname Lernraum -srcfolder "${RUNNER_TEMP}/lernraum-dmg" -format UDZO dist/lernraum-macos.dmg
+      - name: iOS device and simulator builds
+        if: matrix.target == 'ios'
+        run: |
+          mkdir -p dist
+          flutter build ios --release --no-codesign
+          ditto -c -k --sequesterRsrc --keepParent build/ios/iphoneos/Runner.app dist/lernraum-ios-device-unsigned.zip
+          flutter build ios --simulator --debug
+          ditto -c -k --sequesterRsrc --keepParent build/ios/iphonesimulator/Runner.app dist/lernraum-ios-simulator.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: lernraum-${{ matrix.target }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  dependencies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - name: Generate the Dart and Flutter SBOM
+        run: |
+          dart pub deps --json > "${RUNNER_TEMP}/pub-deps.json"
+          flutter --version --machine > "${RUNNER_TEMP}/flutter-version.json"
+          python3 tool/pub_sbom.py "${RUNNER_TEMP}/pub-deps.json" "${RUNNER_TEMP}/flutter-version.json" > "${RUNNER_TEMP}/lernraum-dart.cdx.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: lernraum-dart-sbom
+          path: ${{ runner.temp }}/lernraum-dart.cdx.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Scan the Dart dependency lockfile
+        if: always()
+        run: |
+          curl -fsSL --retry 3 https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64 -o "${RUNNER_TEMP}/osv-scanner"
+          echo "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8  ${RUNNER_TEMP}/osv-scanner" | sha256sum --check
+          chmod +x "${RUNNER_TEMP}/osv-scanner"
+          "${RUNNER_TEMP}/osv-scanner" scan source --lockfile=pubspec.lock
+      - name: Scan tracked source for secrets
+        if: always()
+        run: |
+          file="${RUNNER_TEMP}/gitleaks_8.30.1_linux_x64.tar.gz"
+          curl -fsSL --retry 3 https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o "$file"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $file" | sha256sum --check
+          tar -xzf "$file" -C "${RUNNER_TEMP}" gitleaks
+          "${RUNNER_TEMP}/gitleaks" git --redact --no-banner .
+
+  curriculum:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Test and validate the reviewed baseline
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          python3 -m unittest discover -s tool -p 'test_*.py'
+          if [[ -n "$BASE_SHA" ]] && git show "$BASE_SHA:tool/curriculum_baseline.json" > "${RUNNER_TEMP}/base-curriculum.json" 2>/dev/null; then
+            python3 tool/check_curriculum.py --validate-only --previous-baseline "${RUNNER_TEMP}/base-curriculum.json"
+          else
+            python3 tool/check_curriculum.py --validate-only
+          fi
+      - name: Compare current Austrian curriculum sources
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: |
+          python3 tool/check_curriculum.py --output "${RUNNER_TEMP}/curriculum-status.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        with:
+          name: curriculum-status
+          path: ${{ runner.temp }}/curriculum-status.json
+          if-no-files-found: error
+          retention-days: 30

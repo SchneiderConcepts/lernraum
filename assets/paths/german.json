@@ -1,0 +1,427 @@
+{
+  "D1.01": {
+    "routes": [
+      ["Erst hören", "Spielt zu zweit. Ein Kind sagt: „Ich mag Schnee.“ Das andere hört zu.", "Was passt als Antwort?", "Was machst du gern im Schnee?", "Wie schmeckt deine Suppe?", "Die Frage bleibt beim Schnee. So zeigst du, dass du zugehört hast."],
+      ["Um etwas bitten", "Du brauchst die Schere. Ein anderes Kind schneidet noch. Sag, was du brauchst.", "Welche Bitte passt?", "Gibst du mir die Schere, wenn du fertig bist?", "Leg die Schere sofort hin!", "Die Bitte sagt klar, was du brauchst, und lässt dem Kind Zeit."],
+      ["Ein Wort aufgreifen", "Hör zu. „Mein Hund schläft.“", "Von wem wird erzählt?", "Von einem Hund", "Von einer Katze", "Das Wort „Hund“ verrät, um wen es geht."],
+      ["Eine Bitte erkennen", "Du möchtest einen Stift ausborgen.", "Wie kannst du freundlich fragen?", "Darf ich bitte den Stift haben?", "Der Stift ist blau.", "Mit „Darf ich bitte …“ sagst du, was du brauchst, und lässt eine Antwort zu."]
+    ],
+    "transfer": ["Ein Kind erzählt, dass es eine Raupe gefunden hat. Was könntest du fragen?", "Wo hast du die Raupe gefunden?", "Warum ist deine Jacke so warm?", "Mit der Frage nach dem Fundort kann das Kind weitererzählen."],
+    "reflect": "Erzähl von einem erfundenen Fund. Hört euch zu und stellt je eine passende Frage.",
+    "reason": ["Woran merkst du, dass eine Frage zum Gespräch passt?", "Sie fragt nach dem, was das Kind erzählt hat.", "Sie beginnt mit einem kurzen Wort.", "Eine passende Frage greift etwas auf, das du gerade gehört hast."]
+  },
+  "D1.02": {
+    "routes": [
+      ["Ohne Worte zeigen", "Stell dir vor, du siehst ein Kind durch ein Fenster. Grüße es mit der Hand.", "Welche Bewegung passt?", "Winken", "Mit den Schultern zucken", "Ein Winken ist ein Gruß, den man auch ohne Ton versteht."],
+      ["Die Stimme anpassen", "Sage „Komm zu mir“ einmal nah und einmal über eine große Wiese.", "Wie sprichst du auf der Wiese?", "Laut und deutlich", "Ganz leise", "Über eine größere Entfernung muss deine Stimme gut zu hören sein."],
+      ["Mit den Händen grüßen", "Ein Freund steht weit weg und sieht zu dir.", "Wie grüßt du ihn ohne Worte?", "Ich winke.", "Ich flüstere.", "Die Bewegung deiner Hand kann er von Weitem sehen."],
+      ["Eine leise Stimme wählen", "Ein Baby schläft. Du möchtest daneben etwas sagen.", "Wie kannst du das Baby weiterschlafen lassen?", "Leise sprechen", "Laut rufen", "Eine leise Stimme ist in der Nähe gut zu hören und stört weniger."]
+    ],
+    "transfer": ["Beim Puppenspiel soll man sehen, dass deine Puppe sich freut. Welche Bewegung passt?", "Sie hüpft vor Freude.", "Sie dreht sich weg und lässt den Kopf hängen.", "Das Hüpfen zeigt dem Publikum, wie die Puppe sich fühlt."],
+    "reflect": "Spiel mit Gesicht und Händen vor, dass dich etwas überrascht. Lass es erraten.",
+    "reason": ["Woran erkennst du eine passende Bewegung?", "Sie zeigt, wie die Puppe sich fühlt.", "Sie zeigt, wie die Puppe aussieht.", "Bewegungen können Freude, Angst oder Wut zeigen, auch wenn die Puppe nichts sagt."],
+    "variants": [
+      {"tasks": [0], "transfer": ["Ein Kind liest neben dir. Du brauchst Hilfe. Wie bittest du darum, ohne das Kind beim Lesen zu stören?", "Ich frage mit leiser Stimme.", "Ich rufe durch das Zimmer.", "Mit leiser Stimme erreichst du die Person in deiner Nähe."], "reason": ["Was beachtest du beim Sprechen?", "Wer mich hören soll und wer gerade Ruhe braucht.", "Nur die Länge des Satzes.", "Die Lautstärke richtet sich auch nach der Umgebung."], "reflect": "Sprich die Bitte für eine Person neben dir und dann für eine Person weit weg."}
+    ]
+  },
+  "D1.03": {
+    "routes": [
+      ["Laute zusammenschieben", "Sprich F – i – sch. Zieh die Laute zusammen. „sch“ bleibt dabei zusammen.", "Welches Wort entsteht?", "Fisch", "frisch", "In „Fisch“ hörst du kein r. Die drei Buchstaben sch stehen hier für einen Laut."],
+      ["Beim Lesen handeln", "Lies erst „rot“, dann die Wortgruppe „ein roter Stift“.", "Welche Farbe soll der Stift haben?", "Rot", "Grün", "Das Wort „roter“ sagt dir, welche Farbe der Stift hat."],
+      ["Zwei Laute verbinden", "Sprich ein langes M und gehe direkt in ein A über.", "Was hörst du zusammen?", "Ma", "Am", "Du beginnst mit M. Das A schließt sich an."],
+      ["Ein Tun erkennen", "Lies oder hör das Wort „steh“.", "Was tust du bei „Steh auf“?", "Ich stehe auf.", "Ich setze mich hin.", "Das Wort „steh“ sagt dir, welche Bewegung gemeint ist."]
+    ],
+    "transfer": ["Lies und tu so, als würdest du es machen: „Heb den Hut.“ Was hebst du?", "Den Hut", "Das Heft", "Lies h und u in „Hut“ langsam zusammen. Dieses Wort nennt den Gegenstand."],
+    "reflect": "Lies „Leg den Stift hin.“ Lies dann „Heb den Stift.“ Zeig beide Aufträge.",
+    "reason": ["Was hilft dir beim Lesen dieses Auftrags?", "Ich lese das Wort für den Gegenstand genau.", "Ich mache bei „Heb“ Schluss.", "Das Tunwort nennt die Handlung. Das Wort „Hut“ nennt den Gegenstand, den du heben sollst."],
+    "variants": [
+      {"tasks": [0], "transfer": ["Sprich die Laute L – u – p – e direkt hintereinander. Welches Wort entsteht?", "Lupe", "Lippe", "Zieh L und u zu „Lu“ zusammen. Hänge „pe“ an."], "reason": ["Was hörst du nach dem L?", "Ein u", "Ein i", "In „Lupe“ hörst du zuerst „Lu“. „Lippe“ beginnt mit „Li“."], "reflect": "Finde ein anderes Wort, das mit „Lu“ beginnt."}
+    ]
+  },
+  "D1.04": {
+    "routes": [
+      ["Anfang und Ende", "Hör oder lies: Nuri pustet Seifenblasen. Eine fliegt auf seine Hand. Dort platzt sie.", "Was passiert ganz am Ende?", "Die Blase platzt.", "Nuri pustet.", "Das Pusten ist der Anfang. Am Ende ist die Blase auf der Hand und platzt."],
+      ["Eine Geschichte aussuchen", "Ein Buch heißt „Ein Tag am Meer“. Eine Hörgeschichte heißt „Der Drache im Turm“.", "Was wählst du, wenn du etwas über einen Drachen hören willst?", "„Der Drache im Turm“", "„Ein Tag am Meer“", "Der Titel der Hörgeschichte nennt den Drachen."],
+      ["Was kommt zuerst?", "Ali öffnet die Schachtel. Dann nimmt er einen Stift heraus.", "Was tut Ali zuerst?", "Er öffnet die Schachtel.", "Er nimmt den Stift heraus.", "Das Wort „dann“ hilft dir. Es zeigt, was danach geschieht."],
+      ["Ein Wort im Titel finden", "Du suchst ein Buch über Katzen.", "Welcher Titel gibt dir einen passenden Hinweis?", "Die kleine Katze", "Das große Schiff", "Das Wort „Katze“ im Titel passt zu deinem Thema."]
+    ],
+    "transfer": ["Sina legt einen bunten Drachen ins Gras. Der Wind hebt ihn hoch. Später holt sie ihn wieder herunter. Was passiert direkt nach dem Hinlegen?", "Der Drachen steigt auf.", "Sina holt ihn herunter.", "Zuerst liegt er im Gras. Dann hebt ihn der Wind. Erst danach holt Sina ihn herunter."],
+    "reflect": "Wähle eine kurze Geschichte. Zeichne zwei Bilder dazu und erzähle, welches zuerst kommt.",
+    "reason": ["Wie findest du heraus, was als Nächstes passiert?", "Ich lese nach der ersten Handlung weiter.", "Ich suche nur den letzten Satz.", "Die Reihenfolge der Sätze hilft dir, Anfang, Mitte und Ende auseinanderzuhalten."]
+  },
+  "D1.05": {
+    "routes": [
+      ["Erst sagen, dann zeichnen", "Sage: „Ich rolle eine Kugel aus Knete.“ Stell dir vor, wie deine Hand die Kugel rollt.", "Welches Bild zeigt deinen Satz?", "Eine Hand rollt eine Kugel.", "Eine Hand schneidet Papier.", "Dein Bild zeigt, was du in deinem Satz tust."],
+      ["Einen Satz beginnen", "Ergänze laut: „Am Fenster sehe ich …“ Dort sitzt ein Vogel.", "Welche Ergänzung passt?", "einen Vogel.", "unter den Tisch.", "Du sagst, was du am Fenster siehst. Dann ist der Satz fertig."],
+      ["Ein Bild beschreiben", "Stell dir eine Katze auf einem Sessel vor.", "Welcher Satz beschreibt das Bild?", "Die Katze sitzt auf dem Sessel.", "Die Katze liegt unter dem Tisch.", "Vergleiche das Tier und seinen Platz mit dem Satz."],
+      ["Wer tut etwas?", "Ein Kind hüpft. Beginne mit „Das Kind“.", "Wie kannst du den Satz beenden?", "hüpft.", "ein Ball.", "„Hüpft“ sagt, was das Kind tut."]
+    ],
+    "transfer": ["Auf einem Bild baut ein Kind einen Turm aus Bechern. Welcher Satz passt?", "Das Kind stapelt Becher.", "Das Kind wäscht einen Becher.", "„Stapelt“ sagt, dass es Becher übereinanderstellt."],
+    "reflect": "Denk dir eine Szene am Spielplatz aus. Sag sie laut und zeichne oder schreibe sie.",
+    "reason": ["Was muss ein passender Bildsatz zeigen?", "Was das Kind auf dem Bild tut.", "Was das Kind später tun könnte.", "Der Satz beschreibt den Moment, den du auf dem Bild siehst."]
+  },
+  "D1.06": {
+    "routes": [
+      ["Nach dem Ort fragen", "Hör: „Dort habe ich den Schlüssel gefunden.“ Du weißt nicht, wo „dort“ ist.", "Was fragst du?", "Wo war der Schlüssel?", "Wie schwer ist der Schlüssel?", "Mit „Wo?“ fragst du nach der Stelle, die in der Erzählung fehlt."],
+      ["Etwas genauer sagen", "Du erzählst: „Ich zog es an und ging hinaus.“ Dein Gegenüber fragt, was du angezogen hast.", "Wie ergänzt du den Satz klar?", "Ich zog meine Jacke an.", "Ich zog es eben an.", "Mit „meine Jacke“ wissen die Zuhörenden, was gemeint ist."],
+      ["Wo oder wann?", "Ein Kind hat etwas versteckt. Du suchst den Platz.", "Welches Fragewort hilft?", "Wo?", "Wann?", "Mit „wo“ fragst du nach einem Ort. Mit „wann“ fragst du nach der Zeit."],
+      ["Ein Ding benennen", "Du hörst „Ich habe etwas gemalt.“ Frage nach dem Bild.", "Welche Antwort gibt dir mehr Information?", "Ich habe eine Sonne gemalt.", "Ich habe etwas gemalt.", "Mit dem Wort „Sonne“ kannst du dir das Bild vorstellen."]
+    ],
+    "transfer": ["Beim Zuhören hörst du: „Ich stellte den Topf hin. Später war er weg.“ Du möchtest beim Suchen helfen. Was fragst du zuerst?", "Wo hast du den Topf hingestellt?", "Welche Farbe hat die Wand?", "Damit erfährst du den letzten Ort des Topfs."],
+    "reflect": "Denk dir einen Satz mit „dort“ aus. Lass jemanden fragen und erzähle den Satz mit dem genauen Ort.",
+    "reason": ["Welche Art von Frage hilft beim Suchen?", "Eine Frage nach dem letzten Platz des Dings.", "Eine Frage nach einem Ding in der Nähe.", "Wenn der letzte Platz bekannt ist, kannst du dort zuerst nachsehen."]
+  },
+  "D1.07": {
+    "routes": [
+      ["Silben klatschen", "Sprich To-ma-te und klatsche bei jedem Teil einmal.", "Wie oft klatschst du?", "Dreimal", "Zweimal", "To, ma und te sind drei Sprechsilben."],
+      ["Einen Buchstaben nachfahren", "Sag „Mund“ langsam. Fahre ein großes M mit dem Finger nach.", "Welcher Buchstabe gehört zum ersten Laut?", "M", "N", "Am Anfang von „Mund“ bleiben die Lippen kurz geschlossen. Du hörst M."],
+      ["Zwei Silben hören", "Sprich „Ha-se“. Klatsche bei „Ha“ und bei „se“.", "Wie viele Silben hat „Hase“?", "Zwei", "Eine", "Jede Silbe bekommt einen Klatscher."],
+      ["Den ersten Laut hören", "Sprich „Nase“ und dehne den ersten Laut.", "Welches Wort beginnt genauso?", "Nest", "Maus", "„Nase“ und „Nest“ beginnen beide mit dem Laut N."]
+    ],
+    "transfer": ["Schreib „Oma winkt.“ ab. Was steht in der Vorlage ganz am Schluss?", "Ein Punkt", "Ein Fragezeichen", "„Oma winkt.“ ist eine Aussage und endet hier mit einem Punkt."],
+    "reflect": "Sprich „Banane“ langsam. Klatsche die Silben und schreibe den Anfangsbuchstaben.",
+    "reason": ["Warum schaust du beim Abschreiben auf das Satzende?", "Damit ich auch das Satzzeichen mit abschreibe.", "Damit ich am Ende noch einen großen Buchstaben setze.", "Zur Vorlage gehören die Wörter und das Zeichen ganz am Schluss."],
+    "variants": [
+      {"tasks": [0], "transfer": ["Sprich „Sonne“ und „Suppe“. Welches Wort beginnt mit demselben Laut?", "Sand", "Mond", "Bei allen drei Wörtern mit S hörst du den gleichen Anfang."], "reason": ["Worauf hörst du bei dieser Frage?", "Auf den ersten Laut", "Auf den letzten Laut", "Das Ende darf sich unterscheiden. Der Anfang soll gleich klingen."], "reflect": "Sammle drei Dinge, deren Namen mit demselben Laut beginnen."},
+      {"tasks": [1], "transfer": ["Klatsche die Silben von „Banane“. Wie oft klatschst du?", "Dreimal", "Zweimal", "Ba, na, ne sind drei Silben."], "reason": ["Warum klatschst du dreimal?", "Jeder gesprochene Teil bekommt einen Klatscher.", "Jeder Buchstabe bekommt einen Klatscher.", "In „Banane“ hörst du drei Silben und siehst sechs Buchstaben."], "reflect": "Vergleiche das Wort mit „Birne“."}
+    ]
+  },
+  "D1.08": {
+    "routes": [
+      ["Langsam sprechen", "Sprich „Wol-ke“. Halte nach „Wol“ kurz an und hör gut hin.", "Was hörst du am Ende von „Wol“?", "L", "K", "Das l gehört zum Ende der ersten Silbe. Mit k beginnt „ke“."],
+      ["Anschauen und abdecken", "Sieh „Ampel“ an, sprich es und decke es zu. Schreib es aus dem Kopf.", "Welche Form stimmt mit der Vorlage überein?", "Ampel", "Anpel", "Zwischen A und p steht m. Beim Vergleichen kannst du die Stelle mit dem Finger zeigen."],
+      ["Genau hinhören", "Sprich „Rose“. Hör auf das Ende.", "Wie endet „Rose“?", "Mit „se“", "Mit „ne“", "Sprich „Ro-se“ in zwei Teilen. Du hörst „se“ am Ende."],
+      ["Einen Buchstaben prüfen", "Sieh dir „Oma“ an. Decke das Wort mit der Hand ab.", "Welcher Buchstabe steht am Anfang?", "O", "A", "Decke es wieder auf. Lies von links und vergleiche den ersten Buchstaben."]
+    ],
+    "transfer": ["Du übst das Wort „Regen“. Sprich Re-gen. Welche Schreibweise passt genau?", "Regen", "Rgen", "Die erste Silbe heißt „Re“ und braucht das e nach dem R."],
+    "reflect": "Lies „Nebel“, sprich es und schreibe es ab. Decke es zu, schreibe es noch einmal und prüfe es.",
+    "reason": ["Wie prüfst du, ob beim Schreiben kein Buchstabe fehlt?", "Ich spreche jede Silbe langsam und vergleiche sie mit dem Wort.", "Ich schaue nur auf den ersten Buchstaben.", "Du prüfst mehr Stellen, wenn du das Wort Silbe für Silbe liest und ansiehst."]
+  },
+  "D1.09": {
+    "routes": [
+      ["Aus eins werden viele", "Sag „ein Vogel“. Wenn du mehrere siehst, sag „viele Vögel“.", "Welcher Buchstabe hat sich geändert?", "o wird ö.", "g wird k.", "In „Vögel“ bekommt das o zwei Punkte. Das g bleibt."],
+      ["Ein Wort wächst", "Sag „Tisch“ und dann „Tischchen“. Das Tischchen ist klein.", "Was kann beim Verkleinern dazukommen?", "chen", "tet", "Mit „chen“ kannst du hier ausdrücken, dass der Tisch klein ist."],
+      ["Eins oder viele?", "Lege zwei Stifte auf den Tisch.", "Was passt dazu?", "Zwei Stifte", "Ein Stift", "Du siehst mehr als einen. Aus „Stift“ wird hier „Stifte“."],
+      ["Ein kleines Tier", "Sag „Hund“ und „Hündchen“.", "Welches Wort lässt an einen kleinen Hund denken?", "Hündchen", "Hund", "Mit der Endung „chen“ kannst du etwas klein machen."]
+    ],
+    "transfer": ["Auf dem ersten Bild ist ein Baum. Auf dem zweiten Bild sind mehrere. Welches Wort passt zum zweiten Bild?", "Bäume", "Baums", "Bei „Bäume“ wird au zu äu. Am Ende kommt ein e dazu."],
+    "reflect": "Zeichne eine Blume und daneben viele Blumen. Sag und schreibe die zwei Formen.",
+    "reason": ["Wie prüfst du die Form für mehrere Dinge?", "Ich spreche das Wort mit „viele“ und höre auf die Änderungen.", "Ich sage „ein“ davor und ändere nur das letzte Zeichen.", "In der Mehrzahl kann sich auch in der Mitte des Wortes etwas ändern."],
+    "variants": [
+      {"tasks": [2], "transfer": ["Ein Kind zeigt dir ein kleines Haus. Welches Wort passt dazu?", "Häuschen", "Häuser", "Ein Häuschen ist ein kleines Haus."], "reason": ["Was zeigt die Endung „chen“ hier an?", "Das Haus ist klein.", "Es sind mehrere Häuser.", "„Häuser“ ist die Mehrzahl. „Häuschen“ macht hier das Haus klein."], "reflect": "Erfinde einen Satz mit einem kleinen Tier und der Endung „chen“."}
+    ]
+  },
+  "D1.10": {
+    "routes": [
+      ["Ein Satz sagt etwas", "Sprich erst „Der Zug“ und dann „Der Zug hält.“", "Welche Wörter sagen, was passiert?", "Der Zug hält.", "Der Zug", "„hält“ sagt, was der Zug tut. So ist der Gedanke vollständig."],
+      ["Ein Wort sehen und hören", "Das Wort „Clown“ beginnt geschrieben mit C. Sprich es laut: Du hörst am Anfang K.", "Wie beginnt die Schreibung von „Clown“?", "Mit C", "Mit K", "Bei diesem Wort aus dem Englischen hörst du K, schreibst aber C."],
+      ["Ein Satz mit einem Tun", "Hör „Mira lacht.“", "Was tut Mira?", "Sie lacht.", "Sie schläft.", "Das Wort „lacht“ zeigt, was Mira tut. Damit ist der Satz vollständig."],
+      ["Ein Wort vergleichen", "Sieh „Sonne“ und „Suppe“ an. Sprich beide Wörter.", "Was ist am Anfang gleich?", "Der Buchstabe S", "Der Buchstabe P", "Beide Wörter beginnen mit S. Danach siehst du unterschiedliche Buchstaben."]
+    ],
+    "transfer": ["Sprich mit einer Pause: „Das Licht geht aus / Der Film beginnt“. Was kannst du an der Pause schreiben?", "Einen Punkt nach „aus“", "Einen Punkt nach „Licht“", "„Das Licht geht aus“ ist eine ganze Aussage. Danach beginnt ein neuer Satz."],
+    "reflect": "Erfinde zwei kurze Sätze über eine Puppe. Sprich beide, schreibe sie und zeig die Satzgrenze.",
+    "reason": ["Woran merkst du hier, dass ein Satz zu Ende ist?", "Ein ganzer Gedanke ist fertig und der nächste beginnt.", "Ich habe schon zwei Wörter gelesen.", "Die Pause trennt hier zwei vollständige Aussagen."]
+  },
+  "D2.01": {
+    "routes": [
+      ["Ein Gefühl in Worte fassen", "Beim Zeichnen stößt jemand deine Stifte hinunter. Sag, was dich stört und wie ihr es lösen könnt.", "Wie beginnst du fair?", "Das hat mich geärgert. Hilfst du mir beim Aufheben?", "Du machst alles kaputt!", "Du benennst dein Gefühl und schlägst einen konkreten nächsten Schritt vor."],
+      ["Die Idee wiederholen", "Ein Kind sagt: „Für unser Plakat wünsche ich mir einen grünen Rand.“ Wiederhole den Wunsch.", "Was zeigt, dass du zugehört hast?", "Du hättest gern einen grünen Rand.", "Grün kommt auf keinen Fall infrage.", "Wer einen Vorschlag kurz wiederholt, kann erst prüfen, ob er richtig verstanden wurde."]
+    ],
+    "transfer": ["Zwei Kinder wollen beim Vorlesen am Fenster sitzen. Wie kannst du helfen, einen fairen Vorschlag zu finden?", "Frage beide nach ihrem Grund und schlage danach einen Wechsel vor.", "Bestimme sofort, dass das lautere Kind dort sitzen darf.", "Wenn beide zu Wort kommen, kannst du eine Lösung vorschlagen, die beide berücksichtigt."],
+    "reflect": "Spielt zu zweit ein Gespräch um einen einzigen Farbstift. Prüft, ob ihr abgewartet und eine faire Lösung gefunden habt.",
+    "reason": ["Was macht einen Vorschlag für beide Kinder fair?", "Beide dürfen erzählen, was ihnen wichtig ist.", "Das Kind, das zuerst fragt, entscheidet für beide.", "Beide Anliegen zählen. So lässt sich eine Abmachung für beide finden."]
+  },
+  "D2.02": {
+    "routes": [
+      ["Eine Betonung wählen", "Sprich „Der Becher ist voll.“ Betone „voll“, wenn du vor dem Überlaufen warnst.", "Welches Wort hört man dabei besonders deutlich?", "voll", "der", "Die Betonung hebt die wichtigste Information hervor."],
+      ["Pausen setzen", "Lies „Zuerst waschen wir die Birnen. Danach schneiden wir sie.“ Halte zwischen den Schritten kurz inne.", "Wo passt die Pause?", "Nach „Birnen“", "Mitten in „schneiden“", "Die Pause trennt die beiden Arbeitsschritte und hilft beim Zuhören."]
+    ],
+    "transfer": ["Du meldest vor der Klasse: „Am Montag üben wir in der Turnhalle.“ Alle haben den Tag verstanden, aber den Ort nicht. Was hilft?", "Sag den Satz nochmals langsam und betone „Turnhalle“.", "Sag die ersten beiden Wörter lauter und lass den Rest weg.", "Die Gruppe braucht noch den Ort. Heb ihn deutlich hervor und sprich das Wort zu Ende."],
+    "reflect": "Sprich „Der Zug kommt gleich“ einmal als ruhige Nachricht und einmal voller Freude. Lass jemanden sagen, welchen Unterschied er hört.",
+    "reason": ["Warum veränderst du die Betonung?", "Die noch fehlende Information soll besonders gut hörbar sein.", "Alle Wörter sollen diesmal gleich laut sein.", "Deutliche Betonung hilft beim Zuhören, wenn eine bestimmte Angabe wichtig ist."]
+  },
+  "D2.03": {
+    "routes": [
+      ["In Gruppen lesen", "Lies „Nach dem Läuten / geht die Gruppe / in den Turnsaal.“ Lies jede Gruppe in einem Zug.", "Welche Gruppe beantwortet „Wohin?“?", "in den Turnsaal", "Nach dem Läuten", "Der Turnsaal ist das Ziel. Die erste Wortgruppe nennt die Zeit."],
+      ["Ein Suchwort finden", "Lies den Aushang: „Besuch im Tierpark. Start am Tor. Trinkflasche mitnehmen.“ Suche, was du brauchst.", "Welche Wörter liest du dafür genau?", "Trinkflasche mitnehmen", "Start am Tor", "In der letzten Wortgruppe steht, was du mitnehmen sollst."]
+    ],
+    "transfer": ["Lies: „Am Eingang steht ein Korb. Lege deinen Schal hinein. Warte danach vor der Tür.“ Welcher Satz hilft, wenn du nicht weißt, wohin der Schal gehört?", "Lege deinen Schal hinein.", "Warte danach vor der Tür.", "Der zweite Satz ist der Auftrag zum Schal. „Hinein“ meint den Korb aus dem ersten Satz."],
+    "reflect": "Lies einen kurzen Sachtext zweimal vor. Markiere vorher Satzenden und ein Wort, das besonders wichtig ist.",
+    "reason": ["Wie findest du den Satz für deinen Leseauftrag?", "Ich suche nach dem Gegenstand, um den es in der Frage geht.", "Ich lese nur den kürzesten Satz.", "Wer gezielt nach dem Gegenstand sucht, findet schneller die passende Anweisung."]
+  },
+  "D2.04": {
+    "routes": [
+      ["Mit Hinweisen vermuten", "Eda hält sich die Ohren zu und weicht vor dem Mixer zurück. Denk darüber nach, was sie stört.", "Was vermutest du?", "Der Mixer ist Eda zu laut.", "Eda findet die Arbeitsplatte zu hell.", "Die Hände an den Ohren zeigen, dass der Ton unangenehm sein könnte."],
+      ["Für einen Zweck lesen", "Du willst wissen, wie lange ein Eichhörnchen ungefähr lebt. Du findest eine Tierkartei und eine erfundene Tiergeschichte.", "Wo suchst du diese Auskunft zuerst?", "In der Tierkartei", "In der erfundenen Geschichte", "Eine Tierkartei ordnet Sachinformationen zu Tieren."]
+    ],
+    "transfer": ["Emil zieht den Vorhang zu, legt ein Kissen auf das Sofa und dimmt das Licht. Welche Vermutung passt zu diesen Hinweisen?", "Er macht es sich zum Ausruhen gemütlich.", "Er will das Sofa zum Spielen heller beleuchten.", "Das gedimmte Licht und das Kissen passen zu einer ruhigen Pause."],
+    "reflect": "Suche in einer kurzen Geschichte einen Hinweis auf ein Gefühl. Lies die Stelle vor und erkläre deine Vermutung.",
+    "reason": ["Woran erkennst du eine gut begründete Vermutung?", "Mehrere Handlungen im Text sprechen dafür.", "Die Vermutung kommt mir als Erste in den Sinn.", "Eine Vermutung ist nachvollziehbar, wenn du sie mit Hinweisen aus dem Text stützen kannst."]
+  },
+  "D2.05": {
+    "routes": [
+      ["Etwas erbitten", "Ein Spielteil fehlt. Sag zuerst laut, was du dir von der anderen Gruppe ausborgen möchtest.", "Welche Nachricht passt?", "Können wir uns bitte einen roten Spielstein ausborgen?", "Ein roter Spielstein fiel vom Tisch und lachte.", "Eine Bitte nennt genau, was du brauchst, und fragt freundlich danach."],
+      ["Eine Erzählung beginnen", "Stell dir vor, unter einem Blumentopf klopft es. Erzähle, wie ein Kind das Geräusch bemerkt.", "Welcher Beginn öffnet diese Geschichte?", "Als Lea den Balkon betrat, klopfte es unter einem Topf.", "Bitte bring am Montag einen Blumentopf mit.", "Das Klopfen unter dem Topf macht neugierig. Du erfährst, wo Lea ist."]
+    ],
+    "transfer": ["Du willst einer anderen Gruppe danken, weil sie euch buntes Papier geborgt hat. Welcher kurze Text passt?", "Danke, dass ihr uns das bunte Papier geborgt habt!", "Bringt uns bitte morgen mehr Papier!", "Ein Dank sagt, wofür du dich bedanken möchtest. Ein Auftrag hätte eine andere Absicht."],
+    "reflect": "Erzähle zuerst von einer erfundenen Überraschung am Fenster. Schreibe danach drei Sätze dazu, die neugierig machen.",
+    "reason": ["Was soll die andere Gruppe aus der Nachricht verstehen?", "Du hast ihre Hilfe bemerkt und freust dich darüber.", "Du erwartest, dass sie euch noch einmal hilft.", "Die Schreibabsicht bestimmt, ob ein Text Anerkennung ausdrückt oder eine neue Bitte enthält."]
+  },
+  "D2.06": {
+    "routes": [
+      ["Eine Nachricht nachlesen", "Auf einem Zettel steht: „Ich habe dein Heft in den Kasten gelegt.“ Im Raum stehen zwei Kästen.", "Welche Ergänzung hilft beim Finden?", "in den Kasten neben der Tür", "in einen von den Kästen", "Die Ergänzung nennt ein Merkmal, mit dem sich der Kasten finden lässt."],
+      ["Sätze hörbar trennen", "Lies „der Film beginnt wir setzen uns“ laut und mache nach „beginnt“ eine Pause.", "Welche Schreibung passt zur Pause?", "Der Film beginnt. Wir setzen uns.", "Der Film. beginnt wir setzen uns.", "Nach „beginnt“ ist der erste Gedanke fertig. Der neue Satz beginnt mit großem W."]
+    ],
+    "transfer": ["In einer Anleitung steht: „Streiche Klebstoff auf etwas. Klebe das Blatt ins Heft.“ Was macht den ersten Schritt klarer?", "Streiche Klebstoff auf die Rückseite des Blattes.", "Streiche Klebstoff auf die Sache.", "Mit „Rückseite des Blattes“ weißt du, was du bestreichen sollst."],
+    "reflect": "Schreib eine kurze Nachricht. Lies sie laut und prüfe mit einer anderen Person, ob Ort, Handlung und Satzenden klar sind.",
+    "reason": ["Was hilft bei einer unklaren Anleitung am meisten?", "Ich nenne den Gegenstand oder die Stelle genau.", "Ich ersetze das ungenaue Wort durch ein anderes ungenaues Wort.", "Eine genaue Angabe macht den Schritt ausführbar."]
+  },
+  "D2.07": {
+    "routes": [
+      ["Muster in der Schulschrift", "Suche in deiner Schulschrift-Vorlage ein großes B und ein kleines b. Fahre beide mit dem Finger nach.", "Welche Form brauchst du am Anfang von „Brot“?", "Das große B", "Das kleine b", "„Brot“ ist ein Nomen. Nimm das große B aus der Vorlage."],
+      ["Ein Übungswort prüfen", "Lies „Wiese“. Merke dir das ie. Schreib das Wort ab und vergleiche es mit der Vorlage.", "Welche Schreibung passt?", "Wiese", "Wise", "Das lange i in diesem Wort wird mit ie geschrieben."]
+    ],
+    "transfer": ["Vorlage: „Der Wind weht.“ Du hast „Der Wind wet.“ ins Schreibheft geschrieben. Welcher Buchstabe fehlt?", "h", "i", "In „weht“ steht zwischen e und t ein h. Vergleiche auch die Buchstabenformen mit deiner Vorlage."],
+    "reflect": "Schreibe „Der Bach ist kalt.“ zweimal in deiner Schulschrift. Prüfe an einer Vorlage die Buchstaben, Abstände und Schreibweise.",
+    "reason": ["Wie findest du den fehlenden Buchstaben in der Abschrift?", "Ich vergleiche geschriebene Form und Vorlage Buchstabe für Buchstabe.", "Ich verlasse mich nur darauf, was ich beim lauten Lesen höre.", "Ein Buchstabe kann zum Wort gehören, auch wenn du ihn nicht einzeln hörst."]
+  },
+  "D2.08": {
+    "routes": [
+      ["An der Naht trennen", "Schreibe „Regenjacke“. Trenne das Wort an der Stelle, an der die zwei Teile zusammenkommen.", "Welche Teile ergeben das Wort?", "Regen und Jacke", "Re und Genjacke", "Beide Teile sind ganze Wörter. Die Jacke schützt vor Regen."],
+      ["Buchstaben vergleichen", "Vergleiche „Tanne“ und „Tasse“ von links. Ta ist gleich. Schau auf den dritten Buchstaben.", "Welches Wort steht zuerst im Wörterbuch?", "Tanne", "Tasse", "n steht im Alphabet vor s."]
+    ],
+    "transfer": ["Du suchst im Wörterbuch „Gartenbank“. Zwischen welchen Einträgen suchst du?", "Zwischen „Garten“ und „Gartentor“", "Zwischen „Gartentor“ und „Gasse“", "Garten steht zuerst. Danach entscheidet der nächste Buchstabe: b kommt vor t."],
+    "reflect": "Baue Wörter mit „Buch“ und „Heft“. Trenne sie in ihre Teile und ordne sie alphabetisch.",
+    "reason": ["Welche Regel nutzt du, wenn Wörter den gleichen Anfang haben?", "Der erste verschiedene Buchstabe entscheidet.", "Das Wort mit den meisten Buchstaben steht immer zuerst.", "Im Wörterbuch gehst du die Buchstaben von links nach rechts durch."],
+    "variants": [
+      {"tasks": [1, 2], "transfer": ["Du möchtest „Gartentor“ in zwei Wörter zerlegen. Welche passen?", "Garten und Tor", "Gar und Tentor", "Ein Gartentor ist ein Tor beim Garten. Beide Teile kannst du einzeln verwenden."], "reason": ["Woran erkennst du, um welchen Gegenstand es geht?", "Am letzten Teil „Tor“", "Nur am ersten Buchstaben", "Der letzte Teil nennt den Gegenstand. „Garten“ erklärt ihn genauer."], "reflect": "Bilde zwei weitere Wörter mit „Garten“ am Anfang."}
+    ]
+  },
+  "D2.09": {
+    "routes": [
+      ["Einen Stamm entdecken", "Lies „tanzen“, „Tanzschuh“ und „Tanzgruppe“. Markiere, was in allen vorkommt.", "Welcher Teil bleibt?", "tanz", "schuh", "„Tanz“ oder „tanz“ gehört zu allen drei Wörtern."],
+      ["Eine Vorsilbe wechseln", "Vergleiche „einpacken“ und „auspacken“. Tu so, als würdest du es mit einem Buch machen.", "Bei welchem Wort nimmst du das Buch aus der Schachtel?", "auspacken", "einpacken", "„aus“ ändert die Bedeutung. Das Buch kommt aus der Schachtel heraus."]
+    ],
+    "transfer": ["In „mitlesen“ kommt zum Stamm „les“ ein Wortteil dazu. Was heißt „mitlesen“ beim Vorlesen?", "Den Text selbst mitverfolgen", "Den Text absichtlich überspringen", "„mit“ zeigt hier, dass du beim Lesen mitmachst."],
+    "reflect": "Sammle Wörter zu „fahr“. Markiere den gemeinsamen Stamm und erkläre zwei unterschiedliche Bedeutungen.",
+    "reason": ["Warum lohnt es sich, den Wortteil vor dem Stamm anzusehen?", "Er kann genauer zeigen, welche Handlung gemeint ist.", "Er ändert nur, wie lang das Wort aussieht.", "Andere Wortteile können bei gleichem Stamm die Bedeutung verändern."]
+  },
+  "D2.10": {
+    "routes": [
+      ["Satzarten hören", "Lies „Du kommst mit.“ und „Kommst du mit?“ laut. Hör, wie sich die beiden Sätze unterscheiden.", "Welcher Satz erwartet eine Antwort?", "Kommst du mit?", "Du kommst mit.", "Die Frage beginnt hier mit „Kommst“. Das Fragezeichen hilft beim Vorlesen."],
+      ["Ein Eigenschaftswort suchen", "Lies „Der schwere Sack fällt.“ Suche das Wort, das den Sack beschreibt.", "Welches Wort sagt, wie der Sack ist?", "schwere", "fällt", "„schwere“ ist ein Eigenschaftswort. „fällt“ sagt, was passiert."]
+    ],
+    "transfer": ["Aus „der nasse Mantel / hängt / am Haken“ soll ein Aussagesatz werden. Welcher Satz passt?", "Der nasse Mantel hängt am Haken.", "Der nasse Mantel am Haken hängt.", "In diesem Aussagesatz steht das Tunwort nach der Wortgruppe „Der nasse Mantel“."],
+    "reflect": "Erfinde einen Aussagesatz mit einem Eigenschaftswort. Mach daraus eine Frage und lies beide mit passender Stimme vor.",
+    "reason": ["Was prüfst du beim Bau dieses Aussagesatzes?", "Wo das Tunwort nach der ersten Wortgruppe steht.", "Ob das Tunwort hinter allen anderen Wörtern steht.", "Das Verb steht in diesem Hauptsatz an zweiter Satzgliedposition. Eine Wortgruppe kann gemeinsam davorstehen."],
+    "variants": [
+      {"tasks": [1], "transfer": ["Du fragst eine Freundin „Kommst du morgen mit“. Welches Zeichen gehört ans Ende?", "Ein Fragezeichen", "Ein Punkt", "Du stellst eine direkte Frage."], "reason": ["Woran erkennst du die Frage?", "Du möchtest eine Antwort bekommen.", "Das Wort „morgen“ kommt vor.", "Auch in einer Aussage kann „morgen“ stehen. Entscheidend ist, dass du etwas wissen möchtest."], "reflect": "Ändere die Frage in eine Aussage und lies beides laut."}
+    ]
+  },
+  "D3.01": {
+    "routes": [
+      ["Mit drei Stichwörtern zuhören", "Lass dir vorlesen: „Am Mittwoch besuchen wir die Feuerwehr. Wir treffen uns um neun Uhr vor der Schule.“ Merke dir Tag, Zeit und Ort.", "Welche Zusammenfassung passt?", "Mittwoch, neun Uhr, vor der Schule", "Mittwoch, neun Uhr, vor der Feuerwehr", "Der Besuch ist bei der Feuerwehr. Der Treffpunkt ist vorher an der Schule."],
+      ["Eine unklare Anweisung klären", "Ein Kind sagt: „Leg das Material dorthin.“ Schau es an und frage ruhig, wenn die Geste nicht eindeutig ist.", "Welche Nachfrage hilft?", "Meinst du das Regal neben der Tür?", "Ist die Tür heute offen?", "Die Nachfrage prüft deine Vermutung. Das Kind kann sie bestätigen oder verbessern."]
+    ],
+    "transfer": ["Lass vorlesen: „Wir proben nach der Jause. Die Instrumente bleiben im Musikzimmer. Die Noten holen wir aus dem Klassenraum.“ Wie gibst du den Auftrag knapp weiter?", "Nach der Jause proben wir. Hol die Noten aus der Klasse und lass die Instrumente im Musikzimmer.", "Bring die Instrumente nach der Jause in die Klasse. Die Noten bleiben dort.", "Die Zusammenfassung hält Zeitpunkt, Auftrag und beide Orte auseinander."],
+    "reflect": "Spielt die Ansage für ein erfundenes Schulfest. Eine Person fasst zusammen, die andere prüft kurz, ob alle wichtigen Punkte angekommen sind.",
+    "reason": ["Was muss eine Zusammenfassung des gehörten Auftrags erhalten?", "Zeit, Orte und Handlung müssen in derselben Beziehung bleiben.", "Es genügt, wenn alle genannten Orte irgendwo vorkommen.", "Eine Zusammenfassung darf kürzer sein. Die Zuordnung von Ort, Zeit und Auftrag muss stimmen."]
+  },
+  "D3.02": {
+    "routes": [
+      ["Die Anrede zur Situation wählen", "Übe, nach einer Bastelvorlage zu fragen. Sprich zuerst mit einem Freund, dann mit einer dir unbekannten erwachsenen Kursleiterin.", "Was passt zur Kursleiterin?", "Könnten Sie mir bitte die Vorlage zeigen?", "Was willst du mit meiner Vorlage?", "Die Anrede mit „Sie“ und die Bitte passen zu diesem ersten Gespräch."],
+      ["Eine Vorführung gliedern", "Du zeigst, wie ein Magnet Büroklammern anzieht. Nenne den Gegenstand und zeige erst danach die Bewegung.", "Welcher Satz hilft deinem Publikum am Anfang?", "Ich zeige euch, was dieser Magnet mit einer Büroklammer macht.", "Und dann war es schon fertig.", "Der Satz über Magnet und Büroklammer sagt, worauf alle beim Zuschauen achten können."]
+    ],
+    "transfer": ["Du erklärst einer jüngeren Gruppe ein Modellauto. Ein Kind fragt, warum die Räder wackeln. Wie antwortest du verständlich?", "Zeig auf ein Rad und sag: „Diese Stange hält das Rad. Sie sitzt noch locker.“", "Sag: „Es handelt sich um ein strukturelles Problem.“", "Die Geste zeigt die Stelle. Die kurze Erklärung passt zum Publikum und beantwortet die Frage."],
+    "reflect": "Stell einen erfundenen Gegenstand mit zwei Sätzen vor. Zeig mit einer Geste, was ein Merkmal ist, und beantworte eine Rückfrage.",
+    "reason": ["Was hilft deinem Publikum bei einer Antwort zur Vorführung?", "Du zeigst das Teil und erklärst seine Funktion in vertrauten Wörtern.", "Du nennst mehrere Fachwörter, ohne auf das Teil zu zeigen.", "Anschauliches Zeigen und eine kurze Erklärung verbinden die Frage mit dem passenden Merkmal."]
+  },
+  "D3.03": {
+    "routes": [
+      ["Zwischenüberschriften nutzen", "Überfliege den Zettel: „Treffpunkt: Bühne. Dauer: eine Stunde. Material: festes Papier.“ Du brauchst eine Auskunft zur Vorbereitung.", "Wo findest du, was du mitbringen musst?", "Bei „Material“", "Bei „Dauer“", "Du findest die gesuchte Angabe rasch über die Zwischenüberschrift."],
+      ["Einen Begriff im Satz deuten", "Lies: „Beim Tauwetter schmilzt das Eis am Wegrand. Kleine Rinnsale laufen in den Graben.“ Deute „Rinnsale“.", "Welcher Ausdruck erklärt „Rinnsale“ hier?", "Kleine Wasserläufe", "Breite Eisflächen", "Die Rinnsale laufen nach dem Schmelzen in den Graben. Das deutet auf fließendes Wasser hin."]
+    ],
+    "transfer": ["Aushang: „Beginn 16 Uhr. Eintritt frei. Garderobe im Erdgeschoss. Vorstellung im ersten Stock.“ Du willst deinen Mantel aufhängen. Welche Wörter liest du genau?", "Garderobe im Erdgeschoss", "Vorstellung im ersten Stock", "In der Garderobe kann man Mäntel ablegen. Die Zeile sagt dir das passende Stockwerk."],
+    "reflect": "Stelle dir eine Frage zu einem kurzen Aushang. Suche die Antwort zuerst durch Überfliegen und prüfe sie dann durch genaues Lesen.",
+    "reason": ["Warum überfliegst du den Aushang zuerst?", "Ich kann die Zeile zur gesuchten Sache rasch finden und dann genau lesen.", "Ich brauche nur die erste Zeile, weil die wichtigste Auskunft immer oben steht.", "Das Überfliegen hilft beim Suchen. Die gefundene Zeile liest du danach genauer."],
+    "variants": [
+      {"tasks": [2], "transfer": ["Lies „Das scheue Reh versteckte sich sofort, als es uns sah.“ Was bedeutet „scheu“ hier am ehesten?", "Es erschrickt leicht und geht Menschen aus dem Weg.", "Es sucht die Nähe der Menschen.", "Das Reh versteckt sich, sobald die Menschen auftauchen."], "reason": ["Welche Stelle gibt dir einen Hinweis?", "„versteckte sich sofort“", "„das Reh“", "Das Verhalten zeigt dir hier die Bedeutung des Wortes."], "reflect": "Schreibe einen Satz, in dem das Gegenteil deutlich wird."}
+    ]
+  },
+  "D3.04": {
+    "routes": [
+      ["Eine Deutung belegen", "Lies: „Bela hielt den Brief fest umklammert. Erst als jemand ihn anlächelte, öffnete er ihn.“ Wie könnte Bela sich fühlen?", "Welche Wörter stützen die Vermutung, dass Bela aufgeregt war?", "fest umklammert", "den Brief", "Die Art, wie Bela den Brief hält, ist ein Hinweis auf Anspannung."],
+      ["Zwei Schlüsse vergleichen", "Eine Figur hört Kichern hinter einer Tür. In Schluss A öffnet sie die Tür und sieht zwei kichernde Kinder. In Schluss B geht sie weiter und das Kichern folgt ihr.", "Welcher Schluss lässt die Frage nach dem Ursprung am Ende länger offen?", "Schluss B", "Schluss A", "In Schluss B öffnet die Figur die Tür gar nicht. Das Geräusch bleibt ohne Erklärung."]
+    ],
+    "transfer": ["Lies: „Lia steckte die leere Tüte ein. Als die Klasse Rast machte, sammelte sie auch zwei fremde Tüten auf.“ Welche Deutung kannst du mit einer Handlung belegen?", "Lia achtet auf den Platz, denn sie sammelt fremde Tüten ein.", "Lia ist hungrig, denn sie hat eine leere Tüte.", "Lia räumt sogar den Müll anderer weg. Das zeigt, wie wichtig ihr ein sauberer Platz ist. Eine leere Tüte verrät allein wenig über Hunger."],
+    "reflect": "Wähle eine Figur aus einer kurzen Geschichte. Spiele ihre Entscheidung anders nach und erkläre, wie sich dadurch die Wirkung ändert.",
+    "reason": ["Wie stützt du deine Deutung der Figur am besten?", "Ich nenne eine Handlung, die zu meiner Deutung passt.", "Ich nehme an, dass die Figur genauso denkt wie ich.", "Was die Figur tut, kann belegen, warum du sie auf eine bestimmte Weise verstehst."]
+  },
+  "D3.05": {
+    "routes": [
+      ["Das Ereignis vor dem Schreiben planen", "Du erfindest eine Geschichte über einen verlorenen Schlüssel. Plane Anfang, Problem und Lösung als drei Stichwörter.", "Welches Stichwort passt zum Problem?", "Der Schlüssel fällt in einen Spalt.", "Der Schlüssel steckt am Ende wieder im Schloss.", "Das Problem bringt eine Schwierigkeit in die Geschichte. Das Schloss am Ende kann zur Lösung gehören."],
+      ["Eine Anleitung erproben", "Du erklärst das Anrühren von Apfelsaft und Wasser. Stell dir vor, du führst deine Schritte aus, während du sie liest.", "Welcher Schritt muss vor dem Verrühren stehen?", "Saft und Wasser ins Glas geben", "Das fertige Getränk kosten", "Erst wenn beide Flüssigkeiten im Glas sind, kannst du sie verrühren."]
+    ],
+    "transfer": ["Du schreibst eine Anleitung, wie ein Saatkorn in einen Topf kommt. Wie hilft dein Plan der lesenden Person am besten?", "Liste zuerst Material und danach die Arbeitsschritte in der richtigen Reihenfolge auf.", "Erzähle erst, wie die fertige Pflanze aussieht, und nenne das Material irgendwo zwischen den Schritten.", "Die Materialliste ermöglicht die Vorbereitung. Die Reihenfolge macht jeden Schritt ausführbar."],
+    "reflect": "Plane in Stichwörtern eine kurze Anleitung für ein Papier-Lesezeichen. Lies sie jemandem vor und ergänze einen Schritt, nach dem gefragt wird.",
+    "reason": ["Woran merkst du, dass der Plan für eine Anleitung brauchbar ist?", "Jemand kann sich vorbereiten und die Schritte nacheinander ausführen.", "Jemand erfährt zuerst möglichst viel über das fertige Ergebnis.", "Eine Anleitung hilft beim Handeln. Der Plan ordnet Material und Schritte danach, wann man sie braucht."],
+    "variants": [
+      {"tasks": [1], "transfer": ["Du erzählst von einer verlorenen Fahrkarte. Welcher Satz baut Spannung auf?", "Als der Zug einfuhr, war meine Tasche plötzlich leer.", "Die Fahrkarte ist ein Stück Papier.", "Eine leere Tasche kurz vor der Abfahrt lässt offen, was als Nächstes passiert."], "reason": ["Was möchte man jetzt erfahren?", "Ob die Fahrkarte noch rechtzeitig auftaucht.", "Wie breit das Papier ist.", "Die offene Frage betrifft das Problem der Figur."], "reflect": "Erfinde zwei verschiedene Schlüsse für diese Geschichte."}
+    ]
+  },
+  "D3.06": {
+    "routes": [
+      ["Aus Sicht der Lesenden prüfen", "Lies „Die Probe ist drüben.“ Ein Kind aus einer anderen Klasse soll sie finden.", "Welche Änderung hilft?", "Die Probe ist im Musikzimmer im Erdgeschoss.", "Die Probe ist auf der anderen Seite.", "Raum und Stockwerk helfen auch jemandem, der deinen Standort nicht kennt."],
+      ["Mit einem genauen Verb überarbeiten", "Im Satz „Die Eule ging durch die Luft“ soll man die leise Bewegung spüren.", "Welche Überarbeitung passt?", "Die Eule glitt lautlos durch die Luft.", "Die Eule war in der Luft.", "„glitt lautlos“ beschreibt die Bewegung und die Stille genauer."]
+    ],
+    "transfer": ["Du überarbeitest für die Schulzeitung: „Wir gingen hin und es war toll.“ Du willst verständlich berichten, wo ihr wart und was euch gefiel. Welche Fassung liefert die nötigen Einzelheiten?", "Im Museum sahen wir Fossilien. Besonders beeindruckte uns der riesige Saurierfußabdruck.", "Dort im Museum war es großartig und besonders toll.", "Der Bericht nennt das Museum und gibt mit dem Fußabdruck ein anschauliches Beispiel."],
+    "reflect": "Markiere in einem eigenen Text eine gelungene und eine unklare Stelle. Nutze das Merkmal der guten Stelle und prüfe eine unsichere Schreibung mit einem Wörterbuch.",
+    "reason": ["Wodurch wird ein Satz für die Schulzeitung informativer?", "Er fügt Angaben hinzu, die sich die Lesenden konkret vorstellen können.", "Er drückt Begeisterung mit möglichst vielen ähnlichen Wörtern aus.", "Konkrete Einzelheiten machen den Bericht verständlicher und anschaulicher."]
+  },
+  "D3.07": {
+    "routes": [
+      ["Ein Wort verlängern", "Beim Sprechen endet „Berg“ mit einem Laut, der wie k klingen kann. Sprich auch „Berge“.", "Welche Form zeigt dir den richtigen Endbuchstaben?", "Berge", "Besen", "Bei „Berge“ hörst du g vor dem e deutlich."],
+      ["Auf den kurzen Laut hören", "Sprich „Mitte“ und achte darauf, wie kurz das i klingt. Sieh dir danach das Wort an.", "Was steht direkt nach dem i?", "tt", "t", "In „Mitte“ steht nach dem kurzen betonten i ein doppeltes t."]
+    ],
+    "transfer": ["Ergänze „Am Teich steht ein Zel…“. Du kannst auch „viele Zelte“ sagen. Wie schreibst du das Wort?", "Zelt", "Zeld", "„Zelte“ macht das t vor dem e hörbar. Darum schreibst du „Zelt“ mit t."],
+    "reflect": "Schreib „Rad“ und „Blatt“ zuerst ohne Vorlage. Prüfe jedes Wort mit einer passenden Strategie und erkläre deine Entscheidung.",
+    "reason": ["Warum sprichst du zur Prüfung auch die Mehrzahl?", "Hinter dem Endlaut folgt dann ein Selbstlaut, sodass ich den Mitlaut deutlicher höre.", "Die Mehrzahl wird am Ende immer mit t geschrieben.", "Beim Verlängern wird ein Mitlaut vor einem Selbstlaut hörbarer. So kannst du die Schreibung begründen."],
+    "variants": [
+      {"tasks": [2], "transfer": ["Du willst den hellen Stern am Taghimmel benennen. Welche Schreibweise ist richtig?", "Sonne", "Sone", "Das o ist kurz. Zwischen den Vokalen steht hier ein doppeltes n."], "reason": ["Welche Beobachtung hilft bei diesem Wort?", "Nach dem kurzen o hörst du nur einen Mitlaut vor dem e.", "Jedes Wort mit einem o braucht zwei n.", "Vergleiche „Sonne“ mit „Tonne“. In beiden Wörtern folgt auf das kurze o ein doppeltes n."], "reflect": "Finde ein weiteres Wort mit kurzem Vokal und doppeltem Mitlaut."}
+    ]
+  },
+  "D3.08": {
+    "routes": [
+      ["Ein verwandtes Wort suchen", "Vergleiche „Kälte“ mit „kalt“. Suche den Buchstaben, der sich verändert.", "Welche Form erklärt das ä in „Kälte“?", "kalt", "Kessel", "„kalt“ ist verwandt und hat an derselben Stelle ein a."],
+      ["Ein Merkwort nachschlagen", "Du bist unsicher, ob „Tiger“ mit i oder ie geschrieben wird. Suche das Wort im Wörterbuch.", "Welche Stelle solltest du dir merken?", "Ein i nach dem T", "Ein ie nach dem T", "Du hörst ein langes i. Beim Merkwort „Tiger“ steht dafür trotzdem nur i."]
+    ],
+    "transfer": ["Du willst „Träume“ schreiben. Welche Hilfe begründet das äu direkt?", "Leite das Wort von „Traum“ ab.", "Kreuze in „Träume“ zwei Silben an.", "Die verwandte Form „Traum“ enthält au. Die Silbenzahl sagt nichts über die Wahl zwischen äu und eu."],
+    "reflect": "Vergleiche „Hände“ und „Kino“. Finde für eines ein verwandtes Wort und schlage das andere nach. Erkläre, welche Stelle du damit geprüft hast.",
+    "reason": ["Wann hilft dir bei der Wahl zwischen äu und eu das Ableiten?", "Wenn ein verwandtes Wort an der Stelle au hat.", "Wenn das Wort aus mehr als einer Silbe besteht.", "Die Schreibweise kann mit der Wortfamilie zusammenhängen. Die Zahl der Silben entscheidet hier nichts."]
+  },
+  "D3.09": {
+    "routes": [
+      ["Mit einer Endung ein neues Wort bilden", "An das Nomen „Salz“ kommt „-ig“. Sprich das neue Wort in „Die Suppe schmeckt …“.", "Welches Wort passt?", "salzig", "salzen", "„salzig“ ist ein Adjektiv und beschreibt den Geschmack. „salzen“ ist ein Verb."],
+      ["Verben nach ihrer Stärke ordnen", "Vergleiche „ziehen“ und „zerren“. Stell beide Bewegungen mit einem Seil dar.", "Welches Verb klingt nach stärkerem Einsatz?", "zerren", "ziehen", "„zerren“ bezeichnet hier starkes oder ruckartiges Ziehen."]
+    ],
+    "transfer": ["Du beschreibst eine Wiese voller Blumen. Welches Wort ist ein passendes Adjektiv, das du aus „Blüte“ bilden kannst?", "blütenreich", "Blütenblatt", "„blütenreich“ beschreibt die Wiese. „Blütenblatt“ ist ein Nomen und bezeichnet einen Teil der Blüte."],
+    "reflect": "Bilde aus „Staub“ mit zwei verschiedenen Wortteilen neue Wörter. Schreibe je einen Satz und benenne die Wortart.",
+    "reason": ["Wie prüfst du die Wortart mit einer Satzprobe?", "Ich prüfe, ob das Wort sagt, wie ein Ding ist.", "Ich prüfe, ob das Wort besonders lang ist.", "Ein Adjektiv beschreibt eine Eigenschaft. Die Länge des Wortes sagt nichts über seine Wortart."],
+    "variants": [
+      {"tasks": [2], "transfer": ["Eine Figur will niemanden wecken. Welches Verb beschreibt ihr Gehen genauer?", "schleichen", "stampfen", "Schleichen meint vorsichtiges und leises Gehen."], "reason": ["Was verrät dir der Satz über die Bewegung?", "Die Figur möchte leise sein.", "Die Figur möchte laut auftreten.", "„Niemanden wecken“ ist der Hinweis auf die Absicht."], "reflect": "Spiele beide Bewegungen vor und beschreibe den Unterschied."}
+    ]
+  },
+  "D3.10": {
+    "routes": [
+      ["Wortarten am Satz erkennen", "Lies „Der helle Mond leuchtet.“ Ersetze „helle“ durch „runde“ und sprich den Satz nochmals.", "Zu welcher Wortart gehören „helle“ und „runde“?", "Adjektive", "Verben", "Beide Wörter beschreiben den Mond. Das Verb „leuchtet“ bleibt unverändert."],
+      ["Einen Satz umstellen", "Schreib „Am Bach sammelt Fini Treibholz.“ auf zwei oder mehr Papierstreifen um und beginne mit „Fini“.", "Welche Wortgruppe kannst du geschlossen verschieben?", "Am Bach", "Bach sammelt", "„Am Bach“ bleibt als Ortsangabe zusammen."]
+    ],
+    "transfer": ["Lies „Heute zeichnet Rudi ein Schiff.“ Welche Verbform passt, wenn die Handlung gestern geschah und du im Präteritum schreiben willst?", "zeichnete", "zeichnet", "„zeichnete“ ist die Präteritumform. „zeichnet“ steht hier im Präsens."],
+    "reflect": "Schreib einen Satz mit Ort und Zeit. Stelle einen Teil um, markiere Nomen, Verb und Adjektiv und erzähle die Handlung danach in der Vergangenheit.",
+    "reason": ["Was änderst du, um die geforderte Zeitform zu bilden?", "Die Form des Verbs.", "Nur das Zeitwort für den Tag.", "Eine Zeitangabe verrät den Zeitpunkt. Die grammatische Zeitform erkennst du am Verb."],
+    "variants": [
+      {"tasks": [0], "transfer": ["Lies „Die kleine Ente schwimmt.“ Welches Wort ist ein Eigenschaftswort?", "kleine", "schwimmt", "„Kleine“ beschreibt die Ente genauer."], "reason": ["Welche Frage hilft dir dabei?", "Wie ist die Ente?", "Was tut die Ente?", "Nach der Eigenschaft fragst du mit „wie“. Die Tätigkeit ist das Schwimmen."], "reflect": "Setze zwei andere Eigenschaftswörter in den Satz ein."},
+      {"tasks": [2], "transfer": ["Du möchtest „Am Abend liest Amir.“ mit dem Namen beginnen. Was passt als Aussagesatz?", "Amir liest am Abend.", "Amir am Abend liest.", "„Am Abend“ und „Amir“ tauschen ihre Plätze. „Liest“ bleibt an zweiter Stelle."], "reason": ["Was zählt beim Umstellen als ein Teil?", "„Am Abend“ zusammen", "Jeder einzelne Buchstabe", "Die ganze Zeitangabe wird gemeinsam verschoben."], "reflect": "Lege die Satzteile auf Zetteln und probiere beide Reihenfolgen aus."}
+    ]
+  },
+  "D4.01": {
+    "routes": [
+      ["Beide Anliegen festhalten", "Im Klassenrat möchte eine Gruppe Musik bei der Jause hören. Eine andere möchte ungestört reden. Fass beide Anliegen neutral zusammen.", "Was gibt die beiden Wünsche fair wieder?", "Ein Teil wünscht sich Musik. Ein anderer Teil braucht Ruhe zum Reden.", "Die einen haben recht, die anderen mögen keinen Spaß.", "Die Aussage über Musik und Ruhe hält beide Wünsche fest, ohne jemandem Absichten zu unterstellen."],
+      ["Gesprächsrecht einfordern", "Zwei sprechen gleichzeitig. Du leitest das Gespräch und möchtest beide Meinungen hören.", "Welche Ansage hilft?", "Bitte nacheinander. Erst beendet das erste Kind seinen Gedanken, dann kommt das zweite an die Reihe.", "Sprecht lauter, sonst kann ich niemanden hören.", "Die Ansage setzt eine Reihenfolge und sichert beiden eine Gelegenheit zum Sprechen."]
+    ],
+    "transfer": ["Euer Klassenrat einigt sich: Die Bastelkiste soll ab morgen in der Pause ausgeliehen werden. Ein Kind gibt sie beim Regal aus und nimmt sie danach zurück. Welcher Beschluss hält das Wesentliche fest?", "Ab morgen gibt ein Kind die Bastelkiste in der Pause am Regal aus und nimmt sie danach zurück.", "Ab morgen benutzen wir die Bastelkiste irgendwie gemeinsam.", "Der Beschluss zur Bastelkiste nennt Beginn, Ablauf und Verantwortung."],
+    "reflect": "Spielt einen Klassenrat über einen ruhigen Platz im Gang. Wechselt die Rollen und schreibt den Beschluss so auf, dass abwesende Kinder ihn verstehen.",
+    "reason": ["Was gehört in einen Beschluss, der morgen umgesetzt werden soll?", "Ein klarer Auftrag mit Zeitpunkt, Ort und Zuständigkeit.", "Vor allem die Gründe für die Besprechung.", "Abwesende Kinder können mit einem konkreten Beschluss nachvollziehen, was gilt und wer handelt."]
+  },
+  "D4.02": {
+    "routes": [
+      ["Beobachtung von Erklärung trennen", "Du reibst einen Luftballon an Wolle und hältst ihn an Papierstreifen. Zwei Streifen heben sich. Berichte zuerst nur, was du siehst.", "Welcher Satz nennt eine Beobachtung?", "Zwei Papierstreifen richten sich zum Ballon auf.", "Im Ballon treiben winzige Magnete.", "Die Bewegung ist sichtbar. Die Magnete wären eine Vermutung und wurden nicht beobachtet."],
+      ["Eine Rückfrage verständlich beantworten", "Du erklärst einer jüngeren Gruppe eine Sanduhr. Ein Kind fragt, wo der Sand durchrinnt. Nutze eine Geste.", "Welche Antwort passt am besten?", "Sieh hier in der Mitte. Durch diese enge Stelle rieselt der Sand.", "Der Zeitmesser arbeitet durch Partikeltransport.", "Zeigen und ein geläufiges Verb machen die Stelle und die Bewegung verständlich."]
+    ],
+    "transfer": ["Du stellst ein Papierboot vor, das nach einiger Zeit tiefer im Wasser liegt. Jemand fragt, ob du gesehen hast, dass das Papier nass wurde. Was ist eine klare Antwort?", "Ja. Zuerst blieb es hell. Später sah ich dunkle, feuchte Stellen an den Rändern.", "Es wurde sicher gleich überall nass, weil Papier immer sofort sinkt.", "Die Antwort zu den feuchten Stellen nennt die Veränderungen in ihrer zeitlichen Reihenfolge."],
+    "reflect": "Berichte über Eis, das auf einem Teller schmilzt. Trenne Beobachtung und Vermutung und beantworte eine Rückfrage mit einer passenden Geste.",
+    "reason": ["Woran erkennt man in einer Antwort eine Beobachtung?", "Sie beschreibt, was man sehen oder messen konnte.", "Sie nennt eine mögliche Ursache mit großer Sicherheit.", "Eine Beobachtung hält fest, was wahrnehmbar war. Eine Ursache muss eigens geprüft werden."]
+  },
+  "D4.03": {
+    "routes": [
+      ["Zwei Bedingungen nacheinander prüfen", "Lies die Angebote: „Rätselrunde, Eintritt frei, ab 8 Jahren. Figurenwerkstatt, ab 8 Jahren, 3 Euro. Spielenachmittag, Eintritt frei, ab 10 Jahren.“ Du suchst ein kostenloses Angebot für Achtjährige.", "Welcher Eintrag erfüllt beide Bedingungen?", "Rätselrunde", "Figurenwerkstatt", "Beide passen zum Alter. Nur die Rätselrunde ist kostenlos."],
+      ["Wortbedeutungen unterscheiden", "Im Wörterbuch steht bei „Platte“ flacher Gegenstand oder Tonträger. Lies: „Die Tischlerin legte die dicke Platte auf zwei Böcke.“", "Welche Bedeutung passt hier?", "Ein flaches Stück Werkstoff", "Eine Schallplatte zum Musikhören", "Die Werkstatt und die Böcke sprechen für eine Werkstoffplatte. Der Satz liefert die passende Bedeutung."]
+    ],
+    "transfer": ["„Werkraum: Mittwoch 14 Uhr, nur mit Begleitung. Sporthalle: Mittwoch 16 Uhr, auch ohne Begleitung erlaubt. Leseraum: Freitag 16 Uhr, auch ohne Begleitung erlaubt.“ Welche Zeile liest du genau, wenn du am Mittwoch ohne Begleitung kommen möchtest?", "Sporthalle: Mittwoch 16 Uhr, auch ohne Begleitung erlaubt.", "Leseraum: Freitag 16 Uhr, auch ohne Begleitung erlaubt.", "Suche zuerst nach Mittwoch und prüfe dann die Bedingungen für den Einlass."],
+    "reflect": "Suche in einem Aushang nach einem Angebot, das zwei Bedingungen erfüllen muss. Schlage dabei ein unbekanntes Wort nach und erkläre es im passenden Zusammenhang.",
+    "reason": ["Wie gehst du bei der Suche mit zwei Bedingungen vor?", "Ich finde passende Zeilen und prüfe in ihnen auch die zweite Bedingung.", "Ich nehme die erste Zeile, die eine Bedingung erfüllt.", "Beide Bedingungen sind erforderlich. Suchwörter helfen beim Überfliegen, genaues Lesen bei der Entscheidung."],
+    "variants": [
+      {"tasks": [2], "transfer": ["„Die Bank vor der Schule wurde frisch gestrichen.“ Was ist mit „Bank“ am ehesten gemeint?", "Eine Sitzbank", "Ein Geldinstitut", "Das Streichen und der Platz vor der Schule sprechen für eine Sitzgelegenheit."], "reason": ["Welche Strategie hilft bei mehreren möglichen Bedeutungen?", "Die übrigen Wörter im Satz nutzen.", "Immer die erste Bedeutung nehmen, die mir einfällt.", "Der Zusammenhang hilft dir, zwischen mehreren Bedeutungen zu wählen."], "reflect": "Schreibe einen Satz mit der anderen Bedeutung von „Bank“."}
+    ]
+  },
+  "D4.04": {
+    "routes": [
+      ["Meldung oder Gedicht", "Vergleiche „Am Mittwoch eröffnet im Park ein neuer Spielplatz“ und „Der Wind am Zaun / beginnt zu raunen“. Prüfe, wie die beiden Texte gebaut sind.", "Welcher Ausschnitt arbeitet mit Verszeilen und einem sprachlichen Bild?", "Der Ausschnitt über den Wind", "Der Ausschnitt zur Eröffnung", "Die Zeilen und der Wind, der wie ein Mensch raunt, passen zu einem Gedicht."],
+      ["Eine Empfehlung begründen", "Jemand mag Geschichten mit überraschenden Enden. Du kennst eine Geschichte, in der ein vermeintliches Monster nur ein Schatten ist.", "Welche Empfehlung erklärt deine Wahl?", "Lies diese Geschichte, wenn du Überraschungen magst. Der Schatten führt dich zuerst auf eine falsche Spur.", "Lies sie, weil die Seiten Zahlen haben.", "Die Empfehlung verbindet ein Merkmal des Textes mit dem Leseinteresse der Person."]
+    ],
+    "transfer": ["Du liest: „Samira schob die Tür auf. Hinter dem Vorhang raschelte es. Sie wagte kaum zu atmen.“ Woran erkennst du eine Erzählung?", "Eine Figur handelt in einer Szene, deren Spannung sich steigert.", "Der Text nennt verbindliche Arbeitsschritte für die Lesenden.", "Handlung, Figur und Spannung sind Hinweise auf einen Erzähltext."],
+    "reflect": "Vergleiche die ersten Sätze einer digitalen Geschichte und eines Sachbuchs. Beschreibe je ein Merkmal und sag, wem du welchen Text empfehlen würdest.",
+    "reason": ["Woran unterscheidest du hier eine Erzählung von einer Anleitung?", "Ich prüfe, ob eine Handlung mit einer Figur erzählt oder ein Arbeitsablauf erklärt wird.", "Ich prüfe nur, welcher Text mehr Sätze hat.", "Die Textgattungen unterscheiden sich hier durch Aufbau und Zweck."]
+  },
+  "D4.05": {
+    "routes": [
+      ["Angaben aus zwei Quellen abgleichen", "Ein altes Plakat nennt für das Schulfest Samstag, 10 Uhr. Die aktuelle Mitteilung der Schule meldet: „Beginn auf 11 Uhr verschoben.“", "Welche Uhrzeit übernimmst du in eine Nachricht?", "11 Uhr", "10 Uhr", "Die neuere Mitteilung ändert ausdrücklich den Beginn. Nenne in deiner Notiz, woher die Angabe stammt."],
+      ["Wörter nach Absicht wählen", "Für ein Plakat zum Zeichentreffen kannst du sachlich informieren oder Lust aufs Mitmachen machen. Zeit und Ort sind schon am Plakat.", "Welcher Zusatz lädt zum Mitmachen ein?", "Komm vorbei und gestalte mit uns ein buntes Bild!", "Das Material wird monatlich inventarisiert.", "Die direkte Einladung spricht das Publikum an und nennt, was es dort tun kann."]
+    ],
+    "transfer": ["Eine Skizze zeigt den Werkraum im Erdgeschoss. Laut aktueller Mitteilung startet die Papierwerkstatt um 13 Uhr. Welche kurze Information hilft neuen Kindern, hinzufinden?", "Die Papierwerkstatt beginnt um 13 Uhr im Werkraum im Erdgeschoss.", "Im Erdgeschoss wird es lustig. Schau irgendwann vorbei!", "Die Fassung verbindet Zeit und Ort aus den beiden Quellen und erfüllt damit den Informationszweck."],
+    "reflect": "Plane aus zwei erfundenen Quellen zuerst eine sachliche Meldung über einen Büchertausch. Schreibe danach eine einladende Überschrift und erkläre, für wen sie gedacht ist.",
+    "reason": ["Wie verbindest du die beiden Quellen für den Infozettel?", "Ich entnehme jeder Quelle die Angabe, für die sie zuständig ist.", "Ich nehme nur die Quelle, in der mehr Wörter stehen.", "Eine Skizze und eine Mitteilung können verschiedene Fragen beantworten und sich ergänzen."]
+  },
+  "D4.06": {
+    "routes": [
+      ["Eine gelungene Stelle übertragen", "„Frische Semmeln dufteten bis vor die Tür.“ beschreibt einen Eindruck genauer als „Es war angenehm.“ Nutze dasselbe Merkmal für einen Sommertag.", "Welche Fassung beschreibt einen Sinneseindruck?", "Die Steinbank fühlte sich warm an.", "Es war wirklich besonders.", "Das Fühlen macht die Wärme konkret. Dadurch kann man sich den Tag vorstellen."],
+      ["In zwei Durchgängen prüfen", "Lies: „Wir treffen uns an der Haltesteele.“ Die Einladung lässt Ortsname und Uhrzeit offen. Prüfe zuerst, was die eingeladenen Kinder wissen müssen.", "Womit beginnst du?", "Ergänze die genaue Haltestelle und die Uhrzeit.", "Ändere nur das falsch geschriebene Wort.", "Die fehlenden Angaben helfen beim Hinkommen. Prüfe danach mit dem Wörterbuch die Schreibweise von „Haltestelle“."]
+    ],
+    "transfer": ["Ein Infotext für Erstklässler beginnt: „Die Abgabefrist für eure Zeichnungen endet Freitag um 12 Uhr.“ Die Zeit stimmt. Wie behältst du sie bei und machst den Satz leichter verständlich?", "Gib deine Zeichnung bis Freitag um 12 Uhr ab.", "Reich die kreative Arbeit fristgerecht ein.", "„Gib deine Zeichnung … ab“ ist einfach formuliert und nennt die genaue Zeit."],
+    "reflect": "Überarbeite eine erfundene Museumsnachricht für jüngere Kinder. Markiere je eine gelungene und eine unklare Stelle und nutze beim Verbessern ein Wörterbuch.",
+    "reason": ["Was prüfst du nach der Überarbeitung für jüngere Kinder?", "Ob sie die Handlung verstehen und die Sachangabe vollständig erhalten blieb.", "Ob der Satz möglichst kurz ist, auch wenn eine Angabe wegfällt.", "Ein klarerer Satz soll dieselbe wichtige Information zugänglich machen."]
+  },
+  "D4.07": {
+    "routes": [
+      ["Den letzten Laut hörbar machen", "Sprich „Dieb“ und „Diebe“. Vergleiche den letzten Mitlaut der Einzahl mit der Mehrzahl.", "Warum schreibst du am Ende ein b?", "Weil ich in „Diebe“ b vor dem e höre.", "Weil „Dieb“ nur eine Silbe hat.", "Die längere Form macht den Mitlaut hörbar. Eine Silbe beschreibt keine bestimmte Endschreibung."],
+      ["Die Grundform suchen", "Vergleiche „er trägt“ und „tragen“. Suche die Stelle, an der der Selbstlaut wechselt.", "Was begründet das ä?", "Das a im verwandten „tragen“", "Das t am Wortende", "Die Grundform „tragen“ zeigt, dass das ä zur Wortfamilie mit a gehört."]
+    ],
+    "transfer": ["Schreibe „Früh am Morgen … der Hahn.“ Du weißt, dass die Grundform „krähen“ lautet. Welche Form passt?", "kräht", "kreet", "Das geschriebene äh der Grundform bleibt in „kräht“ erhalten. Das t zeigt hier die Form für „er“."],
+    "reflect": "Wähle ein Wort, dessen Endlaut du verlängern kannst, und ein Verb mit verändertem Selbstlaut. Schreib die verwandten Formen auf und begründe die Schreibung.",
+    "reason": ["Wie hilft die bekannte Grundform beim Schreiben?", "Sie zeigt einen Wortteil, der in der gebeugten Form erhalten bleibt.", "Sie zeigt, dass jede Form genau so endet wie das Grundwort.", "Formverwandte Wörter teilen oft eine Schreibung. Die Endung kann sich beim Beugen ändern."]
+  },
+  "D4.08": {
+    "routes": [
+      ["Zwei Schreibweisen mit einem Eintrag prüfen", "Du willst „Rhythmus“ schreiben. Nutze ein Wörterbuch und markiere nach dem Nachschlagen die ungewöhnlichen Buchstaben.", "Welcher Anfang stimmt mit dem Wörterbucheintrag überein?", "Rhy-", "Rhi-", "Der Eintrag beginnt mit „Rhy“. Sieh auch auf die Schreibung „th“ in der Mitte."],
+      ["Einen Vorschlag nach der Bedeutung prüfen", "Die Korrekturhilfe schlägt für „Ich kann wieder mitspielen“ das Wort „wider“ vor. Im Wörterbuch steht „wieder = erneut“ und „wider = gegen“.", "Welche Form passt im Satz?", "wieder", "wider", "Die Aussage meint erneut mitspielen. Die Bedeutung hilft dir, den Vorschlag zu prüfen."]
+    ],
+    "transfer": ["Im Entwurf steht „Der Wecker klingelt jeden Morgen zum gleichen Zeitpunkt.“ Beim Prüfen bist du zwischen „Wecker“ und „Weker“ unsicher. Welche Begründung passt?", "Das betonte e ist kurz. Zwischen e und der Endung steht hier ck. Das Wörterbuch bestätigt „Wecker“.", "Endet ein Wort auf „er“, schreibt man davor immer ein einzelnes k.", "Die Schreibung mit ck passt zum kurzen betonten e. Die Endung „er“ entscheidet hier nicht über ck."],
+    "reflect": "Schreib „der Kamm“ und „die Qualle“ aus dem Kopf. Begründe jeweils eine schwierige Stelle und bestätige beide Schreibweisen mit einem Wörterbuch.",
+    "reason": ["Warum ist es sinnvoll, Laut und Wörterbucheintrag gemeinsam zu prüfen?", "Ich kann eine Regel anwenden und die Schreibung für das einzelne Wort kontrollieren.", "Im Wörterbuch finde ich nur die Bedeutung, die Schreibweise muss ich raten.", "Eine Regel gibt dir einen begründeten Hinweis. Der Eintrag bestätigt die genaue Schreibweise."]
+  },
+  "D4.09": {
+    "routes": [
+      ["Das Grundwort bestimmt den Gegenstand", "Vergleiche „Küchentisch“ und „Tischküche“. Achte darauf, welches Wort am Ende steht.", "Welches Wort bezeichnet einen Tisch?", "Küchentisch", "Tischküche", "Das Grundwort „Tisch“ steht am Ende. Der erste Teil sagt, wo der Tisch hingehört."],
+      ["Bedeutungsnuancen prüfen", "Vergleiche „glitzern“ und „glühen“. Denk an viele kurze Lichtpunkte und an ein heißes Stück Metall.", "Welches Verb passt zu Sonnenlicht auf vielen Eiskristallen?", "glitzern", "glühen", "„glitzern“ bezeichnet hier viele kleine Lichtreflexe. „glühen“ passt etwa zu einem heißen Metallstück."]
+    ],
+    "transfer": ["Im Bericht soll stehen, dass ein Fahrrad auf losem Schotter mehrmals seitlich hin und her schwankt. Welches Wort trifft die Bewegung am besten?", "schlingern", "rollen", "„Schlingern“ beschreibt schwankende Bewegungen zur Seite. „Rollen“ sagt nur, dass sich etwas auf Rädern fortbewegt."],
+    "reflect": "Bilde zwei Zusammensetzungen mit „Wasser“ und erkläre ihr Grundwort. Verwende danach zwei ähnliche Verben in passenden Sätzen und erkläre den Unterschied.",
+    "reason": ["Wie findest du ein treffendes Verb für die Bewegung?", "Ich suche ein Verb, das auch die besondere Richtung oder Art der Bewegung enthält.", "Ich verwende grundsätzlich das häufigste Bewegungswort.", "Ähnliche Verben können unterschiedliche Einzelheiten ausdrücken. Diese Unterschiede machen den Bericht genauer."],
+    "variants": [
+      {"tasks": [1, 2], "transfer": ["Ein „Regenschirm“ gehört zu welcher Gruppe?", "Zu den Schirmen", "Zu den Niederschlägen", "Es ist ein Schirm, der vor Regen schützt."], "reason": ["Welcher Teil bestimmt die Art des Gegenstands?", "Das Grundwort „Schirm“", "Das Bestimmungswort „Regen“", "Das Grundwort steht am Ende und bestimmt auch den Artikel."], "reflect": "Vergleiche „Gartenhaus“ und „Hausgarten“."}
+    ]
+  },
+  "D4.10": {
+    "routes": [
+      ["Direkte Rede aufschreiben", "Hör: Nuri ruft, dass der Vorhang aufgeht. Schreibe nur das in Anführungszeichen, was Nuri sagt.", "Welche Fassung zeigt die direkte Rede richtig?", "Nuri ruft: „Der Vorhang geht auf!“", "„Nuri ruft: Der Vorhang geht auf!“", "Der Begleitsatz steht vor dem Doppelpunkt. Die Anführungszeichen umschließen nur die gerufenen Wörter."],
+      ["Prädikat und Zeitform finden", "Lies „Gestern ist das Boot ans Ufer getrieben.“ Suche zuerst nach den beiden Teilen, die das Geschehen ausdrücken.", "Welche Wörter bilden hier zusammen das Prädikat?", "ist getrieben", "Gestern ans Ufer", "Im Perfekt bilden die Hilfsform „ist“ und das Partizip „getrieben“ zusammen das Prädikat."]
+    ],
+    "transfer": ["„Der Trainer reicht dem Kind die Flasche.“ Welches Satzglied antwortet auf „Was reicht der Trainer?“", "die Flasche", "dem Kind", "„Die Flasche“ ist das Akkusativobjekt. „Dem Kind“ antwortet dagegen auf „Wem?“."],
+    "reflect": "Schreib einen kurzen Satz im Perfekt mit zwei Objekten. Danach lass eine Figur mit direkter Rede darauf reagieren und prüfe die Satzzeichen.",
+    "reason": ["Wie prüfst du, welches Objekt du suchst?", "Ich stelle die Frage zum Prädikat und prüfe den passenden Fall.", "Ich nehme immer das Satzglied direkt nach dem Verb.", "Die Frageprobe unterscheidet hier die Objekte. Ihre Position allein ist kein sicherer Hinweis."],
+    "variants": [
+      {"tasks": [1], "transfer": ["Welche Form steht im Perfekt?", "Wir sind mit dem Bus gefahren.", "Wir fuhren mit dem Bus.", "„Sind gefahren“ setzt sich aus zwei Teilen zusammen."], "reason": ["Welche beiden Teile gehören zusammen?", "Eine Form von „sein“ und das Partizip „gefahren“", "Zwei Nomen", "„Sind“ ist hier das Hilfsverb. „Gefahren“ ist das Partizip."], "reflect": "Setze den Satz ins Präsens und vergleiche die Verbformen."},
+      {"tasks": [2], "transfer": ["Nina sagt genau diese Worte. „Ich bin da.“ Wie schreibst du sie mit vorangestelltem Begleitsatz auf?", "Nina sagt: „Ich bin da.“", "Nina sagt „Ich bin da“.", "Der Begleitsatz endet hier mit einem Doppelpunkt. Der Punkt steht vor dem schließenden Anführungszeichen."], "reason": ["Woran erkennst du den genauen Wortlaut?", "Er steht zwischen Anführungszeichen.", "Er steht vor dem Namen der Sprecherin.", "Die Anführungszeichen zeigen den Anfang und das Ende des Gesagten."], "reflect": "Schreibe eine zweite Äußerung mit vorangestelltem Begleitsatz."}
+    ]
+  }
+}

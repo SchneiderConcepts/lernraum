@@ -1,0 +1,2934 @@
+{
+  "version": 1,
+  "number": [
+    {
+      "id": "quantity-7",
+      "competency": "quantity",
+      "kind": "quantity",
+      "value": 7,
+      "transfer": false,
+      "range": 10
+    },
+    {
+      "id": "split-8",
+      "competency": "decomposition",
+      "kind": "decomposition",
+      "value": 8,
+      "part": 3,
+      "transfer": false,
+      "range": 10
+    },
+    {
+      "id": "bundle-10",
+      "competency": "bundling",
+      "kind": "bundle",
+      "value": 10,
+      "part": 0,
+      "transfer": false,
+      "range": 10
+    },
+    {
+      "id": "unbundle-10",
+      "competency": "unbundling",
+      "kind": "unbundle",
+      "value": 10,
+      "part": 1,
+      "transfer": false,
+      "range": 10
+    },
+    {
+      "id": "represent-6",
+      "competency": "place-value",
+      "kind": "build",
+      "value": 6,
+      "transfer": true,
+      "range": 10
+    },
+    {
+      "id": "quantity-13",
+      "competency": "quantity",
+      "kind": "quantity",
+      "value": 13,
+      "transfer": false,
+      "range": 20
+    },
+    {
+      "id": "split-17",
+      "competency": "decomposition",
+      "kind": "decomposition",
+      "value": 17,
+      "part": 7,
+      "transfer": false,
+      "range": 20
+    },
+    {
+      "id": "bundle-20",
+      "competency": "bundling",
+      "kind": "bundle",
+      "value": 20,
+      "part": 0,
+      "transfer": false,
+      "range": 20
+    },
+    {
+      "id": "unbundle-20",
+      "competency": "unbundling",
+      "kind": "unbundle",
+      "value": 20,
+      "part": 1,
+      "transfer": false,
+      "range": 20
+    },
+    {
+      "id": "represent-19",
+      "competency": "place-value",
+      "kind": "place",
+      "value": 19,
+      "part": 0,
+      "transfer": false,
+      "range": 20
+    },
+    {
+      "id": "bundle-10-transfer",
+      "competency": "bundling",
+      "kind": "bundle",
+      "value": 10,
+      "part": 0,
+      "transfer": true,
+      "range": 20
+    },
+    {
+      "id": "quantity-44",
+      "competency": "quantity",
+      "kind": "quantity",
+      "value": 44,
+      "transfer": false,
+      "range": 100
+    },
+    {
+      "id": "split-47",
+      "competency": "decomposition",
+      "kind": "decomposition",
+      "value": 47,
+      "part": 40,
+      "transfer": false,
+      "range": 100
+    },
+    {
+      "id": "bundle-90",
+      "competency": "bundling",
+      "kind": "bundle",
+      "value": 90,
+      "part": 0,
+      "transfer": false,
+      "range": 100
+    },
+    {
+      "id": "unbundle-60",
+      "competency": "unbundling",
+      "kind": "unbundle",
+      "value": 60,
+      "part": 1,
+      "transfer": false,
+      "range": 100
+    },
+    {
+      "id": "represent-72",
+      "competency": "place-value",
+      "kind": "place",
+      "value": 72,
+      "part": 1,
+      "transfer": false,
+      "range": 100
+    },
+    {
+      "id": "bundle-100-transfer",
+      "competency": "bundling",
+      "kind": "bundle",
+      "value": 100,
+      "part": 1,
+      "transfer": true,
+      "range": 100
+    },
+    {
+      "id": "quantity-81",
+      "competency": "quantity",
+      "kind": "quantity",
+      "value": 81,
+      "transfer": false,
+      "range": 1000
+    },
+    {
+      "id": "split-310",
+      "competency": "decomposition",
+      "kind": "decomposition",
+      "value": 310,
+      "part": 300,
+      "transfer": false,
+      "range": 1000
+    },
+    {
+      "id": "bundle-200",
+      "competency": "bundling",
+      "kind": "bundle",
+      "value": 200,
+      "part": 1,
+      "transfer": false,
+      "range": 1000
+    },
+    {
+      "id": "unbundle-300",
+      "competency": "unbundling",
+      "kind": "unbundle",
+      "value": 300,
+      "part": 2,
+      "transfer": false,
+      "range": 1000
+    },
+    {
+      "id": "represent-342",
+      "competency": "place-value",
+      "kind": "place",
+      "value": 342,
+      "part": 2,
+      "transfer": false,
+      "range": 1000
+    },
+    {
+      "id": "represent-102-transfer",
+      "competency": "place-value",
+      "kind": "place",
+      "value": 102,
+      "part": 0,
+      "transfer": true,
+      "range": 1000
+    },
+    {
+      "id": "represent-405",
+      "competency": "place-value",
+      "kind": "place",
+      "value": 405,
+      "part": 1,
+      "range": 1000,
+      "transfer": false
+    },
+    {
+      "id": "split-16",
+      "competency": "decomposition",
+      "kind": "decomposition",
+      "value": 16,
+      "part": 6,
+      "range": 20,
+      "transfer": false
+    },
+    {
+      "id": "split-36",
+      "competency": "decomposition",
+      "kind": "decomposition",
+      "value": 36,
+      "part": 30,
+      "range": 100,
+      "transfer": false
+    },
+    {
+      "id": "split-420",
+      "competency": "decomposition",
+      "kind": "decomposition",
+      "value": 420,
+      "part": 400,
+      "range": 1000,
+      "transfer": false
+    },
+    {
+      "id": "number-predecessor-20",
+      "range": 20,
+      "kind": "predecessor",
+      "competency": "number.neighbors",
+      "value": 10
+    },
+    {
+      "id": "number-successor-20",
+      "range": 20,
+      "kind": "successor",
+      "competency": "number.neighbors",
+      "value": 9
+    },
+    {
+      "id": "number-compare-20",
+      "range": 20,
+      "kind": "compare",
+      "competency": "number.compare",
+      "value": 12,
+      "part": 17
+    },
+    {
+      "id": "number-sequence-20",
+      "range": 20,
+      "kind": "sequence",
+      "competency": "number.sequence",
+      "value": 3,
+      "part": 2
+    },
+    {
+      "id": "number-nextTen-20",
+      "range": 20,
+      "kind": "nextTen",
+      "competency": "number.round-boundary",
+      "value": 13
+    },
+    {
+      "id": "number-predecessor-100",
+      "range": 100,
+      "kind": "predecessor",
+      "competency": "number.neighbors",
+      "value": 80
+    },
+    {
+      "id": "number-successor-100",
+      "range": 100,
+      "kind": "successor",
+      "competency": "number.neighbors",
+      "value": 69
+    },
+    {
+      "id": "number-compare-100",
+      "range": 100,
+      "kind": "compare",
+      "competency": "number.compare",
+      "value": 49,
+      "part": 51
+    },
+    {
+      "id": "number-sequence-100",
+      "range": 100,
+      "kind": "sequence",
+      "competency": "number.sequence",
+      "value": 91,
+      "part": -3
+    },
+    {
+      "id": "number-nextTen-100",
+      "range": 100,
+      "kind": "nextTen",
+      "competency": "number.round-boundary",
+      "value": 73
+    },
+    {
+      "id": "number-nextHundred-100",
+      "range": 100,
+      "kind": "nextHundred",
+      "competency": "number.round-boundary",
+      "value": 87
+    },
+    {
+      "id": "number-predecessor-1000",
+      "range": 1000,
+      "kind": "predecessor",
+      "competency": "number.neighbors",
+      "value": 300
+    },
+    {
+      "id": "number-successor-1000",
+      "range": 1000,
+      "kind": "successor",
+      "competency": "number.neighbors",
+      "value": 699
+    },
+    {
+      "id": "number-compare-1000",
+      "range": 1000,
+      "kind": "compare",
+      "competency": "number.compare",
+      "value": 609,
+      "part": 690
+    },
+    {
+      "id": "number-sequence-1000",
+      "range": 1000,
+      "kind": "sequence",
+      "competency": "number.sequence",
+      "value": 390,
+      "part": 40
+    },
+    {
+      "id": "number-nextTen-1000",
+      "range": 1000,
+      "kind": "nextTen",
+      "competency": "number.round-boundary",
+      "value": 897
+    },
+    {
+      "id": "number-nextHundred-1000",
+      "range": 1000,
+      "kind": "nextHundred",
+      "competency": "number.round-boundary",
+      "value": 632
+    },
+    {
+      "id": "number-predecessor-1000000",
+      "range": 1000000,
+      "kind": "predecessor",
+      "competency": "number.neighbors",
+      "value": 700000
+    },
+    {
+      "id": "number-successor-1000000",
+      "range": 1000000,
+      "kind": "successor",
+      "competency": "number.neighbors",
+      "value": 999999
+    },
+    {
+      "id": "number-compare-1000000",
+      "range": 1000000,
+      "kind": "compare",
+      "competency": "number.compare",
+      "value": 589201,
+      "part": 598201
+    },
+    {
+      "id": "number-sequence-1000000",
+      "range": 1000000,
+      "kind": "sequence",
+      "competency": "number.sequence",
+      "value": 810000,
+      "part": -40000
+    },
+    {
+      "id": "number-nextTen-1000000",
+      "range": 1000000,
+      "kind": "nextTen",
+      "competency": "number.round-boundary",
+      "value": 547829
+    },
+    {
+      "id": "number-nextHundred-1000000",
+      "range": 1000000,
+      "kind": "nextHundred",
+      "competency": "number.round-boundary",
+      "value": 999941
+    },
+    {
+      "id": "place-507206",
+      "range": 1000000,
+      "kind": "place",
+      "value": 507206,
+      "part": 5,
+      "competency": "place-value"
+    },
+    {
+      "id": "place-840029",
+      "range": 1000000,
+      "kind": "place",
+      "value": 840029,
+      "part": 4,
+      "competency": "place-value"
+    },
+    {
+      "id": "place-1000000",
+      "range": 1000000,
+      "kind": "place",
+      "value": 1000000,
+      "part": 6,
+      "competency": "place-value"
+    },
+    {
+      "id": "bundle-10-thousands",
+      "range": 1000000,
+      "kind": "bundle",
+      "value": 120000,
+      "part": 3,
+      "competency": "bundling"
+    },
+    {
+      "id": "unbundle-1-hundred-thousand",
+      "range": 1000000,
+      "kind": "unbundle",
+      "value": 650210,
+      "part": 5,
+      "competency": "unbundling"
+    },
+    {
+      "id": "split-420050",
+      "range": 1000000,
+      "kind": "decomposition",
+      "value": 420050,
+      "part": 400000,
+      "competency": "decomposition"
+    }
+  ],
+  "language": [
+    {
+      "id": "letters-rose",
+      "grade": 1,
+      "kind": "letters",
+      "competency": "language.grapheme.recognition",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-prototype-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "s"
+        },
+        {
+          "id": "tile-2",
+          "label": "e"
+        },
+        {
+          "id": "tile-3",
+          "label": "R"
+        },
+        {
+          "id": "tile-4",
+          "label": "o"
+        }
+      ],
+      "title": "Rose bauen",
+      "prompt": "Baue das Wort Rose aus Buchstaben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "R",
+          "o",
+          "s",
+          "e"
+        ]
+      },
+      "hint": "Schau auf den ersten Buchstaben. Mit welchem beginnt Rose?",
+      "example": "Das Wort Hase beginnt mit H. Danach kommen a, s und e."
+    },
+    {
+      "id": "letters-scarf",
+      "grade": 1,
+      "kind": "letters",
+      "competency": "language.grapheme.recognition",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-prototype-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "l"
+        },
+        {
+          "id": "tile-2",
+          "label": "a"
+        },
+        {
+          "id": "tile-3",
+          "label": "Sch"
+        },
+        {
+          "id": "tile-4",
+          "label": "S"
+        }
+      ],
+      "title": "Schal bauen",
+      "prompt": "Baue das Wort Schal. Sch bleibt als Baustein zusammen.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Sch",
+          "a",
+          "l"
+        ]
+      },
+      "hint": "Beginne mit dem Baustein aus drei Buchstaben.",
+      "example": "Auch das Wort Schule beginnt mit dem Baustein Sch."
+    },
+    {
+      "id": "syllables-flower",
+      "grade": 1,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-prototype-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "me"
+        },
+        {
+          "id": "tile-2",
+          "label": "Bl"
+        },
+        {
+          "id": "tile-3",
+          "label": "Blu"
+        }
+      ],
+      "title": "Blume zerlegen",
+      "prompt": "Sag Blume langsam. Leg die Silben der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Blu",
+          "me"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Achte auf den ersten Teil.",
+      "example": "Bei Lampe hörst du zuerst Lam und dann pe."
+    },
+    {
+      "id": "syllables-table",
+      "grade": 2,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-prototype-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "fel"
+        },
+        {
+          "id": "tile-2",
+          "label": "Taf"
+        },
+        {
+          "id": "tile-3",
+          "label": "Ta"
+        }
+      ],
+      "title": "Tafel zerlegen",
+      "prompt": "Sag Tafel langsam. Leg die Silben der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Ta",
+          "fel"
+        ]
+      },
+      "transfer": true,
+      "hint": "Achte beim langsamen Sprechen auf die beiden Teile.",
+      "example": "Das Wort Rose besteht aus den Teilen Ro und se."
+    },
+    {
+      "id": "words-rabbit",
+      "grade": 1,
+      "kind": "words",
+      "competency": "language.word.formation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-prototype-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "se"
+        },
+        {
+          "id": "tile-2",
+          "label": "Ha"
+        },
+        {
+          "id": "tile-3",
+          "label": "sa"
+        }
+      ],
+      "title": "Hase aus Silben bauen",
+      "prompt": "Baue Hase aus zwei Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Ha",
+          "se"
+        ]
+      },
+      "hint": "Sprich das Wort in zwei Teilen. Welchen hörst du zuerst?",
+      "example": "Aus Ro und se entsteht Rose."
+    },
+    {
+      "id": "words-door",
+      "grade": 2,
+      "kind": "words",
+      "competency": "language.word.formation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-prototype-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Tür"
+        },
+        {
+          "id": "tile-2",
+          "label": "Garten"
+        },
+        {
+          "id": "tile-3",
+          "label": "Haus"
+        }
+      ],
+      "title": "Haustür bauen",
+      "prompt": "Welche zwei Wörter stecken in Haustür? Leg sie der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Haus",
+          "Tür"
+        ]
+      },
+      "hint": "Die Tür gehört zum Haus. Welches Wort steht zuerst?",
+      "example": "Garten und Tür ergeben zusammen Gartentür."
+    },
+    {
+      "id": "words-january",
+      "grade": 3,
+      "kind": "words",
+      "competency": "language.vocabulary.comprehension",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german",
+        "at-january-variant"
+      ],
+      "usage": "original-prototype-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Februar"
+        },
+        {
+          "id": "tile-2",
+          "label": "Januar"
+        },
+        {
+          "id": "tile-3",
+          "label": "Jänner"
+        }
+      ],
+      "title": "Der erste Monat",
+      "prompt": "Wie heißt der erste Monat im Jahr?",
+      "validation": {
+        "strategy": "dictionary",
+        "entries": [
+          "january"
+        ],
+        "acceptedVariants": [
+          "Jänner",
+          "Januar"
+        ]
+      },
+      "hint": "Welcher Monat beginnt direkt nach Silvester?",
+      "example": "Für denselben Monat können im deutschen Sprachraum verschiedene Namen üblich sein."
+    },
+    {
+      "id": "sentences-actions",
+      "grade": 2,
+      "kind": "sentences",
+      "competency": "language.sentence.formation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-prototype-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "malt"
+        },
+        {
+          "id": "tile-2",
+          "label": "Amir"
+        },
+        {
+          "id": "tile-3",
+          "label": "liest"
+        },
+        {
+          "id": "tile-4",
+          "label": "und"
+        },
+        {
+          "id": "tile-5",
+          "label": "."
+        },
+        {
+          "id": "tile-6",
+          "label": "Mia"
+        }
+      ],
+      "title": "Zwei Handlungen verbinden",
+      "prompt": "Mia liest. Amir malt. Mach daraus einen Satz mit „und“. Du kannst mit Mia oder Amir anfangen.",
+      "validation": {
+        "strategy": "structure",
+        "blocks": [
+          [
+            "Mia",
+            "liest"
+          ],
+          [
+            "Amir",
+            "malt"
+          ]
+        ],
+        "connector": "und",
+        "terminator": "."
+      },
+      "hint": "Wer liest? Wer malt? Leg zuerst einen der beiden kurzen Sätze.",
+      "example": "„Eli baut und Nika zeichnet.“ geht genauso wie „Nika zeichnet und Eli baut.“"
+    },
+    {
+      "id": "sentences-question",
+      "grade": 3,
+      "kind": "sentences",
+      "competency": "language.sentence.formation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-prototype-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "."
+        },
+        {
+          "id": "tile-2",
+          "label": "?"
+        },
+        {
+          "id": "tile-3",
+          "label": "!"
+        }
+      ],
+      "title": "Eine Frage schreiben",
+      "prompt": "Welches Zeichen gehört ans Ende der Frage?",
+      "context": "Kommt Nuri heute",
+      "validation": {
+        "strategy": "rule",
+        "rule": "question-mark"
+      },
+      "hint": "Jemand möchte etwas wissen. Welches Zeichen zeigt eine Frage?",
+      "example": "Die Frage „Wer kommt mit?“ endet mit einem Fragezeichen."
+    },
+    {
+      "id": "instruction-colors",
+      "grade": 2,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-prototype-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Zwei gelbe Würfel in dieselbe Schachtel legen"
+        },
+        {
+          "id": "tile-2",
+          "label": "Drei gelbe Würfel in die Schachtel legen"
+        },
+        {
+          "id": "tile-3",
+          "label": "Drei blaue Würfel in die Schachtel legen"
+        }
+      ],
+      "title": "Würfel in die Schachtel",
+      "context": "Lege zuerst drei blaue Würfel in die Schachtel und füge danach zwei gelbe Würfel hinzu.",
+      "prompt": "Was kommt zuerst? Was kommt dann? Achte auf Zahl, Farbe und Schachtel.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Drei blaue Würfel in die Schachtel legen",
+          "Zwei gelbe Würfel in dieselbe Schachtel legen"
+        ]
+      },
+      "hint": "Suche „zuerst“ und „danach“. Achte bei jedem Schritt auf die Anzahl und die Farbe.",
+      "example": "Lege zuerst vier grüne Steine in einen Becher und dann einen roten dazu. Der grüne Schritt kommt vor dem roten."
+    },
+    {
+      "id": "instruction-marbles",
+      "grade": 2,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-prototype-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Übrige Murmeln zählen"
+        },
+        {
+          "id": "tile-2",
+          "label": "7 Murmeln wegnehmen"
+        },
+        {
+          "id": "tile-3",
+          "label": "7 Murmeln dazulegen"
+        },
+        {
+          "id": "tile-4",
+          "label": "17 Murmeln bereitlegen"
+        }
+      ],
+      "title": "Murmeln und Handlungsschritte",
+      "context": "Mia hat 17 Murmeln. Sie verschenkt sieben davon. Wie viele Murmeln bleiben ihr?",
+      "prompt": "Was macht Mia zuerst? Was kommt dann? Leg die Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "17 Murmeln bereitlegen",
+          "7 Murmeln wegnehmen",
+          "Übrige Murmeln zählen"
+        ]
+      },
+      "hint": "„Verschenkt“ bedeutet hier, dass Mia Murmeln hergibt.",
+      "example": "Bei einer ähnlichen Aufgabe: Wenn Sam zwei Steine hergibt, kommen zwei Steine weg."
+    },
+    {
+      "id": "instruction-plant",
+      "grade": 4,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-prototype-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Kanne wegräumen"
+        },
+        {
+          "id": "tile-2",
+          "label": "Wenig Wasser auf die Erde gießen"
+        },
+        {
+          "id": "tile-3",
+          "label": "Topf auf den Untersetzer stellen"
+        }
+      ],
+      "title": "Eine Pflanze versorgen",
+      "context": "Stelle den Topf zuerst auf den Untersetzer. Gieße danach ein wenig Wasser auf die Erde. Räume zuletzt die Kanne weg.",
+      "prompt": "Leg die drei Schritte der Reihe nach. Schau im Text nach.",
+      "transfer": true,
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Topf auf den Untersetzer stellen",
+          "Wenig Wasser auf die Erde gießen",
+          "Kanne wegräumen"
+        ]
+      },
+      "hint": "Achte auf die Wörter zuerst, danach und zuletzt.",
+      "example": "„Zuletzt“ zeigt dir, welcher Schritt den Auftrag abschließt."
+    },
+    {
+      "id": "reading-window",
+      "grade": 3,
+      "kind": "reading",
+      "competency": "language.reading.comprehension",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-prototype-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Damit keine weiteren Tropfen auf den Sessel fallen"
+        },
+        {
+          "id": "tile-2",
+          "label": "Damit es draußen heller wird"
+        },
+        {
+          "id": "tile-3",
+          "label": "Damit es drinnen lauter wird"
+        }
+      ],
+      "title": "Ein offenes Fenster",
+      "context": "Draußen beginnt es zu regnen. Alex hat das Fenster offen gelassen. Ein Tropfen landet auf dem Sessel.",
+      "prompt": "Warum schließt Alex wahrscheinlich das Fenster?",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Damit keine weiteren Tropfen auf den Sessel fallen"
+        ]
+      },
+      "hint": "Wo ist der Tropfen gelandet?",
+      "example": "Wenn ein Tropfen auf einem Buch landet und das Fenster offen ist, schützt Schließen das Buch vor weiteren Tropfen."
+    },
+    {
+      "id": "reading-lantern",
+      "grade": 3,
+      "kind": "reading",
+      "competency": "language.reading.comprehension",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-prototype-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Damit die Papierlaterne trocken bleibt"
+        },
+        {
+          "id": "tile-2",
+          "label": "Damit der Weg länger wird"
+        },
+        {
+          "id": "tile-3",
+          "label": "Damit es zu regnen beginnt"
+        }
+      ],
+      "title": "Die Papierlaterne",
+      "context": "Elli hat eine Laterne aus Papier gebastelt. Vor der Tür regnet es. Elli trägt die Laterne unter das Dach.",
+      "prompt": "Warum stellt sich Elli wahrscheinlich unter das Dach?",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Damit die Papierlaterne trocken bleibt"
+        ]
+      },
+      "hint": "Überlege, was bei Regen mit Papier passieren kann.",
+      "example": "Ein Blatt bleibt unter einem Dach trocken, wenn draußen Regen darauf fallen würde."
+    },
+    {
+      "id": "spelling-street",
+      "grade": 3,
+      "kind": "spelling",
+      "competency": "language.spelling.strategies",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german",
+        "de-official-sharp-s-2024"
+      ],
+      "usage": "original-prototype-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "ss"
+        },
+        {
+          "id": "tile-2",
+          "label": "ß"
+        },
+        {
+          "id": "tile-3",
+          "label": "s"
+        }
+      ],
+      "title": "Straße schreiben",
+      "prompt": "Was fehlt in „Stra_e“? Wähle den passenden Baustein.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "ß"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Nach einem langen a hörst du hier ein stimmloses s. Welche Schreibung passt dazu?",
+      "example": "Auch in „groß“ steht nach dem langen Vokal ein ß."
+    },
+    {
+      "id": "spelling-effort",
+      "grade": 4,
+      "kind": "spelling",
+      "competency": "language.spelling.strategies",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german",
+        "de-official-spelling-2024"
+      ],
+      "usage": "original-prototype-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "aufwändig"
+        },
+        {
+          "id": "tile-2",
+          "label": "aufwäntig"
+        },
+        {
+          "id": "tile-3",
+          "label": "aufwendig"
+        }
+      ],
+      "title": "Zwei Schreibweisen entdecken",
+      "prompt": "Das Bastelprojekt war sehr ____. Welches Wort passt?",
+      "validation": {
+        "strategy": "alternatives",
+        "sequences": [
+          [
+            "aufwändig"
+          ],
+          [
+            "aufwendig"
+          ]
+        ]
+      },
+      "hint": "Das Wort passt zu Aufwand und zu aufwenden.",
+      "example": "Bei manchen Wörtern lässt das amtliche Regelwerk zwei Schreibweisen zu."
+    },
+    {
+      "id": "grammar-wind",
+      "grade": 4,
+      "kind": "grammar",
+      "competency": "language.grammar.word_classes",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-prototype-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Äste"
+        },
+        {
+          "id": "tile-2",
+          "label": "Wind"
+        },
+        {
+          "id": "tile-3",
+          "label": "biegt"
+        }
+      ],
+      "title": "Was tut der Wind?",
+      "context": "Heute biegt der Wind die Äste.",
+      "prompt": "Was tut der Wind? Wähle das Wort, das es sagt.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "biegt"
+        ]
+      },
+      "hint": "Lies den Satz langsam. Dir hilft die Frage: Was macht der Wind?",
+      "example": "In „Der Hund schläft“ sagt schläft, was der Hund tut."
+    },
+    {
+      "id": "stories-note",
+      "grade": 4,
+      "kind": "stories",
+      "competency": "language.story.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-prototype-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Dort findet Kim den Ball."
+        },
+        {
+          "id": "tile-2",
+          "label": "Kim liest die Nachricht und läuft zur Bank."
+        },
+        {
+          "id": "tile-3",
+          "label": "Kim bemerkt einen Zettel mit einer Nachricht."
+        }
+      ],
+      "title": "Einen Zettel finden",
+      "prompt": "Leg die drei Sätze so, dass eine Geschichte entsteht.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Kim bemerkt einen Zettel mit einer Nachricht.",
+          "Kim liest die Nachricht und läuft zur Bank.",
+          "Dort findet Kim den Ball."
+        ]
+      },
+      "hint": "Welcher Satz erzählt, woher die Nachricht kommt?",
+      "example": "„Dort“ verweist auf einen Ort, der schon genannt wurde."
+    },
+    {
+      "id": "sounds-rhyme",
+      "grade": 1,
+      "kind": "sounds",
+      "competency": "language.sound.comparison",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Hund"
+        },
+        {
+          "id": "tile-2",
+          "label": "Maus"
+        },
+        {
+          "id": "tile-3",
+          "label": "Baum"
+        }
+      ],
+      "title": "Reime entdecken",
+      "prompt": "Sprecht Haus und alle Wörter gemeinsam laut. Was reimt sich auf Haus?",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Maus"
+        ]
+      },
+      "hint": "Hör auf das Ende. Bei Reimen klingt es gleich.",
+      "example": "Hut und Mut klingen ab dem u gleich."
+    },
+    {
+      "id": "sounds-start",
+      "grade": 1,
+      "kind": "sounds",
+      "competency": "language.sound.comparison",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Rose"
+        },
+        {
+          "id": "tile-2",
+          "label": "Sonne"
+        },
+        {
+          "id": "tile-3",
+          "label": "Mond"
+        }
+      ],
+      "title": "Anlaute vergleichen",
+      "prompt": "Sprecht Mama und die Wörter gemeinsam laut. Welches Wort beginnt mit demselben Laut wie Mama?",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Mond"
+        ]
+      },
+      "hint": "Höre auf den allerersten Laut.",
+      "example": "Lama und Lampe beginnen mit demselben Laut."
+    },
+    {
+      "id": "segment-rose",
+      "grade": 1,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "se"
+        },
+        {
+          "id": "tile-2",
+          "label": "s"
+        },
+        {
+          "id": "tile-3",
+          "label": "R"
+        },
+        {
+          "id": "tile-4",
+          "label": "Ro"
+        },
+        {
+          "id": "tile-5",
+          "label": "e"
+        }
+      ],
+      "title": "Rose zerlegen",
+      "prompt": "Sprich Rose langsam. Wähle die beiden Silben von links nach rechts.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Ro",
+          "se"
+        ]
+      },
+      "hint": "Klatsche bei jedem gesprochenen Teil einmal.",
+      "example": "Bei Lupe klatschst du bei Lu und bei pe."
+    },
+    {
+      "id": "instruction-balls",
+      "grade": 2,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "6 Bälle wegnehmen"
+        },
+        {
+          "id": "tile-2",
+          "label": "6 Bälle dazulegen"
+        },
+        {
+          "id": "tile-3",
+          "label": "Übrige Bälle zählen"
+        },
+        {
+          "id": "tile-4",
+          "label": "16 Bälle bereitlegen"
+        }
+      ],
+      "title": "Bälle verschenken",
+      "context": "Kim hat 16 Bälle. Kim verschenkt 6 davon. Wie viele Bälle bleiben übrig?",
+      "prompt": "Ordne die Schritte der Geschichte.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "16 Bälle bereitlegen",
+          "6 Bälle wegnehmen",
+          "Übrige Bälle zählen"
+        ]
+      },
+      "hint": "Was hat Kim am Anfang? Wird es beim Verschenken mehr oder weniger?",
+      "example": "Wer drei Nüsse hat und eine verschenkt, nimmt eine Nuss weg."
+    },
+    {
+      "id": "instruction-beads",
+      "grade": 2,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "30 Perlen wegnehmen"
+        },
+        {
+          "id": "tile-2",
+          "label": "30 Perlen dazulegen"
+        },
+        {
+          "id": "tile-3",
+          "label": "Übrige Perlen zählen"
+        },
+        {
+          "id": "tile-4",
+          "label": "36 Perlen bereitlegen"
+        }
+      ],
+      "title": "Perlen verschenken",
+      "context": "Kim hat 36 Perlen. Kim verschenkt 30 davon. Wie viele Perlen bleiben übrig?",
+      "prompt": "Ordne die Schritte der Geschichte.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "36 Perlen bereitlegen",
+          "30 Perlen wegnehmen",
+          "Übrige Perlen zählen"
+        ]
+      },
+      "hint": "Was hat Kim am Anfang? Wird es beim Verschenken mehr oder weniger?",
+      "example": "Wer drei Nüsse hat und eine verschenkt, nimmt eine Nuss weg."
+    },
+    {
+      "id": "instruction-cards",
+      "grade": 3,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "400 Karten wegnehmen"
+        },
+        {
+          "id": "tile-2",
+          "label": "400 Karten dazulegen"
+        },
+        {
+          "id": "tile-3",
+          "label": "Übrige Karten zählen"
+        },
+        {
+          "id": "tile-4",
+          "label": "420 Karten bereitlegen"
+        }
+      ],
+      "title": "Karten verschenken",
+      "context": "Kim hat 420 Karten. Kim verschenkt 400 davon. Wie viele Karten bleiben übrig?",
+      "prompt": "Ordne die Schritte der Geschichte.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "420 Karten bereitlegen",
+          "400 Karten wegnehmen",
+          "Übrige Karten zählen"
+        ]
+      },
+      "hint": "Was hat Kim am Anfang? Wird es beim Verschenken mehr oder weniger?",
+      "example": "Wer drei Nüsse hat und eine verschenkt, nimmt eine Nuss weg."
+    },
+    {
+      "id": "instruction-pencil",
+      "grade": 1,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Einen Kreis malen"
+        },
+        {
+          "id": "tile-2",
+          "label": "Den Becher wegräumen"
+        },
+        {
+          "id": "tile-3",
+          "label": "Den Stift nehmen"
+        }
+      ],
+      "title": "Mit dem Stift zeichnen",
+      "context": "Nimm zuerst den Stift. Neben dir steht ein Becher. Male dann einen Kreis.",
+      "prompt": "Wähle die beiden Dinge, die du tun sollst. Leg sie der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Den Stift nehmen",
+          "Einen Kreis malen"
+        ]
+      },
+      "hint": "Suche die zwei Dinge, die du tun sollst. Der Satz über den Becher sagt dir nur, wo er steht.",
+      "example": "„Das Heft liegt da. Hol den Block.“ Nur der zweite Satz sagt, was du tun sollst."
+    },
+    {
+      "id": "sounds-fish",
+      "grade": 1,
+      "kind": "sounds",
+      "competency": "language.sound.comparison",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Tisch"
+        },
+        {
+          "id": "tile-2",
+          "label": "Tasche"
+        },
+        {
+          "id": "tile-3",
+          "label": "Schiff"
+        }
+      ],
+      "title": "Was reimt sich auf Fisch?",
+      "prompt": "Lies oder sprich die Wörter. Welches Wort reimt sich auf Fisch?",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Tisch"
+        ]
+      },
+      "hint": "Hör auf den Wortteil ab dem i. Welches Wort hat denselben Klang am Ende?",
+      "example": "Dose und Rose reimen sich. Beide enden auf denselben Klang."
+    },
+    {
+      "id": "sounds-lamp",
+      "grade": 1,
+      "kind": "sounds",
+      "competency": "language.sound.comparison",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Apfel"
+        },
+        {
+          "id": "tile-2",
+          "label": "Tasse"
+        },
+        {
+          "id": "tile-3",
+          "label": "Löffel"
+        }
+      ],
+      "title": "Der erste Laut von Lampe",
+      "prompt": "Lies oder sprich die Wörter. Welches Wort beginnt mit demselben Laut wie Lampe?",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Löffel"
+        ]
+      },
+      "hint": "Sprich Lampe langsam. Hör nur auf den ersten Laut.",
+      "example": "Nase und Nuss beginnen mit demselben Laut."
+    },
+    {
+      "id": "syllables-banana",
+      "grade": 1,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "ne"
+        },
+        {
+          "id": "tile-2",
+          "label": "an"
+        },
+        {
+          "id": "tile-3",
+          "label": "Ba"
+        },
+        {
+          "id": "tile-4",
+          "label": "na"
+        },
+        {
+          "id": "tile-5",
+          "label": "e"
+        }
+      ],
+      "title": "Banane in Silben",
+      "prompt": "Sprich Banane langsam. Leg die drei Silben der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Ba",
+          "na",
+          "ne"
+        ]
+      },
+      "hint": "Klatsche bei jedem gesprochenen Teil einmal. Leg zuerst die Silbe mit dem großen Anfangsbuchstaben.",
+      "example": "Bei Schokolade klatschst du bei Scho, ko, la und de."
+    },
+    {
+      "id": "syllables-tomato",
+      "grade": 2,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "ma"
+        },
+        {
+          "id": "tile-2",
+          "label": "T"
+        },
+        {
+          "id": "tile-3",
+          "label": "te"
+        },
+        {
+          "id": "tile-4",
+          "label": "To"
+        },
+        {
+          "id": "tile-5",
+          "label": "om"
+        }
+      ],
+      "title": "Tomate in Silben",
+      "prompt": "Leg die Silben von Tomate der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "To",
+          "ma",
+          "te"
+        ]
+      },
+      "hint": "Sprich Tomate langsam und klatsche bei jeder Silbe einmal.",
+      "example": "Melone besteht aus Me, lo und ne.",
+      "transfer": true
+    },
+    {
+      "id": "words-bookshelf",
+      "grade": 2,
+      "kind": "words",
+      "competency": "language.word.formation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Regal"
+        },
+        {
+          "id": "tile-2",
+          "label": "Buch"
+        },
+        {
+          "id": "tile-3",
+          "label": "Bücher"
+        },
+        {
+          "id": "tile-4",
+          "label": "Räder"
+        }
+      ],
+      "title": "Zwei Teile im Bücherregal",
+      "prompt": "Leg die beiden Wortteile von Bücherregal der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Bücher",
+          "Regal"
+        ]
+      },
+      "hint": "Denk an ein Regal mit vielen Büchern. Lies das zusammengesetzte Wort von links nach rechts.",
+      "example": "Schuhregal besteht aus Schuh und Regal."
+    },
+    {
+      "id": "instruction-postcard",
+      "grade": 2,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Einen Stern auf die Vorderseite malen"
+        },
+        {
+          "id": "tile-2",
+          "label": "Das Papier in der Mitte falten"
+        },
+        {
+          "id": "tile-3",
+          "label": "Den Namen auf die Rückseite schreiben"
+        },
+        {
+          "id": "tile-4",
+          "label": "Das Papier in zwei Stücke schneiden"
+        }
+      ],
+      "title": "Eine Karte basteln",
+      "context": "Falte das Papier zuerst in der Mitte. Male dann einen Stern auf die Vorderseite. Schreib zum Schluss deinen Namen auf die Rückseite.",
+      "prompt": "Welche Schritte stehen im Auftrag? Leg sie der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Das Papier in der Mitte falten",
+          "Einen Stern auf die Vorderseite malen",
+          "Den Namen auf die Rückseite schreiben"
+        ]
+      },
+      "hint": "Achte auf „zuerst“, „dann“ und „zum Schluss“. Schau auch nach, auf welche Seite du etwas malen oder schreiben sollst.",
+      "example": "Wenn du zuerst einen Kreis zeichnest und danach einen Punkt hineinmalst, kommt der Kreis vor dem Punkt."
+    },
+    {
+      "id": "grammar-reads",
+      "grade": 3,
+      "kind": "grammar",
+      "competency": "language.grammar.word_classes",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "liest"
+        },
+        {
+          "id": "tile-2",
+          "label": "Pause"
+        },
+        {
+          "id": "tile-3",
+          "label": "Buch"
+        }
+      ],
+      "title": "Was tut Kim?",
+      "context": "Nach der Pause liest Kim ein Buch.",
+      "prompt": "Wähle das Tätigkeitswort im Satz.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "liest"
+        ]
+      },
+      "hint": "Frag: Was macht Kim nach der Pause?",
+      "example": "In „Amir schreibt einen Brief“ sagt „schreibt“, was Amir tut."
+    },
+    {
+      "id": "spelling-letter",
+      "grade": 3,
+      "kind": "spelling",
+      "competency": "language.spelling.strategies",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "i"
+        },
+        {
+          "id": "tile-2",
+          "label": "ih"
+        },
+        {
+          "id": "tile-3",
+          "label": "ie"
+        }
+      ],
+      "title": "Ein langes i",
+      "context": "Mia schreibt Amir einen Br_f.",
+      "prompt": "Was fehlt in „Br_f“? Wähle den passenden Baustein.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "ie"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Du hörst ein langes i. In vielen Wörtern steht dafür „ie“.",
+      "example": "In „Wiese“ wird der lange i-Laut mit „ie“ geschrieben."
+    },
+    {
+      "id": "instruction-heading",
+      "grade": 3,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Das Datum eintragen"
+        },
+        {
+          "id": "tile-2",
+          "label": "Einen Strich unter das Datum ziehen"
+        },
+        {
+          "id": "tile-3",
+          "label": "Die Überschrift schreiben"
+        },
+        {
+          "id": "tile-4",
+          "label": "Den Strich über die Überschrift ziehen"
+        }
+      ],
+      "title": "Eine Seite im Heft vorbereiten",
+      "context": "Bevor du das Datum einträgst, schreibst du die Überschrift. Zieh danach einen Strich unter das Datum.",
+      "prompt": "Bringe die drei Schritte in die Reihenfolge, in der du sie ausführen sollst.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Die Überschrift schreiben",
+          "Das Datum eintragen",
+          "Einen Strich unter das Datum ziehen"
+        ]
+      },
+      "hint": "Bei „Bevor du …“ wird der Schritt, der später kommt, zuerst genannt. Welcher Schritt muss also vor dem Datum fertig sein?",
+      "example": "„Bevor du zeichnest, spitze den Stift“ heißt: Spitze den Stift zuerst und zeichne danach.",
+      "transfer": true
+    },
+    {
+      "id": "grammar-carries",
+      "grade": 4,
+      "kind": "grammar",
+      "competency": "language.grammar.word_classes",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Korb"
+        },
+        {
+          "id": "tile-2",
+          "label": "trägt"
+        },
+        {
+          "id": "tile-3",
+          "label": "Garten"
+        }
+      ],
+      "title": "Eine Form von „tragen“",
+      "context": "Amira trägt den Korb durch den Garten.",
+      "prompt": "Welches Wort aus dem Satz ist eine Form des Verbs „tragen“?",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "trägt"
+        ]
+      },
+      "hint": "Vergleiche, was eine Person tut und was mehrere Personen tun. Der Vokal kann sich ändern.",
+      "example": "„Du fährst“ und „wir fahren“ sind Formen desselben Verbs."
+    },
+    {
+      "id": "spelling-basket",
+      "grade": 4,
+      "kind": "spelling",
+      "competency": "language.spelling.strategies",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "b"
+        },
+        {
+          "id": "tile-2",
+          "label": "p"
+        },
+        {
+          "id": "tile-3",
+          "label": "d"
+        }
+      ],
+      "title": "Den Wortstamm verlängern",
+      "context": "Amira trägt einen Kor_ in den Garten.",
+      "prompt": "Was fehlt in „Kor_“? Ergänze den letzten Buchstaben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "b"
+        ]
+      },
+      "hint": "Bilde die Mehrzahl. Welchen Laut hörst du in der Mehrzahl direkt vor dem e?",
+      "example": "Bei „Rad“ hilft „Räder“. In der Mehrzahl hörst du das d deutlich.",
+      "transfer": true
+    },
+    {
+      "id": "reading-side-door",
+      "grade": 4,
+      "kind": "reading",
+      "competency": "language.reading.comprehension",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Durch den Haupteingang zum Turnsaal"
+        },
+        {
+          "id": "tile-2",
+          "label": "Durch das rote Tor auf den Sportplatz"
+        },
+        {
+          "id": "tile-3",
+          "label": "Am Schulgarten vorbei zum Seiteneingang"
+        }
+      ],
+      "title": "Der richtige Eingang",
+      "context": "Noah geht zum Turnsaal. Sonst nimmt er den Haupteingang. Heute wird dort der Boden repariert. Auf einem Schild steht: „Zum Seiteneingang am Schulgarten vorbeigehen.“ Das rote Tor führt zum Sportplatz.",
+      "prompt": "Welchen Weg soll Noah heute nehmen?",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Am Schulgarten vorbei zum Seiteneingang"
+        ]
+      },
+      "hint": "Suche den Hinweis für heute. Lies danach, wie Noah zu diesem Eingang kommt.",
+      "example": "Wenn am Dienstag die vordere Tür gesperrt ist und ein Schild auf die Hintertür zeigt, gehst du am Dienstag zur Hintertür.",
+      "transfer": true
+    }
+  ],
+  "languageResources": {
+    "january": {
+      "id": "january",
+      "word": "Jänner",
+      "acceptedVariants": [
+        "Jänner",
+        "Januar"
+      ],
+      "grammaticalProperties": {
+        "wordClass": "noun",
+        "gender": "masculine"
+      },
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "meaning": "Erster Monat des Jahres",
+      "sources": [
+        "at-primary-german",
+        "at-january-variant"
+      ],
+      "usage": "original-activity-with-individual-lexical-forms"
+    },
+    "flower": {
+      "id": "flower",
+      "word": "Blume",
+      "syllables": [
+        "Blu",
+        "me"
+      ],
+      "grammaticalProperties": {
+        "wordClass": "noun",
+        "gender": "feminine"
+      },
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-prototype-material"
+    },
+    "rose": {
+      "id": "rose",
+      "word": "Rose",
+      "graphemes": [
+        "R",
+        "o",
+        "s",
+        "e"
+      ],
+      "grammaticalProperties": {
+        "wordClass": "noun",
+        "gender": "feminine"
+      },
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-prototype-material"
+    }
+  },
+  "graph": {
+    "competencies": [
+      {
+        "id": "quantity",
+        "objective": "quantity",
+        "mechanic": "match",
+        "grades": [
+          1,
+          2
+        ],
+        "representations": [
+          "boxes",
+          "field",
+          "number-line",
+          "place-table",
+          "symbolic"
+        ],
+        "subject": "mathematics",
+        "area": "numbers-and-data",
+        "countries": [
+          "AT"
+        ],
+        "curriculum": "at-primary-2023",
+        "curriculumReference": "Anlage A, neunter Teil A, Mathematik, Zahlen und Daten",
+        "methods": [
+          "enactive-iconic-symbolic",
+          "guided-discovery",
+          "scaffolding",
+          "universal-design-for-learning"
+        ],
+        "sources": [
+          "at-primary-mathematics",
+          "cast-udl-3",
+          "alfieri-discovery"
+        ],
+        "version": "1",
+        "review": "provisional",
+        "evaluation": "not-evaluated"
+      },
+      {
+        "id": "decomposition",
+        "objective": "decomposition",
+        "mechanic": "split",
+        "grades": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "representations": [
+          "boxes",
+          "field",
+          "number-line",
+          "place-table",
+          "symbolic"
+        ],
+        "subject": "mathematics",
+        "area": "numbers-and-data",
+        "countries": [
+          "AT"
+        ],
+        "curriculum": "at-primary-2023",
+        "curriculumReference": "Anlage A, neunter Teil A, Mathematik, Zahlen und Daten",
+        "methods": [
+          "enactive-iconic-symbolic",
+          "guided-discovery",
+          "scaffolding",
+          "universal-design-for-learning"
+        ],
+        "sources": [
+          "at-primary-mathematics",
+          "cast-udl-3",
+          "alfieri-discovery"
+        ],
+        "version": "1",
+        "review": "provisional",
+        "evaluation": "not-evaluated"
+      },
+      {
+        "id": "bundling",
+        "objective": "bundling",
+        "mechanic": "group",
+        "grades": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "representations": [
+          "boxes",
+          "field",
+          "number-line",
+          "place-table",
+          "symbolic"
+        ],
+        "subject": "mathematics",
+        "area": "numbers-and-data",
+        "countries": [
+          "AT"
+        ],
+        "curriculum": "at-primary-2023",
+        "curriculumReference": "Anlage A, neunter Teil A, Mathematik, Zahlen und Daten",
+        "methods": [
+          "enactive-iconic-symbolic",
+          "guided-discovery",
+          "scaffolding",
+          "universal-design-for-learning"
+        ],
+        "sources": [
+          "at-primary-mathematics",
+          "cast-udl-3",
+          "alfieri-discovery"
+        ],
+        "version": "1",
+        "review": "provisional",
+        "evaluation": "not-evaluated"
+      },
+      {
+        "id": "unbundling",
+        "objective": "unbundling",
+        "mechanic": "ungroup",
+        "grades": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "representations": [
+          "boxes",
+          "field",
+          "number-line",
+          "place-table",
+          "symbolic"
+        ],
+        "subject": "mathematics",
+        "area": "numbers-and-data",
+        "countries": [
+          "AT"
+        ],
+        "curriculum": "at-primary-2023",
+        "curriculumReference": "Anlage A, neunter Teil A, Mathematik, Zahlen und Daten",
+        "methods": [
+          "enactive-iconic-symbolic",
+          "guided-discovery",
+          "scaffolding",
+          "universal-design-for-learning"
+        ],
+        "sources": [
+          "at-primary-mathematics",
+          "cast-udl-3",
+          "alfieri-discovery"
+        ],
+        "version": "1",
+        "review": "provisional",
+        "evaluation": "not-evaluated"
+      },
+      {
+        "id": "place-value",
+        "objective": "place-value",
+        "mechanic": "represent",
+        "grades": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "representations": [
+          "boxes",
+          "field",
+          "number-line",
+          "place-table",
+          "symbolic"
+        ],
+        "subject": "mathematics",
+        "area": "numbers-and-data",
+        "countries": [
+          "AT"
+        ],
+        "curriculum": "at-primary-2023",
+        "curriculumReference": "Anlage A, neunter Teil A, Mathematik, Zahlen und Daten",
+        "methods": [
+          "enactive-iconic-symbolic",
+          "guided-discovery",
+          "scaffolding",
+          "universal-design-for-learning"
+        ],
+        "sources": [
+          "at-primary-mathematics",
+          "cast-udl-3",
+          "alfieri-discovery"
+        ],
+        "version": "1",
+        "review": "provisional",
+        "evaluation": "not-evaluated"
+      },
+      {
+        "id": "language.grapheme.recognition",
+        "area": "spelling-and-language-reflection",
+        "grades": [
+          1
+        ],
+        "mechanic": "compose",
+        "objective": "language.grapheme.recognition",
+        "label": "Schriftliche Buchstabenbausteine erkennen",
+        "subject": "german",
+        "countries": [
+          "AT"
+        ],
+        "curriculum": "at-primary-2023",
+        "curriculumReference": "Anlage A, Neunter Teil A, Deutsch",
+        "representations": [
+          "tiles"
+        ],
+        "methods": [
+          "guided-discovery",
+          "scaffolding",
+          "universal-design-for-learning"
+        ],
+        "sources": [
+          "at-primary-german"
+        ],
+        "version": "1",
+        "review": "provisional",
+        "evaluation": "not-evaluated"
+      },
+      {
+        "id": "language.syllable.segmentation",
+        "area": "spelling-and-language-reflection",
+        "grades": [
+          1,
+          2
+        ],
+        "mechanic": "segment",
+        "objective": "language.syllable.segmentation",
+        "label": "Wörter in Silben zerlegen",
+        "subject": "german",
+        "countries": [
+          "AT"
+        ],
+        "curriculum": "at-primary-2023",
+        "curriculumReference": "Anlage A, Neunter Teil A, Deutsch",
+        "representations": [
+          "tiles"
+        ],
+        "methods": [
+          "guided-discovery",
+          "scaffolding",
+          "universal-design-for-learning"
+        ],
+        "sources": [
+          "at-primary-german"
+        ],
+        "version": "1",
+        "review": "provisional",
+        "evaluation": "not-evaluated"
+      },
+      {
+        "id": "language.word.formation",
+        "area": "spelling-and-language-reflection",
+        "grades": [
+          1,
+          2
+        ],
+        "mechanic": "compose",
+        "objective": "language.word.formation",
+        "label": "Wörter aus Bausteinen zusammensetzen",
+        "subject": "german",
+        "countries": [
+          "AT"
+        ],
+        "curriculum": "at-primary-2023",
+        "curriculumReference": "Anlage A, Neunter Teil A, Deutsch",
+        "representations": [
+          "tiles"
+        ],
+        "methods": [
+          "guided-discovery",
+          "scaffolding",
+          "universal-design-for-learning"
+        ],
+        "sources": [
+          "at-primary-german"
+        ],
+        "version": "1",
+        "review": "provisional",
+        "evaluation": "not-evaluated"
+      },
+      {
+        "id": "language.vocabulary.comprehension",
+        "area": "reading",
+        "grades": [
+          2,
+          3
+        ],
+        "mechanic": "match",
+        "objective": "language.vocabulary.comprehension",
+        "label": "Wortbedeutungen zuordnen",
+        "subject": "german",
+        "countries": [
+          "AT"
+        ],
+        "curriculum": "at-primary-2023",
+        "curriculumReference": "Anlage A, Neunter Teil A, Deutsch",
+        "representations": [
+          "tiles"
+        ],
+        "methods": [
+          "guided-discovery",
+          "scaffolding",
+          "universal-design-for-learning"
+        ],
+        "sources": [
+          "at-primary-german",
+          "at-january-variant"
+        ],
+        "version": "1",
+        "review": "provisional",
+        "evaluation": "not-evaluated"
+      },
+      {
+        "id": "language.sentence.formation",
+        "area": "spelling-and-language-reflection",
+        "grades": [
+          2,
+          3
+        ],
+        "mechanic": "sequence",
+        "objective": "language.sentence.formation",
+        "label": "Sätze und Satzzeichen untersuchen",
+        "subject": "german",
+        "countries": [
+          "AT"
+        ],
+        "curriculum": "at-primary-2023",
+        "curriculumReference": "Anlage A, Neunter Teil A, Deutsch",
+        "representations": [
+          "tiles"
+        ],
+        "methods": [
+          "guided-discovery",
+          "scaffolding",
+          "universal-design-for-learning"
+        ],
+        "sources": [
+          "at-primary-german"
+        ],
+        "version": "1",
+        "review": "provisional",
+        "evaluation": "not-evaluated"
+      },
+      {
+        "id": "language.instruction.sequencing",
+        "area": "cross-curricular",
+        "grades": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "mechanic": "sequence",
+        "objective": "language.instruction.sequencing",
+        "label": "Schritte eines Arbeitsauftrags ordnen",
+        "subject": "german",
+        "countries": [
+          "AT"
+        ],
+        "curriculum": "at-primary-2023",
+        "curriculumReference": "Anlage A, Neunter Teil A, Deutsch",
+        "representations": [
+          "tiles"
+        ],
+        "methods": [
+          "guided-discovery",
+          "scaffolding",
+          "universal-design-for-learning"
+        ],
+        "sources": [
+          "at-primary-german"
+        ],
+        "version": "1",
+        "review": "provisional",
+        "evaluation": "not-evaluated"
+      },
+      {
+        "id": "language.reading.comprehension",
+        "area": "reading",
+        "grades": [
+          3,
+          4
+        ],
+        "mechanic": "match",
+        "objective": "language.reading.comprehension",
+        "label": "Zusammenhänge in kurzen Texten erfassen",
+        "subject": "german",
+        "countries": [
+          "AT"
+        ],
+        "curriculum": "at-primary-2023",
+        "curriculumReference": "Anlage A, Neunter Teil A, Deutsch",
+        "representations": [
+          "tiles"
+        ],
+        "methods": [
+          "guided-discovery",
+          "scaffolding",
+          "universal-design-for-learning"
+        ],
+        "sources": [
+          "at-primary-german"
+        ],
+        "version": "1",
+        "review": "provisional",
+        "evaluation": "not-evaluated"
+      },
+      {
+        "id": "language.spelling.strategies",
+        "area": "spelling-and-language-reflection",
+        "grades": [
+          3,
+          4
+        ],
+        "mechanic": "match",
+        "objective": "language.spelling.strategies",
+        "label": "Rechtschreibmuster anwenden",
+        "subject": "german",
+        "countries": [
+          "AT"
+        ],
+        "curriculum": "at-primary-2023",
+        "curriculumReference": "Anlage A, Neunter Teil A, Deutsch",
+        "representations": [
+          "tiles"
+        ],
+        "methods": [
+          "guided-discovery",
+          "scaffolding",
+          "universal-design-for-learning"
+        ],
+        "sources": [
+          "at-primary-german",
+          "de-official-spelling-2024",
+          "de-official-sharp-s-2024"
+        ],
+        "version": "1",
+        "review": "provisional",
+        "evaluation": "not-evaluated"
+      },
+      {
+        "id": "language.grammar.word_classes",
+        "area": "spelling-and-language-reflection",
+        "grades": [
+          3,
+          4
+        ],
+        "mechanic": "classify",
+        "objective": "language.grammar.word_classes",
+        "label": "Tätigkeitswörter im Satz erkennen",
+        "subject": "german",
+        "countries": [
+          "AT"
+        ],
+        "curriculum": "at-primary-2023",
+        "curriculumReference": "Anlage A, Neunter Teil A, Deutsch",
+        "representations": [
+          "tiles"
+        ],
+        "methods": [
+          "guided-discovery",
+          "scaffolding",
+          "universal-design-for-learning"
+        ],
+        "sources": [
+          "at-primary-german"
+        ],
+        "version": "1",
+        "review": "provisional",
+        "evaluation": "not-evaluated"
+      },
+      {
+        "id": "language.story.sequencing",
+        "area": "text-composition",
+        "grades": [
+          3,
+          4
+        ],
+        "mechanic": "sequence",
+        "objective": "language.story.sequencing",
+        "label": "Handlungsschritte einer Geschichte ordnen",
+        "subject": "german",
+        "countries": [
+          "AT"
+        ],
+        "curriculum": "at-primary-2023",
+        "curriculumReference": "Anlage A, Neunter Teil A, Deutsch",
+        "representations": [
+          "tiles"
+        ],
+        "methods": [
+          "guided-discovery",
+          "scaffolding",
+          "universal-design-for-learning"
+        ],
+        "sources": [
+          "at-primary-german"
+        ],
+        "version": "1",
+        "review": "provisional",
+        "evaluation": "not-evaluated"
+      },
+      {
+        "id": "language.sound.comparison",
+        "area": "spelling-and-language-reflection",
+        "grades": [
+          1
+        ],
+        "mechanic": "compare",
+        "objective": "language.sound.comparison",
+        "label": "Gesprochene Wörter mit Schriftbild vergleichen",
+        "subject": "german",
+        "countries": [
+          "AT"
+        ],
+        "curriculum": "at-primary-2023",
+        "curriculumReference": "Anlage A, Neunter Teil A, Deutsch",
+        "representations": [
+          "tiles"
+        ],
+        "methods": [
+          "guided-discovery",
+          "scaffolding",
+          "universal-design-for-learning"
+        ],
+        "sources": [
+          "at-primary-german"
+        ],
+        "version": "1",
+        "review": "provisional",
+        "evaluation": "not-evaluated"
+      },
+      {
+        "id": "number.neighbors",
+        "objective": "number.neighbors",
+        "mechanic": "numeric",
+        "grades": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "representations": [
+          "boxes",
+          "field",
+          "number-line",
+          "place-table",
+          "symbolic"
+        ],
+        "subject": "mathematics",
+        "area": "numbers-and-data",
+        "countries": [
+          "AT"
+        ],
+        "curriculum": "at-primary-2023",
+        "curriculumReference": "Anlage A, neunter Teil A, Mathematik, Zahlen und Daten",
+        "methods": [
+          "enactive-iconic-symbolic",
+          "guided-discovery",
+          "scaffolding",
+          "universal-design-for-learning"
+        ],
+        "sources": [
+          "at-primary-mathematics",
+          "cast-udl-3",
+          "alfieri-discovery"
+        ],
+        "version": "1",
+        "review": "provisional",
+        "evaluation": "not-evaluated",
+        "label": "Vorgänger und Nachfolger finden"
+      },
+      {
+        "id": "number.compare",
+        "objective": "number.compare",
+        "mechanic": "numeric",
+        "grades": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "representations": [
+          "boxes",
+          "field",
+          "number-line",
+          "place-table",
+          "symbolic"
+        ],
+        "subject": "mathematics",
+        "area": "numbers-and-data",
+        "countries": [
+          "AT"
+        ],
+        "curriculum": "at-primary-2023",
+        "curriculumReference": "Anlage A, neunter Teil A, Mathematik, Zahlen und Daten",
+        "methods": [
+          "enactive-iconic-symbolic",
+          "guided-discovery",
+          "scaffolding",
+          "universal-design-for-learning"
+        ],
+        "sources": [
+          "at-primary-mathematics",
+          "cast-udl-3",
+          "alfieri-discovery"
+        ],
+        "version": "1",
+        "review": "provisional",
+        "evaluation": "not-evaluated",
+        "label": "Zahlen vergleichen"
+      },
+      {
+        "id": "number.sequence",
+        "objective": "number.sequence",
+        "mechanic": "numeric",
+        "grades": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "representations": [
+          "boxes",
+          "field",
+          "number-line",
+          "place-table",
+          "symbolic"
+        ],
+        "subject": "mathematics",
+        "area": "numbers-and-data",
+        "countries": [
+          "AT"
+        ],
+        "curriculum": "at-primary-2023",
+        "curriculumReference": "Anlage A, neunter Teil A, Mathematik, Zahlen und Daten",
+        "methods": [
+          "enactive-iconic-symbolic",
+          "guided-discovery",
+          "scaffolding",
+          "universal-design-for-learning"
+        ],
+        "sources": [
+          "at-primary-mathematics",
+          "cast-udl-3",
+          "alfieri-discovery"
+        ],
+        "version": "1",
+        "review": "provisional",
+        "evaluation": "not-evaluated",
+        "label": "Zahlenfolgen fortsetzen"
+      },
+      {
+        "id": "number.round-boundary",
+        "objective": "number.round-boundary",
+        "mechanic": "numeric",
+        "grades": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "representations": [
+          "boxes",
+          "field",
+          "number-line",
+          "place-table",
+          "symbolic"
+        ],
+        "subject": "mathematics",
+        "area": "numbers-and-data",
+        "countries": [
+          "AT"
+        ],
+        "curriculum": "at-primary-2023",
+        "curriculumReference": "Anlage A, neunter Teil A, Mathematik, Zahlen und Daten",
+        "methods": [
+          "enactive-iconic-symbolic",
+          "guided-discovery",
+          "scaffolding",
+          "universal-design-for-learning"
+        ],
+        "sources": [
+          "at-primary-mathematics",
+          "cast-udl-3",
+          "alfieri-discovery"
+        ],
+        "version": "1",
+        "review": "provisional",
+        "evaluation": "not-evaluated",
+        "label": "Volle Zehner und Hunderter finden"
+      }
+    ],
+    "relations": [
+      {
+        "from": "decomposition",
+        "to": "quantity",
+        "type": "prerequisite"
+      },
+      {
+        "from": "bundling",
+        "to": "decomposition",
+        "type": "prerequisite"
+      },
+      {
+        "from": "unbundling",
+        "to": "bundling",
+        "type": "prerequisite"
+      },
+      {
+        "from": "place-value",
+        "to": "bundling",
+        "type": "prerequisite"
+      },
+      {
+        "from": "place-value",
+        "to": "unbundling",
+        "type": "prerequisite"
+      },
+      {
+        "from": "bundling",
+        "to": "unbundling",
+        "type": "related"
+      },
+      {
+        "from": "unbundling",
+        "to": "bundling",
+        "type": "related"
+      },
+      {
+        "from": "decomposition",
+        "to": "place-value",
+        "type": "supports"
+      },
+      {
+        "from": "place-value",
+        "to": "quantity",
+        "type": "applies"
+      },
+      {
+        "from": "bundling",
+        "to": "place-value",
+        "type": "transfersTo"
+      },
+      {
+        "from": "language.word.formation",
+        "to": "language.grapheme.recognition",
+        "type": "prerequisite"
+      },
+      {
+        "from": "language.word.formation",
+        "to": "language.syllable.segmentation",
+        "type": "prerequisite"
+      },
+      {
+        "from": "language.sentence.formation",
+        "to": "language.word.formation",
+        "type": "prerequisite"
+      },
+      {
+        "from": "language.reading.comprehension",
+        "to": "language.vocabulary.comprehension",
+        "type": "prerequisite"
+      },
+      {
+        "from": "language.reading.comprehension",
+        "to": "language.sentence.formation",
+        "type": "prerequisite"
+      },
+      {
+        "from": "language.instruction.sequencing",
+        "to": "language.sentence.formation",
+        "type": "prerequisite"
+      },
+      {
+        "from": "language.story.sequencing",
+        "to": "language.sentence.formation",
+        "type": "prerequisite"
+      },
+      {
+        "from": "language.instruction.sequencing",
+        "to": "decomposition",
+        "type": "supports"
+      },
+      {
+        "from": "language.sound.comparison",
+        "to": "language.grapheme.recognition",
+        "type": "related"
+      },
+      {
+        "from": "number.neighbors",
+        "to": "place-value",
+        "type": "related"
+      },
+      {
+        "from": "number.compare",
+        "to": "place-value",
+        "type": "related"
+      },
+      {
+        "from": "number.sequence",
+        "to": "place-value",
+        "type": "related"
+      },
+      {
+        "from": "number.round-boundary",
+        "to": "place-value",
+        "type": "related"
+      }
+    ]
+  },
+  "rules": {
+    "version": "1",
+    "difficultiesBeforeOffer": 2,
+    "independentTasks": 2,
+    "consolidatedTasks": 3,
+    "consolidatedRepresentations": 2,
+    "consolidationDays": 2,
+    "maxEvents": 240,
+    "maxUndo": 40,
+    "difficultyTasks": 2,
+    "recentTasks": 6,
+    "consolidationRevisits": 1,
+    "revisitAfterDays": 1,
+    "recallAfterDays": 3,
+    "consolidationRate": 0.8
+  },
+  "workshopLinks": [
+    {
+      "id": "read-math-instruction",
+      "type": "supports",
+      "number": {
+        "taskId": "split-17",
+        "range": 20,
+        "competency": "decomposition"
+      },
+      "language": {
+        "taskId": "instruction-marbles",
+        "competency": "language.instruction.sequencing"
+      },
+      "review": "provisional"
+    },
+    {
+      "id": "read-balls",
+      "type": "supports",
+      "number": {
+        "taskId": "split-16",
+        "range": 20,
+        "competency": "decomposition"
+      },
+      "language": {
+        "taskId": "instruction-balls",
+        "competency": "language.instruction.sequencing"
+      },
+      "review": "provisional"
+    },
+    {
+      "id": "read-beads",
+      "type": "supports",
+      "number": {
+        "taskId": "split-36",
+        "range": 100,
+        "competency": "decomposition"
+      },
+      "language": {
+        "taskId": "instruction-beads",
+        "competency": "language.instruction.sequencing"
+      },
+      "review": "provisional"
+    },
+    {
+      "id": "read-cards",
+      "type": "supports",
+      "number": {
+        "taskId": "split-420",
+        "range": 1000,
+        "competency": "decomposition"
+      },
+      "language": {
+        "taskId": "instruction-cards",
+        "competency": "language.instruction.sequencing"
+      },
+      "review": "provisional"
+    }
+  ]
+}

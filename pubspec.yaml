@@ -1,0 +1,38 @@
+name: lernraum
+description: Installierbarer, lokaler Lernraum für Mathematik und Deutsch.
+publish_to: none
+version: 0.9.4+17
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  cryptography: 2.9.0
+  ffi: ^2.2.0
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_tts: ^4.2.5
+  intl: ^0.20.3
+  local_auth: ^3.0.3
+  path_provider: 2.1.6
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/workshops.json
+    - assets/rounds.json
+    - assets/knowledge/catalog.json
+    - assets/curriculum/
+    - assets/help/
+    - assets/paths/
+    - assets/practice/
+    - assets/story/
