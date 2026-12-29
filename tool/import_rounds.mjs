@@ -1,6 +1,7 @@
 import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { readingVariety } from './reading_variety.mjs';
 import { additionalMath, additionalReading } from './round_extensions.mjs';
 import { focusedArithmetic } from './focused_arithmetic.mjs';
 import { themedArithmetic } from './round_interest_stories.mjs';
@@ -62,7 +63,7 @@ function arithmetic({sourceIndex, ...task}) {
   return {...task, competency: `round.math.${operation}`, contexts};
 }
 const math = [...flatten(content.tasks), ...additionalMath].map(arithmetic);
-const reading = [...flatten(content.readingTasks), ...additionalReading]
+const reading = [...flatten(content.readingTasks), ...additionalReading,...readingVariety]
   .map(({sourceIndex: _index, ...task}) => ({
     ...task, competency: task.competency ?? `round.reading.${readingObjectives[task.id] ?? 'detail'}`,
   }));

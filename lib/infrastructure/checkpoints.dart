@@ -7,7 +7,8 @@ final class Checkpoints {
   final Directory directory;
   final _data = <String, Map<String, dynamic>>{};
   File get _file => File.fromUri(directory.uri.resolve('workspace.json'));
-  Future<void> _tail = Future.value();
+  late Future<void> _tail = Future.value();
+  Future<void> get flushed => _tail;
   Future<void> load() async {
     if (!await _file.exists()) return;
     try {

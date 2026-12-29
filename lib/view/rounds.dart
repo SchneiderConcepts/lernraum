@@ -1,3 +1,5 @@
+import 'focus_steps.dart';
+import 'retry_steps.dart';
 import 'lesson_scene.dart';
 import 'storybook.dart';
 
@@ -45,6 +47,7 @@ class RoundPage extends StatefulWidget {
     this.interestId,
     this.initialCheckpoint,
     this.onCheckpoint,
+    this.onLeave,
     this.openFoundation,
     this.linkedGoal,
     this.openGoal,
@@ -68,7 +71,7 @@ class RoundPage extends StatefulWidget {
   final int? roundSize;
   final String? interestId;
   final Map<String, dynamic>? initialCheckpoint;
-  final RoundCheckpointWriter? onCheckpoint;
+  final RoundCheckpointWriter? onCheckpoint, onLeave;
   final void Function(int, String)? openFoundation;
   final String? practiceSuggestion;
   final bool storyPractice;
@@ -90,13 +93,23 @@ class _RoundPageState extends State<RoundPage> {
 
   final _solvedHere = <String>{};
   final _triedAgain = <String>{};
+  String? _revealed;
+  bool get _ready =>
+      !stepByStep(context) ||
+      _revealed == _controller.attempt ||
+      _controller.solved ||
+      _controller.choice != null ||
+      _answer.text.isNotEmpty;
+
   var _pauseChosen = false;
   var _stepChosen = false;
 
   Future<void> _submit(String answer) async {
     final task = _controller.task;
     if (task == null || _controller.busy || _controller.solved) return;
+    FocusManager.instance.primaryFocus?.unfocus();
     await _controller.submit(numberAnswer: answer);
+    if (!mounted) return;
     if (_controller.feedback == RoundFeedback.tryAgain) {
       _triedAgain.add(task.id);
     }
@@ -144,6 +157,30 @@ class _RoundPageState extends State<RoundPage> {
       initialCheckpoint: widget.initialCheckpoint,
       onCheckpoint: widget.onCheckpoint,
     );
+    final draft = widget.initialCheckpoint;
+    if (draft != null && draft['attemptId'] == _controller.attempt) {
+      if (draft['pendingNumber'] case final String text) _answer.text = text;
+      if (draft['pendingChoice'] case final int choice) {
+        _controller.selectChoice(choice);
+      }
+      if (_controller.choice != null || _answer.text.isNotEmpty) {
+        _revealed = _controller.attempt;
+      }
+    }
+  }
+
+  void _leave(bool popped, Object? result) {
+    if (!popped || widget.onLeave == null) return;
+    if (_controller.task == null || _controller.solved) {
+      widget.onLeave!(null);
+      return;
+    }
+    widget.onCheckpoint?.call(_controller.checkpoint);
+    widget.onLeave!({
+      ..._controller.checkpoint,
+      if (_answer.text.isNotEmpty) 'pendingNumber': _answer.text,
+      'pendingChoice': ?_controller.choice,
+    });
   }
 
   @override
@@ -156,184 +193,192 @@ class _RoundPageState extends State<RoundPage> {
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: _controller,
-    builder: (context, _) => Scaffold(
-      appBar: AppBar(
-        title: Text(RoundStrings.title(widget.kind)),
-        actions: [
-          if (!_controller.paused) ...[
-            if (_controller.grades.isNotEmpty)
-              LessonAction(
-                Messages.text('Story_round'),
-                _settings ? Icons.close : Icons.tune_rounded,
-                () => setState(() => _settings = !_settings),
-                active: _settings,
-              ),
-            if (_controller.task != null)
-              LessonAction(
-                RoundStrings.pause,
-                Icons.pause_circle_outline,
-                _controller.busy ? null : _pauseRound,
-              ),
+    builder: (context, _) => PopScope<Object?>(
+      onPopInvokedWithResult: _leave,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(RoundStrings.title(widget.kind)),
+          actions: [
+            if (!_controller.paused) ...[
+              if (_controller.grades.isNotEmpty)
+                LessonAction(
+                  Messages.text('Story_round'),
+                  _settings ? Icons.close : Icons.tune_rounded,
+                  () => setState(() => _settings = !_settings),
+                  active: _settings,
+                  showLabel: true,
+                ),
+              if (_controller.task != null)
+                LessonAction(
+                  RoundStrings.pause,
+                  Icons.pause_circle_outline,
+                  _controller.busy ? null : _pauseRound,
+                ),
+            ],
           ],
-        ],
-      ),
-      body: LessonScene(
-        child: _controller.paused
-            ? Material(child: _pause(context))
-            : _content(context),
+        ),
+        body: LessonScene(
+          child: _controller.paused
+              ? LessonPause(
+                  resume: _controller.busy ? null : () => _setPaused(false),
+                )
+              : _content(context),
+        ),
       ),
     ),
   );
 
-  Widget _pause(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(20),
-    children: [
-      Semantics(
-        header: true,
-        child: Text(
-          RoundStrings.pauseTitle,
-          style: Theme.of(context).textTheme.headlineSmall,
-        ),
-      ),
-      const SizedBox(height: 8),
-      Text(RoundStrings.pauseBody),
-      const SizedBox(height: 16),
-      Align(
-        alignment: Alignment.centerLeft,
-        child: FilledButton(
-          onPressed: _controller.busy ? null : () => _setPaused(false),
-          child: Text(RoundStrings.resume),
-        ),
-      ),
-    ],
-  );
+  Widget? _stepAction(BuildContext context, RoundTask? task) {
+    if (task == null ||
+        !stepByStep(context) ||
+        _controller.solved ||
+        _settings) {
+      return null;
+    }
+    if (!_ready) return StartStep(_start);
+    // The text field has its own check icon while the keyboard is open.
+    if (task is MathRoundTask && MediaQuery.viewInsetsOf(context).bottom > 0) {
+      return null;
+    }
+    return _checkButton();
+  }
+
+  void _start() => setState(() => _revealed = _controller.attempt);
 
   Widget _content(BuildContext context) {
     final current = _controller.task;
     return LessonFrame(
       width: 720,
       guide: current != null && !_controller.solved ? _guide(current) : null,
-      lesson: ListView(
-        shrinkWrap: true,
-        padding: learningPagePadding(context),
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        children: [
-          if (_settings) ...[
-            LearningFields(
-              children: [
-                if (_controller.grades.isNotEmpty) ...[
-                  _picker<int>(
-                    key: ValueKey('round-grade-${_controller.grade}'),
-                    label: RoundStrings.grade,
-                    value: _controller.grade,
-                    values: _controller.grades,
-                    title: RoundStrings.gradeOption,
-                    change: (value) =>
-                        _changeRound(() => _controller.selectGrade(value)),
-                  ),
-                  _picker<int>(
-                    key: ValueKey(
-                      'round-choice-${_controller.grade}-${_controller.round}',
-                    ),
-                    label: RoundStrings.round,
-                    value: _controller.round,
-                    values: List.generate(
-                      _controller.numberOfRounds,
-                      (index) => index,
-                    ),
-                    title: (index) => RoundStrings.roundOption(
-                      index,
-                      _controller.roundTopic(index),
-                    ),
-                    change: (value) =>
-                        _changeRound(() => _controller.selectRound(value)),
-                  ),
-                ],
-                if (_controller.roundTopic(_controller.round) == null &&
-                    _controller.themes.isNotEmpty) ...[
-                  _picker<String>(
-                    key: ValueKey('round-theme-${_controller.interestId}'),
-                    label: RoundStrings.theme,
-                    value: _controller.themes.contains(_controller.interestId)
-                        ? _controller.interestId!
-                        : '',
-                    values: ['', ..._controller.themes],
-                    title: (value) =>
-                        RoundStrings.themes[value] ?? RoundStrings.neutral,
-                    change: (value) =>
-                        _controller.selectTheme(value.isEmpty ? null : value),
-                  ),
-                ],
-              ],
-            ),
-            const SizedBox(height: 8),
-            if ((widget.grade == _controller.grade
-                    ? widget.practiceSuggestion
-                    : null)
-                case final String suggestion)
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: OutlinedButton(
-                  onPressed: _controller.busy
-                      ? null
-                      : widget.onPracticeSuggested,
-                  child: Text(RoundStrings.practiceSuggestion(suggestion)),
-                ),
-              ),
-            if (widget.practiceTopics?.call(_controller.grade)
-                case final topics? when topics.isNotEmpty)
-              ExpansionTile(
-                title: Text(RoundStrings.practiceTopics),
-                children: [
-                  for (final entry in topics.entries)
-                    ListTile(
-                      title: Text(entry.value),
-                      enabled: !_controller.busy,
-                      onTap: () => widget.openPracticeTopic?.call(
-                        _controller.grade,
-                        entry.key,
+      lesson: StepViewport(
+        action: _stepAction(context, current),
+        child: SingleChildScrollView(
+          key: ValueKey((_controller.attempt, _settings)),
+          padding: learningPagePadding(context),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (_settings) ...[
+                LearningFields(
+                  children: [
+                    if (_controller.grades.isNotEmpty) ...[
+                      _picker<int>(
+                        key: ValueKey('round-grade-${_controller.grade}'),
+                        label: RoundStrings.grade,
+                        value: _controller.grade,
+                        values: _controller.grades,
+                        title: RoundStrings.gradeOption,
+                        change: (value) =>
+                            _changeRound(() => _controller.selectGrade(value)),
                       ),
-                    ),
-                ],
-              ),
-            if (current is ReadingRoundTask)
-              CheckboxListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(RoundStrings.enlarge),
-                value: _readable,
-                onChanged: (value) =>
-                    setState(() => _readable = value ?? false),
-              ),
-            if (current != null && !_controller.solved)
-              TextButton(
-                onPressed: _controller.busy
-                    ? null
-                    : () {
-                        setState(() => _settings = false);
-                        _change(_controller.next);
-                      },
-                child: Text(RoundStrings.skip),
-              ),
-            const Divider(height: 24),
-          ],
-          if (current == null)
-            _finished(context)
-          else ...[
-            Semantics(
-              liveRegion: true,
-              child: Text(
-                RoundStrings.progress(
-                  widget.kind,
-                  _controller.position,
-                  _controller.length,
+                      _picker<int>(
+                        key: ValueKey(
+                          'round-choice-${_controller.grade}-${_controller.round}',
+                        ),
+                        label: RoundStrings.round,
+                        value: _controller.round,
+                        values: List.generate(
+                          _controller.numberOfRounds,
+                          (index) => index,
+                        ),
+                        title: (index) => RoundStrings.roundOption(
+                          index,
+                          _controller.roundTopic(index),
+                        ),
+                        change: (value) =>
+                            _changeRound(() => _controller.selectRound(value)),
+                      ),
+                    ],
+                    if (_controller.roundTopic(_controller.round) == null &&
+                        _controller.themes.isNotEmpty) ...[
+                      _picker<String>(
+                        key: ValueKey('round-theme-${_controller.interestId}'),
+                        label: RoundStrings.theme,
+                        value:
+                            _controller.themes.contains(_controller.interestId)
+                            ? _controller.interestId!
+                            : '',
+                        values: ['', ..._controller.themes],
+                        title: (value) =>
+                            RoundStrings.themes[value] ?? RoundStrings.neutral,
+                        change: (value) => _controller.selectTheme(
+                          value.isEmpty ? null : value,
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
-                style: Theme.of(context).textTheme.labelLarge,
-              ),
-            ),
-            const SizedBox(height: 10),
-            _taskCard(context, current),
-          ],
-        ],
+                const SizedBox(height: 8),
+                if ((widget.grade == _controller.grade
+                        ? widget.practiceSuggestion
+                        : null)
+                    case final String suggestion)
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: OutlinedButton(
+                      onPressed: _controller.busy
+                          ? null
+                          : widget.onPracticeSuggested,
+                      child: Text(RoundStrings.practiceSuggestion(suggestion)),
+                    ),
+                  ),
+                if (widget.practiceTopics?.call(_controller.grade)
+                    case final topics? when topics.isNotEmpty)
+                  ExpansionTile(
+                    title: Text(RoundStrings.practiceTopics),
+                    children: [
+                      for (final entry in topics.entries)
+                        ListTile(
+                          title: Text(entry.value),
+                          enabled: !_controller.busy,
+                          onTap: () => widget.openPracticeTopic?.call(
+                            _controller.grade,
+                            entry.key,
+                          ),
+                        ),
+                    ],
+                  ),
+                if (current is ReadingRoundTask)
+                  CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(RoundStrings.enlarge),
+                    value: _readable,
+                    onChanged: (value) =>
+                        setState(() => _readable = value ?? false),
+                  ),
+                if (current != null && !_controller.solved)
+                  TextButton(
+                    onPressed: _controller.busy
+                        ? null
+                        : () {
+                            setState(() => _settings = false);
+                            _change(_controller.next);
+                          },
+                    child: Text(RoundStrings.skip),
+                  ),
+                const Divider(height: 24),
+              ],
+              if (current == null)
+                _finished(context)
+              else ...[
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    RoundStrings.progress(
+                      widget.kind,
+                      _controller.position,
+                      _controller.length,
+                    ),
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                _taskCard(context, current),
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -445,6 +490,12 @@ class _RoundPageState extends State<RoundPage> {
     onChanged: _controller.busy ? null : change,
     showLabel: true,
   );
+  Widget _checkButton() => FilledButton(
+    style: FilledButton.styleFrom(minimumSize: const Size(156, 54)),
+    onPressed: _controller.busy ? null : () => _submit(_answer.text),
+    child: Text(RoundStrings.check),
+  );
+
   Widget _taskCard(BuildContext context, RoundTask current) {
     final feedback = _controller.feedback;
     final solved = _controller.solved;
@@ -464,23 +515,18 @@ class _RoundPageState extends State<RoundPage> {
           if (current is MathRoundTask) _math(context, current),
           if (current is ReadingRoundTask) _reading(context, current),
           if (current is TopicRoundTask) _topic(context, current),
-          if (!solved) ...[
+          if (!solved &&
+              feedback == null &&
+              _controller.incorrect == 0 &&
+              LearningSessionScope.maybeOf(context)?.offersEarlyHelp == true)
+            RetryOffer.round(_controller, current),
+          if (!_ready && _settings)
+            StartStep(_start)
+          else if (_ready &&
+              !solved &&
+              (!stepByStep(context) || _settings)) ...[
             const SizedBox(height: 10),
-            Wrap(
-              spacing: 8,
-              runSpacing: 6,
-              children: [
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size(156, 54),
-                  ),
-                  onPressed: _controller.busy
-                      ? null
-                      : () => _submit(_answer.text),
-                  child: Text(RoundStrings.check),
-                ),
-              ],
-            ),
+            Wrap(spacing: 8, runSpacing: 6, children: [_checkButton()]),
           ],
           if (feedback == RoundFeedback.correct)
             LearningEncouragement(
@@ -495,8 +541,25 @@ class _RoundPageState extends State<RoundPage> {
               quiet: widget.quietSuccess,
               schoolGrade: widget.schoolGrade ?? widget.grade,
             )
-          else if (feedback != null)
-            _notice(RoundStrings.feedback(feedback)),
+          else if (feedback != null && feedback != RoundFeedback.tryAgain)
+            RevealAction(_notice(RoundStrings.feedback(feedback))),
+          if (feedback == RoundFeedback.tryAgain && _controller.incorrect > 0)
+            RevealAction(
+              key: ValueKey(_controller.incorrect),
+              RetryOffer.round(_controller, current),
+            ),
+          if (!_settings &&
+              (feedback == RoundFeedback.tryAgain ||
+                  feedback == RoundFeedback.incomplete))
+            RevealAction(
+              TextButton.icon(
+                onPressed: _controller.busy
+                    ? null
+                    : () => _change(_controller.next),
+                icon: const Icon(Icons.skip_next),
+                label: Text(RoundStrings.skip),
+              ),
+            ),
           if (feedback != null && feedback != RoundFeedback.notSaved)
             ReadAloud(
               LessonAudio.feedback(
@@ -535,10 +598,14 @@ class _RoundPageState extends State<RoundPage> {
             _notice(RoundStrings.foundationPrompt),
             OutlinedButton(
               onPressed: _controller.busy ? null : _openFoundation,
-              child: Text(RoundStrings.foundation(widget.kind)),
+              child: Text(
+                _controller.incorrect >= 4
+                    ? Messages.text('Day_another')
+                    : RoundStrings.foundation(widget.kind),
+              ),
             ),
           ],
-          if (solved) nextAction(),
+          if (solved) RevealAction(nextAction()),
           if (widget.linkedGoal?.call(current.id) case final goal?
               when widget.openGoal != null &&
                   (_controller.offersFoundation || solved)) ...[
@@ -620,32 +687,53 @@ class _RoundPageState extends State<RoundPage> {
       ),
       if (widget.storyPractice) _storyHelp(task),
       _guidance(task),
-      ConstrainedBox(
-        constraints: BoxConstraints(
-          maxWidth: wideLesson(context) ? 340 : double.infinity,
-        ),
-        child: TextField(
-          textAlign: wideLesson(context) ? TextAlign.center : TextAlign.start,
-          key: const ValueKey('practice-answer'),
-          controller: _answer,
-          enabled: !_controller.busy && !_controller.solved,
-          style: Theme.of(context).textTheme.headlineSmall,
-          decoration: InputDecoration(
-            labelText: RoundStrings.answer,
-            filled: true,
-            fillColor: Theme.of(context).colorScheme.surface,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+      if (_ready)
+        RevealAction(
+          enabled: stepByStep(context),
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: wideLesson(context) ? 340 : double.infinity,
+            ),
+            child: TextField(
+              textAlign: wideLesson(context)
+                  ? TextAlign.center
+                  : TextAlign.start,
+              key: const ValueKey('practice-answer'),
+              controller: _answer,
+              onChanged: (_) => _controller.editAnswer(),
+              textInputAction: TextInputAction.done,
+              enabled: !_controller.busy && !_controller.solved,
+              style: Theme.of(context).textTheme.headlineSmall,
+              decoration: InputDecoration(
+                labelText: RoundStrings.answer,
+                suffixIcon:
+                    MediaQuery.viewInsetsOf(context).bottom > 0 &&
+                        !_controller.solved
+                    ? IconButton(
+                        tooltip: RoundStrings.check,
+                        icon: const Icon(Icons.check),
+                        onPressed: _controller.busy
+                            ? null
+                            : () => _submit(_answer.text),
+                      )
+                    : null,
+                filled: true,
+                fillColor: Theme.of(context).colorScheme.surface,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+              ),
+              autocorrect: false,
+              enableSuggestions: false,
+              keyboardType: TextInputType.number,
+              inputFormatters: [
+                FilteringTextInputFormatter.digitsOnly,
+                LengthLimitingTextInputFormatter(7),
+              ],
+              onSubmitted: _submit,
+            ),
           ),
-          autocorrect: false,
-          enableSuggestions: false,
-          keyboardType: TextInputType.number,
-          inputFormatters: [
-            FilteringTextInputFormatter.digitsOnly,
-            LengthLimitingTextInputFormatter(7),
-          ],
-          onSubmitted: _submit,
         ),
-      ),
       const SizedBox(height: 8),
     ],
   );
@@ -695,7 +783,7 @@ class _RoundPageState extends State<RoundPage> {
           autoKey: _controller.attempt,
         ),
         _guidance(task),
-        _choices(context, task, style),
+        if (_ready) _choiceStep(context, task, style),
       ],
     );
   }
@@ -719,9 +807,20 @@ class _RoundPageState extends State<RoundPage> {
           key: ValueKey('topic-speech-${task.id}'),
         ),
         _guidance(task),
-        _choices(context, task, style),
+        if (_ready) _choiceStep(context, task, style),
       ],
     );
+  }
+
+  Widget _choiceStep(
+    BuildContext context,
+    ChoiceRoundTask task,
+    TextStyle? style,
+  ) {
+    final choices = _choices(context, task, style);
+    return stepByStep(context)
+        ? RevealAction(choices, fromStart: true)
+        : choices;
   }
 
   Widget _choices(

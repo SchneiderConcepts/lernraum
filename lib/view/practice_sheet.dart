@@ -60,7 +60,7 @@ class PracticeSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      LessonAction(label ?? discoverMore, Icons.tune_rounded, () {
+      LessonAction(label ?? discoverMore, Icons.swap_horiz, () {
         showDialog<void>(
           context: context,
           builder: (ctx) => SimpleDialog(
@@ -68,7 +68,7 @@ class PracticeSwitch extends StatelessWidget {
             children: children,
           ),
         );
-      });
+      }, showLabel: true);
 }
 
 class PracticeOption extends StatelessWidget {

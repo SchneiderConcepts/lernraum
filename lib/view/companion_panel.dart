@@ -1,3 +1,4 @@
+import 'focus_steps.dart';
 import '../model/companion_identity.dart';
 
 import 'package:flutter/material.dart';
@@ -41,6 +42,7 @@ class CompanionPanel extends StatefulWidget {
     this.schoolGrade,
     this.onPlan,
     this.enabled = true,
+    this.asSheet = false,
   });
   final String activity, hint, hintLocale;
   final VoidCallback onHelp;
@@ -48,7 +50,7 @@ class CompanionPanel extends StatefulWidget {
   final String? example;
   final Widget? tools;
   final int? schoolGrade;
-  final bool enabled;
+  final bool enabled, asSheet;
   @override
   State<CompanionPanel> createState() => _CompanionPanelState();
 }
@@ -63,6 +65,16 @@ class _CompanionPanelState extends State<CompanionPanel> {
 
   String? _profileId;
   bool _showCompanion = true;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.asSheet) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && !_started) _open();
+      });
+    }
+  }
 
   @override
   void didChangeDependencies() {
@@ -84,6 +96,7 @@ class _CompanionPanelState extends State<CompanionPanel> {
   }
 
   Future<void> _open() async {
+    FocusManager.instance.primaryFocus?.unfocus();
     final revision = ++_revision;
     widget.onHelp();
     final api = _showCompanion ? CompanionScope.of(context)?.api : null;
@@ -127,6 +140,8 @@ class _CompanionPanelState extends State<CompanionPanel> {
               : () {
                   if (_strategy == null) {
                     _open();
+                  } else if (widget.asSheet) {
+                    Navigator.pop(context);
                   } else {
                     _revision++;
                     setState(() => _strategy = null);
@@ -136,13 +151,15 @@ class _CompanionPanelState extends State<CompanionPanel> {
             crossAxisAlignment: WrapCrossAlignment.center,
             spacing: 8,
             children: [
-              if (_showCompanion)
+              if (_showCompanion &&
+                  MediaQuery.viewInsetsOf(context).bottom == 0)
                 CompanionPortrait(
                   identity?.animal ?? CompanionAnimal.fox,
                   size: MediaQuery.sizeOf(context).width >= 790 ? 106 : 56,
                   animate:
-                      profileId == null ||
-                      controller?.worldFor(profileId).quiet != true,
+                      !stepByStep(context) &&
+                      (profileId == null ||
+                          controller?.worldFor(profileId).quiet != true),
                   reaction: (_strategy, _question, _step, _revision),
                 )
               else
@@ -170,10 +187,12 @@ class _CompanionPanelState extends State<CompanionPanel> {
                     _HelpQuestion.hint => Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        LearningText.selectedHelp(
-                          CompanionText.prompt(strategy),
-                        ),
                         LearningText(widget.hint, locale: widget.hintLocale),
+                        if (!stepByStep(context) &&
+                            widget.activity != 'decomposition')
+                          LearningText.selectedHelp(
+                            CompanionText.prompt(strategy),
+                          ),
                         if (_ai)
                           LearningText.selectedHelp(CompanionText.localTip),
                       ],
@@ -211,13 +230,23 @@ class _CompanionPanelState extends State<CompanionPanel> {
                   children: [
                     if (_question != _HelpQuestion.hint)
                       _option(_HelpQuestion.hint, CompanionText.hint),
-                    _option(_HelpQuestion.plan, CompanionText.plan),
-                    if (widget.example?.isNotEmpty ?? false)
-                      _option(_HelpQuestion.example, CompanionText.example),
+                    if (!stepByStep(context)) ...[
+                      _option(_HelpQuestion.plan, CompanionText.plan),
+                      if (widget.example?.isNotEmpty ?? false)
+                        _option(_HelpQuestion.example, CompanionText.example),
+                    ],
                     ExpansionTile(
                       tilePadding: EdgeInsets.zero,
                       title: Text(Messages.text('Lesson_more')),
                       children: [
+                        if (stepByStep(context)) ...[
+                          _option(_HelpQuestion.plan, CompanionText.plan),
+                          if (widget.example?.isNotEmpty ?? false)
+                            _option(
+                              _HelpQuestion.example,
+                              CompanionText.example,
+                            ),
+                        ],
                         _option(_HelpQuestion.check, CompanionText.check),
                         _option(
                           _HelpQuestion.pause,
@@ -244,8 +273,9 @@ class _CompanionPanelState extends State<CompanionPanel> {
     if (Messages.help != 'de_AT') return null;
     return switch (_question) {
       _HelpQuestion.hint => [
-        CompanionText.prompt(strategy),
         if (widget.hintLocale == 'de_AT') widget.hint,
+        if (!stepByStep(context) && widget.activity != 'decomposition')
+          CompanionText.prompt(strategy),
       ].join(' '),
       _HelpQuestion.plan =>
         (grade <= 2

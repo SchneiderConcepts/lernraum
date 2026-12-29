@@ -26,7 +26,7 @@ void main() {
             .map(TopicRoundTask.fromMap),
         ...maps('reading').map(ReadingRoundTask.fromMap),
       ];
-      expect(catalog.length, 168);
+      expect(catalog.length, 192);
       final labels = data['labels'] as Map<String, dynamic>;
       for (final task in catalog) {
         expect(labels[task.competency], isA<String>());
@@ -40,9 +40,9 @@ void main() {
         );
         addTearDown(rounds.dispose);
         expect(rounds.grades, [1, 2, 3, 4]);
-        expect(rounds.numberOfRounds, kind == RoundKind.math ? 5 : 4);
+        expect(rounds.numberOfRounds, kind == RoundKind.math ? 5 : 6);
         rounds.selectGrade(1);
-        expect(rounds.numberOfRounds, kind == RoundKind.math ? 7 : 4);
+        expect(rounds.numberOfRounds, kind == RoundKind.math ? 7 : 6);
         expect(rounds.length, kind.defaultSize);
       }
     },

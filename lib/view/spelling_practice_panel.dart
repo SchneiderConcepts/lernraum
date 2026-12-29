@@ -1,3 +1,4 @@
+import 'focus_steps.dart';
 import 'storybook.dart';
 
 import 'package:flutter/material.dart';
@@ -28,6 +29,7 @@ class _SpellingPracticePanelState extends State<SpellingPracticePanel> {
   final _answer = TextEditingController();
   var _mode = SpellingMode.copy;
   var _index = 0;
+  bool _ready = false;
   var _covered = false;
   var _showSolution = false;
   String? _checked;
@@ -41,6 +43,7 @@ class _SpellingPracticePanelState extends State<SpellingPracticePanel> {
   void _select(SpellingMode mode, int index) => setState(() {
     _mode = mode;
     _index = index;
+    _ready = false;
     _answer.clear();
     _covered = false;
     _showSolution = false;
@@ -127,80 +130,84 @@ class _SpellingPracticePanelState extends State<SpellingPracticePanel> {
             ),
           ),
           const SizedBox(height: 16),
-          TextField(
-            controller: _answer,
-            decoration: InputDecoration(
-              border: const OutlineInputBorder(),
-              labelText: SpellingText.answer,
-              counterText: '',
+          if (stepByStep(context) && !_ready)
+            StartStep(() => setState(() => _ready = true))
+          else ...[
+            TextField(
+              controller: _answer,
+              decoration: InputDecoration(
+                border: const OutlineInputBorder(),
+                labelText: SpellingText.answer,
+                counterText: '',
+              ),
+              autocorrect: false,
+              enableSuggestions: false,
+              enableIMEPersonalizedLearning: false,
+              maxLength: 240,
+              onChanged: (_) => setState(() => _checked = null),
+              onSubmitted: _compare,
             ),
-            autocorrect: false,
-            enableSuggestions: false,
-            enableIMEPersonalizedLearning: false,
-            maxLength: 240,
-            onChanged: (_) => setState(() => _checked = null),
-            onSubmitted: _compare,
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            alignment: WrapAlignment.center,
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              if (checked == null || difference != null)
-                FilledButton(
-                  onPressed: _answer.text.trim().isEmpty
-                      ? null
-                      : () => _compare(_answer.text),
-                  child: Text(SpellingText.compare),
-                ),
-              if (checked != null && difference == null)
-                FilledButton(
-                  onPressed: () => _select(_mode, (index + 1) % tasks.length),
-                  child: Text(SpellingText.next),
-                ),
-            ],
-          ),
-          if (checked != null) ...[
-            const SizedBox(height: 16),
-            LearningSurface(
-              child: Semantics(
-                liveRegion: true,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      difference == null
-                          ? SpellingText.correct
-                          : SpellingText.retry,
-                      style: theme.textTheme.titleMedium,
-                    ),
-                    if (difference != null)
-                      LearningText.selectedHelp(
-                        SpellingText.difference(difference),
+            const SizedBox(height: 8),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                if (checked == null || difference != null)
+                  FilledButton(
+                    onPressed: _answer.text.trim().isEmpty
+                        ? null
+                        : () => _compare(_answer.text),
+                    child: Text(SpellingText.compare),
+                  ),
+                if (checked != null && difference == null)
+                  FilledButton(
+                    onPressed: () => _select(_mode, (index + 1) % tasks.length),
+                    child: Text(SpellingText.next),
+                  ),
+              ],
+            ),
+            if (checked != null) ...[
+              const SizedBox(height: 16),
+              LearningSurface(
+                child: Semantics(
+                  liveRegion: true,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        difference == null
+                            ? SpellingText.correct
+                            : SpellingText.retry,
+                        style: theme.textTheme.titleMedium,
                       ),
-                    const SizedBox(height: 8),
-                    Text(SpellingText.attempt),
-                    LearningText.instruction(
-                      checked,
-                      style: theme.textTheme.bodyLarge,
-                    ),
-                    if (difference == null || _showSolution) ...[
+                      if (difference != null)
+                        LearningText.selectedHelp(
+                          SpellingText.difference(difference),
+                        ),
                       const SizedBox(height: 8),
-                      Text(SpellingText.solution),
+                      Text(SpellingText.attempt),
                       LearningText.instruction(
-                        task.answer,
+                        checked,
                         style: theme.textTheme.bodyLarge,
                       ),
-                    ] else
-                      TextButton(
-                        onPressed: () => setState(() => _showSolution = true),
-                        child: Text(SpellingText.showSolution),
-                      ),
-                  ],
+                      if (difference == null || _showSolution) ...[
+                        const SizedBox(height: 8),
+                        Text(SpellingText.solution),
+                        LearningText.instruction(
+                          task.answer,
+                          style: theme.textTheme.bodyLarge,
+                        ),
+                      ] else
+                        TextButton(
+                          onPressed: () => setState(() => _showSolution = true),
+                          child: Text(SpellingText.showSolution),
+                        ),
+                    ],
+                  ),
                 ),
               ),
-            ),
+            ],
           ],
         ],
       ],

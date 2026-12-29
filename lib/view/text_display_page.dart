@@ -1,4 +1,5 @@
 import 'storybook.dart';
+import 'day_plan.dart';
 
 import 'package:flutter/material.dart';
 
@@ -202,6 +203,7 @@ class TextDisplayPage extends StatelessWidget {
                           preferences.copyWith(focusSteps: enabled),
                         ),
                       ),
+                      if (profileScope) TimePreferences(preferences, onChanged),
                     ],
                   ),
                 ),

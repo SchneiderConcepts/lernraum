@@ -150,11 +150,13 @@ class _Reveal extends CustomPainter {
 }
 
 class CountingGroup extends StatelessWidget {
-  const CountingGroup(this.id, {super.key});
+  const CountingGroup(this.id, {this.subtract = false, super.key});
+  final bool subtract;
   final String id;
   @override
   Widget build(BuildContext context) {
     final icon = switch (id) {
+      'dinosaurs' => Icons.pets,
       'nature' => Icons.eco,
       'pets' => Icons.pets,
       'horses' => Icons.favorite,
@@ -165,22 +167,36 @@ class CountingGroup extends StatelessWidget {
       'vehicles' => Icons.settings,
       _ => Icons.star_rounded,
     };
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+    final colors = Theme.of(context).colorScheme;
+    Widget group(int count, bool removed) => Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        for (int i = 0; i < 5; i++) ...[
-          if (i == 2) const SizedBox(width: 24),
-          Flexible(
-            child: FittedBox(
-              child: Icon(
+        for (var i = 0; i < count; i++)
+          Stack(
+            alignment: Alignment.center,
+            children: [
+              Icon(
                 icon,
-                size: 68,
-                color: Theme.of(context).colorScheme.primary,
+                size: 62,
+                color: removed ? colors.outline : colors.primary,
               ),
-            ),
+              if (removed) Icon(Icons.close, size: 72, color: colors.error),
+            ],
           ),
-        ],
       ],
+    );
+    return Center(
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            group(2, subtract),
+            const SizedBox(width: 48),
+            group(3, false),
+          ],
+        ),
+      ),
     );
   }
 }

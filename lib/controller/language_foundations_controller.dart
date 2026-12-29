@@ -1,3 +1,5 @@
+import 'practice_cursor.dart';
+
 import 'package:flutter/foundation.dart';
 
 import '../model/language_foundations.dart';
@@ -6,7 +8,18 @@ import '../model/language_foundations_content.dart';
 enum FoundationPhase { study, choose, feedback }
 
 class LanguageFoundationsController extends ChangeNotifier {
-  LanguageFoundationsController(this.grade);
+  LanguageFoundationsController(
+    this.grade, {
+    PracticeCursor? cursor,
+    this.onSolved,
+  }) : cursor = cursor ?? PracticeCursor(null, null);
+  final PracticeCursor cursor;
+  final VoidCallback? onSolved;
+  int _completed = 0;
+  String get _key => 'words-${_topic!.name}';
+  FoundationTopic get following =>
+      FoundationTopic.values[(_topic!.index + 1) %
+          FoundationTopic.values.length];
 
   final int grade;
   FoundationTopic? _topic;
@@ -25,12 +38,13 @@ class LanguageFoundationsController extends ChangeNotifier {
   bool? get correct => _correct;
   bool get cardsVisible => _cardsVisible;
   bool get canCheck => _phase == FoundationPhase.choose && _choice != null;
-  bool get hasNext => _index + 1 < _exercises.length;
+  bool get hasNext => _completed < 3 && _index + 1 < _exercises.length;
 
   void open(FoundationTopic topic) {
     _topic = topic;
     _exercises = LanguageFoundationsContent.forTopic(topic, grade);
-    _index = 0;
+    _completed = 0;
+    _index = cursor.read(_key) % _exercises.length;
     _resetExercise();
   }
 
@@ -67,6 +81,11 @@ class LanguageFoundationsController extends ChangeNotifier {
     if (!canCheck) return;
     _correct = exercise!.isCorrect(_choice!);
     _phase = FoundationPhase.feedback;
+    if (_correct!) {
+      _completed++;
+      cursor.advance(_key, (_index + 1) % _exercises.length);
+      onSolved?.call();
+    }
     notifyListeners();
   }
 
@@ -81,7 +100,7 @@ class LanguageFoundationsController extends ChangeNotifier {
   void next() {
     if (_phase != FoundationPhase.feedback || _correct != true) return;
     if (!hasNext) {
-      closeTopic();
+      open(following);
       return;
     }
     _index++;
@@ -89,10 +108,12 @@ class LanguageFoundationsController extends ChangeNotifier {
   }
 
   void _resetExercise() {
-    _phase = FoundationPhase.study;
+    _phase = _topic == FoundationTopic.syllables
+        ? FoundationPhase.choose
+        : FoundationPhase.study;
     _choice = null;
     _correct = null;
-    _cardsVisible = false;
+    _cardsVisible = _topic == FoundationTopic.syllables;
     notifyListeners();
   }
 }

@@ -5,6 +5,7 @@ import '../infrastructure/checkpoints.dart';
 import '../model/companion_identity.dart';
 import '../model/learning_progress.dart';
 import '../model/dino.dart';
+import '../model/discovery_tasks.dart';
 import '../model/learning_world.dart';
 import '../model/world_rewards.dart';
 import '../model/profile_personalization.dart';
@@ -154,6 +155,8 @@ final class AppController extends ChangeNotifier {
     final companion = companionFor(profileId);
     final preferences = preferencesFor(profileId);
     return ProfilePersonalization(
+      dino: _adventures(profileId),
+      rewards: rewardsFor(profileId),
       companion: companion,
       preferences: preferences,
       world: world == null ? null : LearningWorld.fromMap(world),
@@ -219,16 +222,43 @@ final class AppController extends ChangeNotifier {
     required bool quiet,
   }) => _changeProfiles(() async {
     if (!_isAvailable(profileId) || _companionSettings == null) return;
-    await _companionSettings.save(
-      profileId,
-      'world',
-      LearningWorld(
-        interest: interest,
-        decoration: decoration,
-        quiet: quiet,
-        discoveries: worldFor(profileId).discoveries,
-      ).toMap(),
+    final old = worldFor(profileId);
+    final world = LearningWorld(
+      interest: interest,
+      decoration: decoration,
+      quiet: quiet,
+      discoveries: old.discoveries,
     );
+    final changes = {'world': world.toMap()};
+    if (old.scene != world.scene) {
+      await checkpoints?.flushed;
+      final profile = _profiles.firstWhere((p) => p.id == profileId);
+      for (var grade = 1; grade <= 4; grade++) {
+        final p = profile.withGrade(grade);
+        final finished = _finishedSubjects(p);
+        if (!finished.contains(old.scene) &&
+            DiscoveryCatalog.finished(
+              grade,
+              finished.length,
+              (key) =>
+                  checkpoints?.read(profileId, p.draftArea('practice-$key')),
+            )) {
+          changes[p.draftArea('finishedSubjects')] = {
+            'worlds': [...finished, old.scene],
+          };
+        }
+      }
+    }
+    final write = _tail.then((_) async {
+      if (old.scene != world.scene) {
+        final paths = _adventures(profileId);
+        final next = paths.leave(old.scene);
+        if (next != paths) changes['dino'] = next.toMap();
+      }
+      await _companionSettings.saveProfileSettings(profileId, changes);
+    });
+    _tail = write.catchError((Object _) {});
+    await write;
     notifyListeners();
   });
 
@@ -260,6 +290,7 @@ final class AppController extends ChangeNotifier {
     String name,
     int grade, [
     Future<void> Function(String)? prepare,
+    bool? focusSteps,
   ]) => _changeProfiles(() async {
     final trimmed = name.trim();
     if (trimmed.isEmpty || trimmed.length > 32 || grade < 1 || grade > 4) {
@@ -268,7 +299,9 @@ final class AppController extends ChangeNotifier {
     final profile = _store.create(trimmed, grade);
     final updated = [..._profiles, profile];
     try {
-      final preferences = preferencesFor(null);
+      final preferences = preferencesFor(null).copyWith(focusSteps: focusSteps);
+      if (_preferenceStore == null)
+        _pendingPreferences[profile.id] = preferences;
       await _preferenceStore?.save(
         profile.id,
         _appearance,
@@ -277,6 +310,7 @@ final class AppController extends ChangeNotifier {
       if (prepare != null) await prepare(profile.id);
       await _store.save(updated);
     } catch (_) {
+      _pendingPreferences.remove(profile.id);
       await _preferenceStore?.removeProfile(profile.id);
       rethrow;
     }
@@ -312,6 +346,8 @@ final class AppController extends ChangeNotifier {
         await _tail;
         await removeReport();
         resetRouting(id);
+        _lastLessons.removeWhere((key, _) => key.$1 == id);
+        _roundDrafts.removeWhere((key, _) => key.$1 == id);
         _recentAttempts.remove(id);
         await checkpoints?.removeProfile(id);
         await _preferenceStore?.removeProfile(id);
@@ -339,8 +375,39 @@ final class AppController extends ChangeNotifier {
   bool enrolled;
   bool draftFailed = false;
   final _routing = <String, FoundationRouting>{};
-  FoundationRouting routing(String id) =>
-      _routing[id] ??= FoundationRouting(rules);
+  static const _planArea = 'practicePlan';
+
+  FoundationRouting routing(String id) {
+    if (!_routing.containsKey(id)) {
+      final foundation = _routing[id] = FoundationRouting(rules);
+      final practice = _practiceRouting[id] = PracticeRouting(rules);
+      final saved = enrolled ? _preferenceStore?.read(id, _planArea) : null;
+      if (saved != null && saved['rules'] == rules.version) {
+        foundation.restoreSkipped(saved['skip']);
+        practice.restorePlan(saved['choices']);
+      }
+    }
+    return _routing[id]!;
+  }
+
+  Future<void> _savePlan(String id) async {
+    if (!enrolled || !_isAvailable(id)) return;
+    final choices = _practiceRouting[id]!.plan;
+    final skip = _routing[id]!.skipped;
+    try {
+      await _preferenceStore?.save(
+        id,
+        _planArea,
+        choices.isEmpty && skip.isEmpty
+            ? null
+            : {'rules': rules.version, 'choices': choices, 'skip': skip},
+      );
+    } catch (_) {
+      draftFailed = true;
+      notifyListeners();
+    }
+  }
+
   void enrolledNow() {
     enrolled = true;
     notifyListeners();
@@ -349,14 +416,17 @@ final class AppController extends ChangeNotifier {
   final _discoveries = <String, DiscoverySession>{};
   final _practiceRouting = <String, PracticeRouting>{};
 
-  PracticePrompt? suggestPractice(String id, Iterable<String> available) =>
-      _practiceRouting[id]?.suggest(available);
+  PracticePrompt? suggestPractice(String id, Iterable<String> available) {
+    if (!_isAvailable(id)) return null;
+    routing(id);
+    return _practiceRouting[id]!.suggest(available);
+  }
 
-  void seedRouting(
+  Future<void> seedRouting(
     String id,
     List<LearningObservation> events, {
     Iterable<String> Function(LearningObservation)? variants,
-  }) {
+  }) async {
     if (!_isAvailable(id)) return;
     _routing[id] = FoundationRouting(rules)..seed(events);
     _practiceRouting[id] = PracticeRouting(rules);
@@ -366,12 +436,55 @@ final class AppController extends ChangeNotifier {
         variants: variants?.call(event) ?? const [],
       );
     }
+    await _savePlan(id);
   }
 
   void resetRouting(String id) {
     _routing.remove(id);
     _practiceRouting.remove(id);
     _discoveries.remove(id);
+  }
+
+  final _lastLessons = <(String, int), String?>{};
+  final _roundDrafts = <(String, String), Map<String, dynamic>>{};
+
+  String? lastLesson(LearnerProfile p) {
+    final key = (p.id, p.grade);
+    if (_lastLessons.containsKey(key)) return _lastLessons[key];
+    final area = checkpoints?.read(p.id, p.draftArea('lastLesson'))?['area'];
+    return area is String ? area : null;
+  }
+
+  void rememberLesson(LearnerProfile p, String? area) {
+    if (!_isAvailable(p.id) || lastLesson(p) == area) return;
+    _lastLessons[(p.id, p.grade)] = area;
+    saveDraft(
+      p.id,
+      p.draftArea('lastLesson'),
+      area == null ? null : {'area': area},
+    );
+    notifyListeners();
+  }
+
+  // Unsubmitted answers only live in memory, separate from persisted checkpoints.
+  Map<String, dynamic>? roundDraft(LearnerProfile p, String area) =>
+      _roundDrafts[(p.id, p.draftArea(area))] ??
+      checkpoints?.read(p.id, p.draftArea(area));
+
+  void rememberRound(
+    LearnerProfile p,
+    String area,
+    Map<String, dynamic>? data,
+  ) {
+    if (!_isAvailable(p.id)) return;
+    final key = (p.id, p.draftArea(area));
+    if (data == null) {
+      _roundDrafts.remove(key);
+      if (lastLesson(p) == area) rememberLesson(p, null);
+    } else {
+      _roundDrafts[key] = data;
+      rememberLesson(p, area);
+    }
   }
 
   void saveDraft(String id, String area, Map<String, dynamic>? data) {
@@ -382,15 +495,63 @@ final class AppController extends ChangeNotifier {
     });
   }
 
-  Future<void> _tail = Future.value();
-  Dino dinoFor(String id) => Dino.read(_companionSettings?.read(id, 'dino'));
+  late Future<void> _tail = Future.value();
+  Dino _adventures(String id) =>
+      Dino.read(_companionSettings?.read(id, 'dino'));
+  Dino dinoFor(String id) => _adventures(id).inWorld(worldFor(id).scene);
+
+  List<String> _finishedSubjects(LearnerProfile p) {
+    final worlds = _companionSettings?.read(
+      p.id,
+      p.draftArea('finishedSubjects'),
+    )?['worlds'];
+    return worlds is List
+        ? worlds
+              .whereType<String>()
+              .where(LearningWorld.interests.contains)
+              .toSet()
+              .toList()
+        : const [];
+  }
+
+  int subjectPath(LearnerProfile p) {
+    final saved = _finishedSubjects(p);
+    final index = saved.indexOf(worldFor(p.id).scene);
+    return index < 0 ? saved.length : index;
+  }
+
+  Set<String> completedSubjectWorlds(LearnerProfile p) {
+    final saved = _finishedSubjects(p);
+    return {
+      ...saved,
+      if (DiscoveryCatalog.finished(
+        p.grade,
+        subjectPath(p),
+        (key) => checkpoints?.read(p.id, p.draftArea('practice-$key')),
+      ))
+        worldFor(p.id).scene,
+    };
+  }
+
+  Set<String> completedWorlds(String id) {
+    final paths = _adventures(id);
+    return {
+      ...paths.completed.keys,
+      if (paths.steps == Dino.answers.length) worldFor(id).scene,
+    };
+  }
+
   final _recentAttempts = <String, Set<(String, String)>>{};
   Future<void> _advanceDino(String id, [int? index]) async {
     if (!_isAvailable(id) || _companionSettings == null || worldFor(id).quiet)
       return;
-    final old = dinoFor(id);
-    final next = old.advance(index);
-    if (old.steps == next.steps && old.done == next.done) return;
+    final paths = _adventures(id);
+    final scene = worldFor(id).scene;
+    final old = paths.inWorld(scene);
+    if (index == null ? old.steps == Dino.answers.length : old.solved(index)) {
+      return;
+    }
+    final next = paths.advanceIn(scene, index);
     await _companionSettings.save(id, 'dino', next.toMap());
     if (_isAvailable(id)) notifyListeners();
   }
@@ -439,9 +600,10 @@ final class AppController extends ChangeNotifier {
         }
       }
       routing(profileId).observe(dated);
-      (_practiceRouting[profileId] ??= PracticeRouting(
-        rules,
-      )).observe(dated, variants: practiceVariants);
+      _practiceRouting[profileId]!.observe(dated, variants: practiceVariants);
+      if (dated.answered && dated.mode != 'exploration') {
+        await _savePlan(profileId);
+      }
       if (onDiscovery != null && _isAvailable(profileId)) {
         final session = _discoveries[profileId] ??= DiscoverySession();
         for (final discovery in session.observe(dated)) {

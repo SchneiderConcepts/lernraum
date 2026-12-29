@@ -27,6 +27,29 @@ abstract final class PracticeCatalog {
   static const crossing = '$subtraction.crossing';
   static const stories = '$subtraction.stories';
 
+  static PracticeChoice? warmUp(
+    Iterable<Map<String, dynamic>> tasks,
+    int grade,
+  ) {
+    final choices = tasks
+        .where(
+          (task) =>
+              task['grade'] == grade &&
+              task['op'] == '+' &&
+              task['transfer'] != true,
+        )
+        .toList();
+    int total(Map<String, dynamic> item) =>
+        (item['a'] as int) + (item['b'] as int);
+    choices.sort((a, b) => total(a).compareTo(total(b)));
+    if (choices.isEmpty) return null;
+    return PracticeChoice.round(
+      RoundKind.math,
+      grade,
+      choices.take(3).map((t) => t['id'] as String).toList(),
+    );
+  }
+
   static bool crossesTen(Map<String, dynamic> task) {
     return task['competency'] == subtraction &&
         (task['a'] as int) % 10 < (task['b'] as int) % 10;

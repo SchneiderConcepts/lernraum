@@ -30,7 +30,7 @@ Der aktuelle OHF-Piper-Code steht unter GPL-3.0-or-later. Der Autor veröffentli
 
 ## Hörprobe und Tempo
 
-Unter **Sprache und Anzeige** lässt sich die Stimme ausprobieren. Beim mitgelieferten Einrichtungsskript und einer lokalen FFmpeg-Installation verarbeitet die App die Sprachdatei des Standardmodells mit 22.050 Hz. Die Tonhöhe steigt, während der Tempofilter die Wiedergabe verlangsamt. **Langsam** lässt noch mehr Zeit. Die Hörprobe ist eine bearbeitete synthetische Stimme. Das Modell selbst bleibt unverändert. Ohne FFmpeg oder mit einem eigenen Modell steuert die App das Tempo direkt über Piper.
+Unter **Sprache und Anzeige** lässt sich die Stimme ausprobieren. Mit aktivierter Option **Lokale Piper-Stimme bevorzugen** verwendet Lernraum unter Linux das installierte deutsche Modell Thorsten in seiner ursprünglichen Tonhöhe, sofern kein eigenes Modell angegeben wurde. Die App spielt die von Piper erzeugte WAV-Datei direkt ab. **Langsam** verändert das Sprechtempo über Piper. Bei Englisch bleibt die englische Systemstimme zuständig.
 
 ## Android, iOS, Windows und macOS
 

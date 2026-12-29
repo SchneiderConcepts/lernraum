@@ -246,7 +246,17 @@ void main() {
       await _tap(tester, find.text(NumberDiscoveryText.text('check')));
       expect(find.text(NumberDiscoveryText.text('match')), findsOneWidget);
       await _tap(tester, find.text(NumberDiscoveryText.text('showWay')));
-      expect(find.byType(ReadAloud), findsNWidgets(2));
+      expect(find.byType(ReadAloud), findsNWidgets(3));
+      expect(
+        tester
+            .widgetList<ReadAloud>(find.byType(ReadAloud))
+            .any(
+              (r) =>
+                  r.autoStart &&
+                  r.passage == NumberDiscoveryText.instruction('match'),
+            ),
+        isTrue,
+      );
 
       await _tap(tester, find.text(NumberDiscoveryText.text('writeStory')));
       final draft = find.byKey(const ValueKey('own-story-draft'));

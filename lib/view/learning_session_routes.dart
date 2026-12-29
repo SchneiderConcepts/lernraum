@@ -1,8 +1,11 @@
+import 'trail_progress.dart';
+
 import 'package:flutter/material.dart';
 
 import '../controller/learning_session_controller.dart';
 import '../model/learner_profile.dart';
 import 'learning_break_page.dart';
+import 'day_plan.dart';
 
 final class LearningSessionObserver extends NavigatorObserver {
   LearningSessionObserver(this.controller);
@@ -38,7 +41,12 @@ class LearningSessionScope extends InheritedWidget {
 }
 
 class LearningPageRoute<T> extends MaterialPageRoute<T> {
-  LearningPageRoute({required this.profile, required super.builder});
+  LearningPageRoute({
+    required this.profile,
+    required super.builder,
+    this.ownPath = false,
+  });
+  final bool ownPath;
 
   final LearnerProfile profile;
   bool _paused = false;
@@ -82,7 +90,16 @@ class LearningPageRoute<T> extends MaterialPageRoute<T> {
             Visibility(
               visible: remaining == null,
               maintainState: true,
-              child: child!,
+              child: Column(
+                children: [
+                  if (!ownPath) const TrailProgress(),
+                  Expanded(child: child!),
+                  if (remaining == null &&
+                      ModalRoute.isCurrentOf(context) == true &&
+                      session.choice(profile.id)?.reached == true)
+                    GoalBar(session, profile.id),
+                ],
+              ),
             ),
             if (remaining != null)
               LearningBreakPage(

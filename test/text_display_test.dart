@@ -126,7 +126,8 @@ void main() {
       }))!;
       await tester.pumpWidget(const SizedBox());
       await tester.pumpWidget(app(restored));
-      await tester.scrollUntilVisible(find.text(AppText.home), 130);
+      expect(find.byType(Scrollable), findsNothing);
+      expect(find.text(AppText.home).hitTestable(), findsOneWidget);
       await tester.pumpAndSettle();
       final home = tester.element(find.text(AppText.home));
       expect(MediaQuery.textScalerOf(home).scale(16), 48);
@@ -149,7 +150,8 @@ void main() {
       expect(restored.read('app', 'appearance'), {'theme': 'dark'});
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(find.text(AppText.home), -130);
+      expect(find.byType(Scrollable), findsNothing);
+      expect(find.text(AppText.home).hitTestable(), findsOneWidget);
       await tester.pumpAndSettle();
       expect(
         MediaQuery.textScalerOf(tester.element(find.text(AppText.home)))

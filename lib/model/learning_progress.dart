@@ -113,16 +113,6 @@ final class LearningProgress {
       )
       .toList();
   late final tasks = successes.map((e) => e.taskId).toSet();
-  late final days = successes
-      .map((e) => e.day)
-      .nonNulls
-      .where((day) => _calendarDay(day) != null)
-      .toSet();
-  late final views = successes
-      .map((e) => e.representation?.trim())
-      .nonNulls
-      .where((view) => view.isNotEmpty)
-      .toSet();
   late final pauses = events.where((e) => e.event == 'pause').length;
   late final skipped = events.where((e) => e.event == 'skip').length;
   bool get sparse =>
@@ -136,6 +126,21 @@ final class LearningProgress {
             const {'practice', 'assessment'}.contains(event.mode),
       )
       .toList();
+
+  // Report practice separately without changing the level or routing rules.
+  late final practiceAnswers = answers.where((e) => !e.transfer).toList();
+  late final practiceSuccesses = successes.where((e) => !e.transfer);
+  late final practiceTasks = practiceSuccesses.map((e) => e.taskId).toSet();
+  late final practiceDays = practiceSuccesses
+      .map((e) => e.day)
+      .nonNulls
+      .where((day) => _calendarDay(day) != null)
+      .toSet();
+  late final practiceViews = practiceSuccesses
+      .map((e) => e.representation?.trim())
+      .nonNulls
+      .where((view) => view.isNotEmpty)
+      .toSet();
 
   late final stable = _hasStableEvidence();
 
@@ -185,7 +190,7 @@ final class LearningProgress {
 
   int _countRevisits() {
     final revisits = _DelayedRevisits(rules.revisitAfterDays);
-    for (final event in successes) {
+    for (final event in practiceSuccesses) {
       revisits.observe(event);
     }
     return revisits.tasks.length;
@@ -198,12 +203,12 @@ final class LearningProgress {
   bool get transferred => stable && transferSuccesses > 0;
 
   late final difficulty = RepeatedDifficulty.from(
-    answers.map(PracticeEvidence.from),
+    practiceAnswers.map(PracticeEvidence.from),
     rules,
   );
 
-  late final activityDays = answers.map((e) => e.day).nonNulls.toSet().toList()
-    ..sort();
+  late final activityDays =
+      practiceAnswers.map((e) => e.day).nonNulls.toSet().toList()..sort();
 
   ProgressLevel get level {
     if (answers.isEmpty) return ProgressLevel.notAssessed;
@@ -292,8 +297,7 @@ final class RepeatedDifficulty {
   }
 }
 
-// Learner views receive a catalog choice. This transient state stays with the
-// application controller and contains neither report records nor raw answers.
+// Evidence is transient. Learner views receive only the selected catalog choice.
 final class PracticeRouting {
   PracticeRouting(this.rules);
   final ProgressRules rules;
@@ -311,56 +315,103 @@ final class PracticeRouting {
       return;
     }
     for (final competency in {event.competency, ...variants}) {
+      final resumed = !_evidence.containsKey(competency);
       final evidence = _evidence[competency] ??= [];
       evidence.removeWhere((previous) => previous.task == item.task);
       evidence.add(item);
       if (evidence.length > rules.recentTasks) evidence.removeAt(0);
+      final previous = _plan.remove(competency);
+      final challenge = RepeatedDifficulty.from(evidence, rules);
+      if (challenge != null) {
+        _restoredRetries.remove(competency);
+        final task = evidence
+            .lastWhere((e) => e.outcome == PracticeOutcome.incorrect)
+            .task;
+        _plan[competency] = (
+          task: task,
+          priority: challenge.tasks.length,
+          due: null,
+        );
+      } else if (previous != null &&
+          previous.due == null &&
+          evidence.length < rules.recentTasks &&
+          (item.task != previous.task ||
+              item.outcome == PracticeOutcome.incorrect) &&
+          _restoredRetries.contains(competency)) {
+        _plan[competency] = previous;
+      } else if (item.outcome == PracticeOutcome.independent &&
+          ((resumed && previous?.due != null) ||
+              evidence
+                      .where((e) => e.outcome == PracticeOutcome.independent)
+                      .length >=
+                  rules.independent)) {
+        final due = _calendarDay(item.day)!
+            .add(Duration(days: rules.recallAfterDays));
+        _plan[competency] = (task: item.task, priority: 0, due: due);
+      }
+    }
+  }
+
+  // Persist only catalog choices, never the evidence used to select them.
+  final _restoredRetries = <String>{};
+  final _plan = <String, ({String task, int priority, DateTime? due})>{};
+
+  Map<String, dynamic> get plan => {
+    for (final entry in _plan.entries)
+      entry.key: {
+        'task': entry.value.task,
+        'priority': entry.value.priority,
+        if (entry.value.due case final date?)
+          'due': date.toIso8601String().substring(0, 10),
+      },
+  };
+
+  void restorePlan(Object? data) {
+    if (data is! Map<String, dynamic>) return;
+    for (final entry in data.entries) {
+      if (entry.value case {
+        'task': final String task,
+        'priority': final int priority,
+      }) {
+        if (task.trim().isEmpty ||
+            priority < 0 ||
+            priority > rules.recentTasks) {
+          continue;
+        }
+        final day = entry.value['due'];
+        final due = day is String ? _calendarDay(day) : null;
+        if (priority == 0
+            ? due == null
+            : day != null || priority < rules.difficultyTasks) {
+          continue;
+        }
+        if (priority > 0) _restoredRetries.add(entry.key);
+        _plan[entry.key] = (task: task, priority: priority, due: due);
+      }
     }
   }
 
   PracticePrompt? suggest(Iterable<String> available, {String? today}) {
-    final ordered = available.toSet();
-    String? topic;
-    var most = 0;
-    for (final competency in ordered) {
-      final challenge = RepeatedDifficulty.from(
-        _evidence[competency] ?? const [],
-        rules,
-      );
-      if (challenge != null && challenge.tasks.length > most) {
-        most = challenge.tasks.length;
-        topic = competency;
-      }
-    }
-    if (topic != null) {
-      final last = _evidence[topic]!.lastWhere(
-        (item) => item.outcome == PracticeOutcome.incorrect,
-      );
-      return PracticePrompt(topic, retryTask: last.task);
-    }
     final current = _calendarDay(today ?? LearningObservation.today());
-    if (current == null) return null;
-    PracticePrompt? recall;
-    var longest = rules.recallAfterDays - 1;
-    for (final competency in ordered) {
-      final items = _evidence[competency] ?? const [];
-      final latest = items.lastOrNull;
-      if (latest?.outcome != PracticeOutcome.independent ||
-          items
-                  .where((item) => item.outcome == PracticeOutcome.independent)
-                  .length <
-              rules.independent) {
-        continue;
-      }
-      final lastDay = _calendarDay(latest?.day);
-      if (lastDay == null) continue;
-      final elapsed = current.difference(lastDay).inDays;
-      if (elapsed > longest) {
-        longest = elapsed;
-        recall = PracticePrompt(competency, preferredTask: latest?.task);
+    PracticePrompt? result;
+    var priority = 0;
+    DateTime? earliest;
+    for (final topic in available) {
+      final choice = _plan[topic];
+      if (choice == null) continue;
+      if (choice.priority > priority) {
+        priority = choice.priority;
+        result = PracticePrompt(topic, retryTask: choice.task);
+      } else if (priority == 0 &&
+          current != null &&
+          choice.due != null &&
+          !choice.due!.isAfter(current) &&
+          (earliest == null || choice.due!.isBefore(earliest))) {
+        earliest = choice.due;
+        result = PracticePrompt(topic, preferredTask: choice.task);
       }
     }
-    return recall;
+    return result;
   }
 }
 
@@ -393,7 +444,8 @@ final class DailyLearningActivity {
     final independent = <(String, String)>{};
     final assisted = <(String, String)>{};
     for (final event in history) {
-      if (event.day != day ||
+      if (event.transfer ||
+          event.day != day ||
           event.rules != rules.version ||
           !event.answered ||
           event.taskId.trim().isEmpty ||
@@ -425,6 +477,18 @@ final class FoundationRouting {
   final ProgressRules rules;
   final _rank = <String, ProgressLevel>{};
   final _recent = <String, Set<String>>{};
+  List<String> get skipped => [
+    for (final entry in _rank.entries)
+      if (entry.value.index >= ProgressLevel.independent.index) entry.key,
+  ];
+
+  void restoreSkipped(Object? data) {
+    if (data is! List) return;
+    for (final topic in data.whereType<String>()) {
+      _rank[topic] = ProgressLevel.independent;
+    }
+  }
+
   void seed(Iterable<LearningObservation> history) {
     final grouped = <String, List<LearningObservation>>{};
     for (final e in history) {

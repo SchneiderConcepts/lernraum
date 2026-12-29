@@ -1,0 +1,70 @@
+{
+  "@@locale": "de_AT",
+  "Trail_newWorld": "Wähle auf der Startseite mit der Weltkugel eine neue Welt. Dort beginnt ein geschaffter Pfad von vorn. In der alten Welt bleibt er gespeichert.",
+  "Explore_firstOpen": "Erste offene Aufgabe",
+  "Explore_retry": "Noch nicht ganz.",
+  "Explore_title": "Mehr Fächer",
+  "Explore_science": "Sachunterricht",
+  "Explore_english": "Englisch",
+  "Explore_travel": "Verkehr und Mobilität",
+  "Explore_math": "Mathe zum Ausprobieren",
+  "Explore_german": "Deutsch zum Mitmachen",
+  "Explore_music": "Musik",
+  "Explore_art": "Kunst und Gestaltung",
+  "Explore_design": "Technik und Design",
+  "Explore_movement": "Bewegung und Sport",
+  "Explore_project": "Selbst ausprobieren",
+  "Explore_show": "Englischen Text zeigen",
+  "Explore_audio": "Englisch anhören",
+  "Explore_discuss": "Zeige oder erzähle jemandem, was du ausprobiert hast.",
+  "Explore_back": "Alle Fächer",
+  "Explore_step": "Aufgabe {i} von {n}",
+  "@Explore_step": {
+    "placeholders": {
+      "i": {},
+      "n": {}
+    }
+  },
+  "Explore_path": "Fächerpfad",
+  "Explore_first": "Ein neuer Schritt!",
+  "Explore_again": "Wiederholt",
+  "Explore_complete": "Alle Aufgaben geschafft!",
+  "Explore_progress": "{n} von {total}",
+  "@Explore_progress": {
+    "placeholders": {
+      "n": {},
+      "total": {}
+    }
+  },
+  "Explore_goal": "Für jede neue Lösung gehst du einen Schritt. Wiederholen ist immer möglich.",
+  "Explore_transfer": "Jetzt du",
+  "Explore_resume": "Weitermachen",
+  "Explore_skip": "Überspringen",
+  "Explore_stepCount": "Schritt {n} von {total}",
+  "@Explore_stepCount": {
+    "placeholders": {
+      "n": {},
+      "total": {}
+    }
+  },
+  "Explore_more": "Weiter",
+  "Explore_previous": "Zurück",
+  "Explore_hint": "Tipp",
+  "Explore_help": "Denkhilfe",
+  "Explore_question": "Frage",
+  "Explore_undo": "Zurücknehmen",
+  "Explore_check": "Prüfen",
+  "Explore_reading": "Aufgabe vorlesen",
+  "Explore_plan": "Plan mit Berg links, einem Weg und einem Brunnenzeichen rechts.",
+  "Explore_mountain": "Berg",
+  "Explore_well": "Brunnen",
+  "Explore_number": "Deine Zahl",
+  "Explore_order": "Tippe der Reihe nach.",
+  "Explore_multi": "Wähle zwei.",
+  "Explore_short_travel": "Verkehr",
+  "Explore_short_math": "Mathe-Praxis",
+  "Explore_short_german": "Deutsch-Praxis",
+  "Explore_short_art": "Kunst",
+  "Explore_short_design": "Technik",
+  "Explore_short_movement": "Sport"
+}

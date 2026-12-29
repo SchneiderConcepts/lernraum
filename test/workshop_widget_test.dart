@@ -376,7 +376,7 @@ void main() {
       ),
     );
     for (var index = 0; index < 10; index++) {
-      await tester.tap(find.text('Einen Einer dazugeben'));
+      await tester.tap(find.text('Ein Würfel dazu'));
       await tester.pumpAndSettle();
       expect(find.byKey(ValueKey('number-piece-0-$index')), findsOneWidget);
     }

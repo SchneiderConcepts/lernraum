@@ -45,6 +45,8 @@ final class ProfilePreferences {
     this.narration = NarrationMode.firstGrade,
     this.preferPiper = true,
     this.focusSteps = false,
+    this.blockMinutes = 0,
+    this.pauseMinutes = 10,
     this.showCompanion = true,
   });
 
@@ -60,6 +62,13 @@ final class ProfilePreferences {
   final NarrationMode narration;
   final bool preferPiper;
   final bool focusSteps;
+  // Zero uses the grade limit. Shorter blocks never extend that limit.
+  static const blocks = [0, 5, 10, 15, 20, 25, 30, 45];
+  static const pauses = [5, 10, 15, 20];
+  final int blockMinutes, pauseMinutes;
+
+  static int _minutes(Object? raw, List<int> choices, int fallback) =>
+      raw is int && choices.contains(raw) ? raw : fallback;
   final bool showCompanion;
 
   factory ProfilePreferences.fromMap(Map<String, dynamic>? map) {
@@ -77,6 +86,8 @@ final class ProfilePreferences {
       reduceMotion: map?['reduceMotion'] == true,
       narration: _parseNarration(map?['narration']) ?? NarrationMode.firstGrade,
       preferPiper: map?['preferPiper'] != false,
+      blockMinutes: _minutes(map?['blockMinutes'], blocks, 0),
+      pauseMinutes: _minutes(map?['pauseMinutes'], pauses, 10),
       focusSteps: map?['focusSteps'] == true,
       showCompanion: map?['showCompanion'] != false,
     );
@@ -90,6 +101,12 @@ final class ProfilePreferences {
         (map.containsKey('narration') &&
             _parseNarration(map['narration']) == null) ||
         (map.containsKey('preferPiper') && map['preferPiper'] is! bool) ||
+        (map.containsKey('blockMinutes') &&
+            (map['blockMinutes'] is! int ||
+                map['blockMinutes'] != parsed.blockMinutes)) ||
+        (map.containsKey('pauseMinutes') &&
+            (map['pauseMinutes'] is! int ||
+                map['pauseMinutes'] != parsed.pauseMinutes)) ||
         (map.containsKey('focusSteps') && map['focusSteps'] is! bool) ||
         (map.containsKey('showCompanion') && map['showCompanion'] is! bool) ||
         (map.containsKey('palette') &&
@@ -123,6 +140,8 @@ final class ProfilePreferences {
     bool? reduceMotion,
     NarrationMode? narration,
     bool? preferPiper,
+    int? blockMinutes,
+    int? pauseMinutes,
     bool? focusSteps,
     bool? showCompanion,
   }) => ProfilePreferences(
@@ -136,6 +155,8 @@ final class ProfilePreferences {
     reduceMotion: reduceMotion ?? this.reduceMotion,
     narration: narration ?? this.narration,
     preferPiper: preferPiper ?? this.preferPiper,
+    blockMinutes: blockMinutes ?? this.blockMinutes,
+    pauseMinutes: pauseMinutes ?? this.pauseMinutes,
     focusSteps: focusSteps ?? this.focusSteps,
     showCompanion: showCompanion ?? this.showCompanion,
   );
@@ -152,6 +173,8 @@ final class ProfilePreferences {
     'reduceMotion': reduceMotion,
     'narration': narration.name,
     'preferPiper': preferPiper,
+    'blockMinutes': blockMinutes,
+    'pauseMinutes': pauseMinutes,
     'focusSteps': focusSteps,
     'showCompanion': showCompanion,
   };

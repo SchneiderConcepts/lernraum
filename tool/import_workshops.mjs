@@ -1,3 +1,4 @@
+import { addWorkshops } from './more_workshops.mjs';
 import { extendNumberRelations } from './number_relations.mjs';
 import { extendCatalog } from './native_content.mjs';
 import { writeFile } from 'node:fs/promises';
@@ -47,4 +48,5 @@ const output = {
 };
 extendCatalog(output);
 extendNumberRelations(output);
+addWorkshops(output);
 await writeFile(target, JSON.stringify(output, null, 2) + '\n');

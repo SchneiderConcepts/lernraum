@@ -1,3 +1,5 @@
+import '../model/open_task_review.dart';
+import 'focus_steps.dart';
 import 'lesson_scene.dart';
 import 'storybook.dart';
 
@@ -506,15 +508,17 @@ class _CurriculumActivityState extends State<_CurriculumActivity>
             if (feedback != null) ...[
               const SizedBox(height: 8),
               if (controller.solved)
-                LearningEncouragement(
-                  CurriculumText.feedback(feedback),
-                  schoolGrade: widget.schoolGrade,
-                  quiet: widget.quietSuccess,
+                RevealAction(
+                  LearningEncouragement(
+                    CurriculumText.feedback(feedback),
+                    schoolGrade: widget.schoolGrade,
+                    quiet: widget.quietSuccess,
+                  ),
                 )
               else
                 Semantics(
                   liveRegion: true,
-                  child: Text(CurriculumText.feedback(feedback)),
+                  child: RevealAction(Text(CurriculumText.feedback(feedback))),
                 ),
             ],
             if (feedback != null && feedback != CurriculumFeedback.writeFailed)
@@ -649,6 +653,8 @@ class _CurriculumActivityState extends State<_CurriculumActivity>
 
   Widget _openTask(CurriculumTask task) {
     final controller = widget.controller;
+    final review =
+        openTaskReview['${controller.goal!.id}.${controller.index + 1}'];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -694,6 +700,18 @@ class _CurriculumActivityState extends State<_CurriculumActivity>
             tilePadding: EdgeInsets.zero,
             title: Text(CurriculumText.selfCheck),
             children: [
+              if (review != null)
+                Row(
+                  children: [
+                    Expanded(
+                      child: LearningText.instruction(
+                        review,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ),
+                    ReadAloud(review, compact: true),
+                  ],
+                ),
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: LearningText.instruction(task.explanation),

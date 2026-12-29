@@ -900,7 +900,7 @@
         },
         {
           "id": "tile-4",
-          "label": "17 Murmeln bereitlegen"
+          "label": "17 Murmeln hinlegen"
         }
       ],
       "title": "Murmeln und Handlungsschritte",
@@ -909,7 +909,7 @@
       "validation": {
         "strategy": "exact",
         "sequence": [
-          "17 Murmeln bereitlegen",
+          "17 Murmeln hinlegen",
           "7 Murmeln wegnehmen",
           "Übrige Murmeln zählen"
         ]
@@ -1339,7 +1339,7 @@
         },
         {
           "id": "tile-4",
-          "label": "16 Bälle bereitlegen"
+          "label": "16 Bälle hinlegen"
         }
       ],
       "title": "Bälle verschenken",
@@ -1348,7 +1348,7 @@
       "validation": {
         "strategy": "exact",
         "sequence": [
-          "16 Bälle bereitlegen",
+          "16 Bälle hinlegen",
           "6 Bälle wegnehmen",
           "Übrige Bälle zählen"
         ]
@@ -1383,7 +1383,7 @@
         },
         {
           "id": "tile-4",
-          "label": "36 Perlen bereitlegen"
+          "label": "36 Perlen hinlegen"
         }
       ],
       "title": "Perlen verschenken",
@@ -1392,7 +1392,7 @@
       "validation": {
         "strategy": "exact",
         "sequence": [
-          "36 Perlen bereitlegen",
+          "36 Perlen hinlegen",
           "30 Perlen wegnehmen",
           "Übrige Perlen zählen"
         ]
@@ -1427,7 +1427,7 @@
         },
         {
           "id": "tile-4",
-          "label": "420 Karten bereitlegen"
+          "label": "420 Karten hinlegen"
         }
       ],
       "title": "Karten verschenken",
@@ -1436,7 +1436,7 @@
       "validation": {
         "strategy": "exact",
         "sequence": [
-          "420 Karten bereitlegen",
+          "420 Karten hinlegen",
           "400 Karten wegnehmen",
           "Übrige Karten zählen"
         ]
@@ -1974,6 +1974,2828 @@
       "hint": "Suche den Hinweis für heute. Lies danach, wie Noah zu diesem Eingang kommt.",
       "example": "Wenn am Dienstag die vordere Tür gesperrt ist und ein Schild auf die Hintertür zeigt, gehst du am Dienstag zur Hintertür.",
       "transfer": true
+    },
+    {
+      "id": "steps-1-1",
+      "grade": 1,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Den Apfel darauflegen"
+        },
+        {
+          "id": "tile-2",
+          "label": "Den Teller holen"
+        },
+        {
+          "id": "tile-3",
+          "label": "Das Glas füllen"
+        }
+      ],
+      "title": "Die Jause",
+      "context": "Hol den Teller. Ein Glas steht da. Leg den Apfel auf den Teller.",
+      "prompt": "Was machst du zuerst? Was kommt dann? Wähle zwei Karten.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Den Teller holen",
+          "Den Apfel darauflegen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-1-2",
+      "grade": 1,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Alle Eier zählen"
+        },
+        {
+          "id": "tile-2",
+          "label": "2 Eier dazulegen"
+        },
+        {
+          "id": "tile-3",
+          "label": "5 Eier hinlegen"
+        },
+        {
+          "id": "tile-4",
+          "label": "2 Eier wegnehmen"
+        }
+      ],
+      "title": "Im Nest",
+      "context": "Im Nest sind 5 Eier. 2 Eier kommen dazu. Wie findest du heraus, wie viele es jetzt sind?",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "5 Eier hinlegen",
+          "2 Eier dazulegen",
+          "Alle Eier zählen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-1-3",
+      "grade": 1,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Die Bank abwischen"
+        },
+        {
+          "id": "tile-2",
+          "label": "Den Ball werfen"
+        },
+        {
+          "id": "tile-3",
+          "label": "Den Ball nehmen"
+        }
+      ],
+      "title": "Im Hof",
+      "context": "Nimm den Ball. Die Bank ist nass. Wirf den Ball zu Ali.",
+      "prompt": "Was machst du zuerst? Was kommt dann? Wähle zwei Karten.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Den Ball nehmen",
+          "Den Ball werfen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-1-4",
+      "grade": 1,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "1 Stein wegnehmen"
+        },
+        {
+          "id": "tile-2",
+          "label": "1 Stein dazulegen"
+        },
+        {
+          "id": "tile-3",
+          "label": "6 Steine stapeln"
+        },
+        {
+          "id": "tile-4",
+          "label": "Die Steine am Turm zählen"
+        }
+      ],
+      "title": "Der Turm",
+      "context": "Bau einen Turm aus 6 Steinen. Nimm dann 1 Stein weg. Wie viele bleiben?",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "6 Steine stapeln",
+          "1 Stein wegnehmen",
+          "Die Steine am Turm zählen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-1-5",
+      "grade": 1,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Den Ring hineinlegen"
+        },
+        {
+          "id": "tile-2",
+          "label": "Die Schachtel holen"
+        },
+        {
+          "id": "tile-3",
+          "label": "Das Band schneiden"
+        }
+      ],
+      "title": "Ein Geschenk",
+      "context": "Hol die Schachtel. Das Band ist blau. Leg den Ring hinein.",
+      "prompt": "Was machst du zuerst? Was kommt dann? Wähle zwei Karten.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Die Schachtel holen",
+          "Den Ring hineinlegen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-1-6",
+      "grade": 1,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Alle Tiere im Boot zählen"
+        },
+        {
+          "id": "tile-2",
+          "label": "4 Tiere dazusetzen"
+        },
+        {
+          "id": "tile-3",
+          "label": "3 Tiere hineinsetzen"
+        },
+        {
+          "id": "tile-4",
+          "label": "4 Tiere herausnehmen"
+        }
+      ],
+      "title": "Das Boot",
+      "context": "Setz 3 Tiere ins Boot. Dann steigen noch 4 Tiere ein. Wie viele sind jetzt im Boot?",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "3 Tiere hineinsetzen",
+          "4 Tiere dazusetzen",
+          "Alle Tiere im Boot zählen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-1-7",
+      "grade": 1,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Den Topf heben"
+        },
+        {
+          "id": "tile-2",
+          "label": "Oma winken"
+        },
+        {
+          "id": "tile-3",
+          "label": "Das Fenster öffnen"
+        }
+      ],
+      "title": "Am Fenster",
+      "context": "Mach das Fenster auf. Daneben steht ein Topf. Wink Oma zu.",
+      "prompt": "Was machst du zuerst? Was kommt dann? Wähle zwei Karten.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Das Fenster öffnen",
+          "Oma winken"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-1-8",
+      "grade": 1,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "3 Birnen wegnehmen"
+        },
+        {
+          "id": "tile-2",
+          "label": "3 Birnen dazulegen"
+        },
+        {
+          "id": "tile-3",
+          "label": "8 Birnen hinlegen"
+        },
+        {
+          "id": "tile-4",
+          "label": "Die Birnen am Tisch zählen"
+        }
+      ],
+      "title": "Die Birnen",
+      "context": "Auf dem Tisch liegen 8 Birnen. Tom nimmt 3. Wie viele bleiben liegen?",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "8 Birnen hinlegen",
+          "3 Birnen wegnehmen",
+          "Die Birnen am Tisch zählen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-1-9",
+      "grade": 1,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Den Schal nehmen"
+        },
+        {
+          "id": "tile-2",
+          "label": "Die Jacke anziehen"
+        },
+        {
+          "id": "tile-3",
+          "label": "Die Haube aufsetzen"
+        }
+      ],
+      "title": "Der Schal",
+      "context": "Zieh die Jacke an. Die Haube ist rot. Nimm dann den Schal.",
+      "prompt": "Was machst du zuerst? Was kommt dann? Wähle zwei Karten.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Die Jacke anziehen",
+          "Den Schal nehmen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-1-10",
+      "grade": 1,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Die Käfer im Gras zählen"
+        },
+        {
+          "id": "tile-2",
+          "label": "2 Käfer wegnehmen"
+        },
+        {
+          "id": "tile-3",
+          "label": "4 Käfer hinlegen"
+        },
+        {
+          "id": "tile-4",
+          "label": "2 Käfer dazulegen"
+        }
+      ],
+      "title": "Im Gras",
+      "context": "4 Käfer sitzen im Gras. 2 krabbeln weg. Wie viele sind noch da?",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "4 Käfer hinlegen",
+          "2 Käfer wegnehmen",
+          "Die Käfer im Gras zählen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-1-11",
+      "grade": 1,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Das Buch öffnen"
+        },
+        {
+          "id": "tile-2",
+          "label": "Das Blatt falten"
+        },
+        {
+          "id": "tile-3",
+          "label": "Das Blatt holen"
+        }
+      ],
+      "title": "Der Brief",
+      "context": "Hol das Blatt. Auf dem Tisch liegt ein Buch. Falte das Blatt.",
+      "prompt": "Was machst du zuerst? Was kommt dann? Wähle zwei Karten.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Das Blatt holen",
+          "Das Blatt falten"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-1-12",
+      "grade": 1,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "3 Muscheln dazulegen"
+        },
+        {
+          "id": "tile-2",
+          "label": "3 Muscheln wegnehmen"
+        },
+        {
+          "id": "tile-3",
+          "label": "7 Muscheln hinlegen"
+        },
+        {
+          "id": "tile-4",
+          "label": "Alle Muscheln zählen"
+        }
+      ],
+      "title": "Die Muscheln",
+      "context": "Ida hat 7 Muscheln. Sie findet noch 3. Wie viele hat sie nun?",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "7 Muscheln hinlegen",
+          "3 Muscheln dazulegen",
+          "Alle Muscheln zählen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "build-1-1",
+      "grade": 1,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "fa"
+        },
+        {
+          "id": "tile-2",
+          "label": "So"
+        }
+      ],
+      "title": "Sofa bauen",
+      "prompt": "Baue das Wort „Sofa“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "So",
+          "fa"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-1-2",
+      "grade": 1,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "ter"
+        },
+        {
+          "id": "tile-2",
+          "label": "Ro"
+        },
+        {
+          "id": "tile-3",
+          "label": "bo"
+        }
+      ],
+      "title": "Roboter bauen",
+      "prompt": "Baue das Wort „Roboter“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Ro",
+          "bo",
+          "ter"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-1-3",
+      "grade": 1,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "mo"
+        },
+        {
+          "id": "tile-2",
+          "label": "Li"
+        }
+      ],
+      "title": "Limo bauen",
+      "prompt": "Baue das Wort „Limo“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Li",
+          "mo"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-1-4",
+      "grade": 1,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "ra"
+        },
+        {
+          "id": "tile-2",
+          "label": "Ka"
+        },
+        {
+          "id": "tile-3",
+          "label": "me"
+        }
+      ],
+      "title": "Kamera bauen",
+      "prompt": "Baue das Wort „Kamera“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Ka",
+          "me",
+          "ra"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-1-5",
+      "grade": 1,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "gen"
+        },
+        {
+          "id": "tile-2",
+          "label": "Re"
+        }
+      ],
+      "title": "Regen bauen",
+      "prompt": "Baue das Wort „Regen“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Re",
+          "gen"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-1-6",
+      "grade": 1,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "ket"
+        },
+        {
+          "id": "tile-2",
+          "label": "Pa"
+        }
+      ],
+      "title": "Paket bauen",
+      "prompt": "Baue das Wort „Paket“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Pa",
+          "ket"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-1-7",
+      "grade": 1,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "se"
+        },
+        {
+          "id": "tile-2",
+          "label": "Na"
+        }
+      ],
+      "title": "Nase bauen",
+      "prompt": "Baue das Wort „Nase“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Na",
+          "se"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-1-8",
+      "grade": 1,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "nu"
+        },
+        {
+          "id": "tile-2",
+          "label": "Ka"
+        }
+      ],
+      "title": "Kanu bauen",
+      "prompt": "Baue das Wort „Kanu“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Ka",
+          "nu"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "steps-2-1",
+      "grade": 2,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Wasser dazugeben"
+        },
+        {
+          "id": "tile-2",
+          "label": "Die Bohne auflegen"
+        },
+        {
+          "id": "tile-3",
+          "label": "Die Bohne schälen"
+        },
+        {
+          "id": "tile-4",
+          "label": "Erde einfüllen"
+        }
+      ],
+      "title": "Beet im Glas",
+      "context": "Fülle Erde in ein Glas. Lege eine Bohne darauf. Gib zum Schluss ein wenig Wasser dazu.",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Erde einfüllen",
+          "Die Bohne auflegen",
+          "Wasser dazugeben"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-2-2",
+      "grade": 2,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "5 Figuren wegnehmen"
+        },
+        {
+          "id": "tile-2",
+          "label": "12 Figuren aufstellen"
+        },
+        {
+          "id": "tile-3",
+          "label": "5 Figuren dazustellen"
+        },
+        {
+          "id": "tile-4",
+          "label": "Die übrigen Figuren zählen"
+        }
+      ],
+      "title": "Im Bus",
+      "context": "Im Bus sitzen 12 Leute. An der Schule steigen 5 aus. Wie viele bleiben im Bus?",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "12 Figuren aufstellen",
+          "5 Figuren wegnehmen",
+          "Die übrigen Figuren zählen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-2-3",
+      "grade": 2,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Das Papier falten"
+        },
+        {
+          "id": "tile-2",
+          "label": "Den Stern aufkleben"
+        },
+        {
+          "id": "tile-3",
+          "label": "Punkte malen"
+        },
+        {
+          "id": "tile-4",
+          "label": "Den Streifen ausschneiden"
+        }
+      ],
+      "title": "Ein Lesezeichen",
+      "context": "Schneide einen Streifen aus Papier. Male Punkte darauf und klebe zum Schluss einen Stern dazu.",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Den Streifen ausschneiden",
+          "Punkte malen",
+          "Den Stern aufkleben"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-2-4",
+      "grade": 2,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "6 Tauben wegnehmen"
+        },
+        {
+          "id": "tile-2",
+          "label": "6 Tauben dazulegen"
+        },
+        {
+          "id": "tile-3",
+          "label": "14 Tauben hinlegen"
+        },
+        {
+          "id": "tile-4",
+          "label": "Alle Tauben zählen"
+        }
+      ],
+      "title": "Im Park",
+      "context": "Auf der Wiese sitzen 14 Tauben. 6 fliegen dazu. Wie viele sind es jetzt?",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "14 Tauben hinlegen",
+          "6 Tauben dazulegen",
+          "Alle Tauben zählen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-2-5",
+      "grade": 2,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Die Puppe zudecken"
+        },
+        {
+          "id": "tile-2",
+          "label": "Die Puppe ins Bett legen"
+        },
+        {
+          "id": "tile-3",
+          "label": "Die Puppe wecken"
+        },
+        {
+          "id": "tile-4",
+          "label": "Den Schlafanzug anziehen"
+        }
+      ],
+      "title": "Die Puppe",
+      "context": "Bevor du die Puppe ins Bett legst, zieh ihr den Schlafanzug an. Deck sie danach zu.",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Den Schlafanzug anziehen",
+          "Die Puppe ins Bett legen",
+          "Die Puppe zudecken"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-2-6",
+      "grade": 2,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "8 Stifte herausnehmen"
+        },
+        {
+          "id": "tile-2",
+          "label": "18 Stifte hineinstellen"
+        },
+        {
+          "id": "tile-3",
+          "label": "8 Stifte hineinstellen"
+        },
+        {
+          "id": "tile-4",
+          "label": "Die Stifte im Glas zählen"
+        }
+      ],
+      "title": "Stifte im Glas",
+      "context": "Ria hat 18 Stifte im Glas. Sie nimmt 8 heraus. Wie viele bleiben drin?",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "18 Stifte hineinstellen",
+          "8 Stifte herausnehmen",
+          "Die Stifte im Glas zählen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-2-7",
+      "grade": 2,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Das Foto zerschneiden"
+        },
+        {
+          "id": "tile-2",
+          "label": "Den Ort dazuschreiben"
+        },
+        {
+          "id": "tile-3",
+          "label": "Das Foto einkleben"
+        },
+        {
+          "id": "tile-4",
+          "label": "Ein Foto auswählen"
+        }
+      ],
+      "title": "Das Foto",
+      "context": "Such ein Foto aus. Kleb es ins Heft. Schreib erst dann den Ort darunter.",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Ein Foto auswählen",
+          "Das Foto einkleben",
+          "Den Ort dazuschreiben"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-2-8",
+      "grade": 2,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "7 Karten umdrehen"
+        },
+        {
+          "id": "tile-2",
+          "label": "7 Karten dazulegen"
+        },
+        {
+          "id": "tile-3",
+          "label": "9 Karten hinlegen"
+        },
+        {
+          "id": "tile-4",
+          "label": "Alle Karten zählen"
+        }
+      ],
+      "title": "Das Spiel",
+      "context": "Zu Beginn liegen 9 Karten auf dem Tisch. Jo legt 7 dazu. Wie viele liegen nun dort?",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "9 Karten hinlegen",
+          "7 Karten dazulegen",
+          "Alle Karten zählen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "build-2-1",
+      "grade": 2,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "ser"
+        },
+        {
+          "id": "tile-2",
+          "label": "me"
+        },
+        {
+          "id": "tile-3",
+          "label": "lo"
+        },
+        {
+          "id": "tile-4",
+          "label": "ne"
+        },
+        {
+          "id": "tile-5",
+          "label": "Was"
+        }
+      ],
+      "title": "Wassermelone bauen",
+      "prompt": "Baue das Wort „Wassermelone“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Was",
+          "ser",
+          "me",
+          "lo",
+          "ne"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-2-2",
+      "grade": 2,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "la"
+        },
+        {
+          "id": "tile-2",
+          "label": "de"
+        },
+        {
+          "id": "tile-3",
+          "label": "Mar"
+        },
+        {
+          "id": "tile-4",
+          "label": "me"
+        }
+      ],
+      "title": "Marmelade bauen",
+      "prompt": "Baue das Wort „Marmelade“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Mar",
+          "me",
+          "la",
+          "de"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-2-3",
+      "grade": 2,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "ta"
+        },
+        {
+          "id": "tile-2",
+          "label": "sche"
+        },
+        {
+          "id": "tile-3",
+          "label": "Schul"
+        }
+      ],
+      "title": "Schultasche bauen",
+      "prompt": "Baue das Wort „Schultasche“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Schul",
+          "ta",
+          "sche"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-2-4",
+      "grade": 2,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "se"
+        },
+        {
+          "id": "tile-2",
+          "label": "Ge"
+        },
+        {
+          "id": "tile-3",
+          "label": "mü"
+        }
+      ],
+      "title": "Gemüse bauen",
+      "prompt": "Baue das Wort „Gemüse“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Ge",
+          "mü",
+          "se"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-2-5",
+      "grade": 2,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "ri"
+        },
+        {
+          "id": "tile-2",
+          "label": "en"
+        },
+        {
+          "id": "tile-3",
+          "label": "Fe"
+        }
+      ],
+      "title": "Ferien bauen",
+      "prompt": "Baue das Wort „Ferien“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Fe",
+          "ri",
+          "en"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-2-6",
+      "grade": 2,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "der"
+        },
+        {
+          "id": "tile-2",
+          "label": "Ka"
+        },
+        {
+          "id": "tile-3",
+          "label": "len"
+        }
+      ],
+      "title": "Kalender bauen",
+      "prompt": "Baue das Wort „Kalender“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Ka",
+          "len",
+          "der"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-2-7",
+      "grade": 2,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "ke"
+        },
+        {
+          "id": "tile-2",
+          "label": "te"
+        },
+        {
+          "id": "tile-3",
+          "label": "Ra"
+        }
+      ],
+      "title": "Rakete bauen",
+      "prompt": "Baue das Wort „Rakete“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Ra",
+          "ke",
+          "te"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-2-8",
+      "grade": 2,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "nas"
+        },
+        {
+          "id": "tile-2",
+          "label": "A"
+        },
+        {
+          "id": "tile-3",
+          "label": "na"
+        }
+      ],
+      "title": "Ananas bauen",
+      "prompt": "Baue das Wort „Ananas“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "A",
+          "na",
+          "nas"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "steps-3-1",
+      "grade": 3,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Die Höhen vergleichen"
+        },
+        {
+          "id": "tile-2",
+          "label": "Das Wasser ausleeren"
+        },
+        {
+          "id": "tile-3",
+          "label": "Den Stein hineinlegen"
+        },
+        {
+          "id": "tile-4",
+          "label": "Die Wasserhöhe markieren"
+        }
+      ],
+      "title": "Ein Versuch",
+      "context": "Bevor du den Stein ins Wasserglas legst, markiere die Wasserhöhe. Vergleiche danach die neue Höhe mit der Markierung.",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Die Wasserhöhe markieren",
+          "Den Stein hineinlegen",
+          "Die Höhen vergleichen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-3-2",
+      "grade": 3,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "20 Bücher durchstreichen"
+        },
+        {
+          "id": "tile-2",
+          "label": "20 Bücher dazumalen"
+        },
+        {
+          "id": "tile-3",
+          "label": "65 Bücher darstellen"
+        },
+        {
+          "id": "tile-4",
+          "label": "Die übrigen Bücher zählen"
+        }
+      ],
+      "title": "Die Bücherei",
+      "context": "Von 65 Büchern werden 20 verliehen. Wie viele bleiben in der Bücherei? Nutze eine Zeichnung.",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "65 Bücher darstellen",
+          "20 Bücher durchstreichen",
+          "Die übrigen Bücher zählen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-3-3",
+      "grade": 3,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Den Bericht schreiben"
+        },
+        {
+          "id": "tile-2",
+          "label": "Das Gespräch führen"
+        },
+        {
+          "id": "tile-3",
+          "label": "Fragen sammeln"
+        },
+        {
+          "id": "tile-4",
+          "label": "Die Zeitung verkaufen"
+        }
+      ],
+      "title": "Die Schulzeitung",
+      "context": "Schreib zuerst die Fragen auf. Erst nach dem Gespräch verfasst du den Bericht.",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Fragen sammeln",
+          "Das Gespräch führen",
+          "Den Bericht schreiben"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-3-4",
+      "grade": 3,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Die ganze Länge bestimmen"
+        },
+        {
+          "id": "tile-2",
+          "label": "150 Meter anhängen"
+        },
+        {
+          "id": "tile-3",
+          "label": "300 Meter eintragen"
+        },
+        {
+          "id": "tile-4",
+          "label": "150 Meter abziehen"
+        }
+      ],
+      "title": "Die Laufstrecke",
+      "context": "Vom Start bis zur Brücke sind es 300 Meter. Danach kommen noch 150 Meter bis ins Ziel. Wie lang ist der Weg?",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "300 Meter eintragen",
+          "150 Meter anhängen",
+          "Die ganze Länge bestimmen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-3-5",
+      "grade": 3,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Den Raum suchen"
+        },
+        {
+          "id": "tile-2",
+          "label": "Fossilien mitnehmen"
+        },
+        {
+          "id": "tile-3",
+          "label": "Das Museum betreten"
+        },
+        {
+          "id": "tile-4",
+          "label": "Eine Karte holen"
+        }
+      ],
+      "title": "Im Museum",
+      "context": "Du brauchst vor dem Eintritt eine Karte. Wenn du drinnen bist, such den Raum mit den Fossilien.",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Eine Karte holen",
+          "Das Museum betreten",
+          "Den Raum suchen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-3-6",
+      "grade": 3,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "In jede 10 Plättchen legen"
+        },
+        {
+          "id": "tile-2",
+          "label": "Nur 4 Plättchen nehmen"
+        },
+        {
+          "id": "tile-3",
+          "label": "4 Schachteln aufstellen"
+        },
+        {
+          "id": "tile-4",
+          "label": "Alle Plättchen zählen"
+        }
+      ],
+      "title": "Für die Tombola",
+      "context": "Es gibt 4 Schachteln mit je 10 Losen. Wie kannst du die Anzahl mit Plättchen zeigen?",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "4 Schachteln aufstellen",
+          "In jede 10 Plättchen legen",
+          "Alle Plättchen zählen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-3-7",
+      "grade": 3,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Den Weg einzeichnen"
+        },
+        {
+          "id": "tile-2",
+          "label": "Norden finden"
+        },
+        {
+          "id": "tile-3",
+          "label": "Die Karte ausbreiten"
+        },
+        {
+          "id": "tile-4",
+          "label": "Die Karte einrollen"
+        }
+      ],
+      "title": "Der Kompass",
+      "context": "Zeichne den Weg erst, wenn du Norden gefunden hast. Lege davor die Karte auf dem Boden aus.",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Die Karte ausbreiten",
+          "Norden finden",
+          "Den Weg einzeichnen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-3-8",
+      "grade": 3,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Den Rest messen"
+        },
+        {
+          "id": "tile-2",
+          "label": "25 cm abschneiden"
+        },
+        {
+          "id": "tile-3",
+          "label": "80 cm abmessen"
+        },
+        {
+          "id": "tile-4",
+          "label": "25 cm ankleben"
+        }
+      ],
+      "title": "Das Band",
+      "context": "Ein Band ist 80 cm lang. Davon werden 25 cm abgeschnitten. Wie lang ist der Rest?",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "80 cm abmessen",
+          "25 cm abschneiden",
+          "Den Rest messen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "build-3-1",
+      "grade": 3,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "birgs"
+        },
+        {
+          "id": "tile-2",
+          "label": "bach"
+        },
+        {
+          "id": "tile-3",
+          "label": "Ge"
+        }
+      ],
+      "title": "Gebirgsbach bauen",
+      "prompt": "Baue das Wort „Gebirgsbach“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Ge",
+          "birgs",
+          "bach"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-3-2",
+      "grade": 3,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "fall"
+        },
+        {
+          "id": "tile-2",
+          "label": "Was"
+        },
+        {
+          "id": "tile-3",
+          "label": "ser"
+        }
+      ],
+      "title": "Wasserfall bauen",
+      "prompt": "Baue das Wort „Wasserfall“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Was",
+          "ser",
+          "fall"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-3-3",
+      "grade": 3,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "men"
+        },
+        {
+          "id": "tile-2",
+          "label": "topf"
+        },
+        {
+          "id": "tile-3",
+          "label": "Blu"
+        }
+      ],
+      "title": "Blumentopf bauen",
+      "prompt": "Baue das Wort „Blumentopf“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Blu",
+          "men",
+          "topf"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-3-4",
+      "grade": 3,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "schirm"
+        },
+        {
+          "id": "tile-2",
+          "label": "Re"
+        },
+        {
+          "id": "tile-3",
+          "label": "gen"
+        }
+      ],
+      "title": "Regenschirm bauen",
+      "prompt": "Baue das Wort „Regenschirm“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Re",
+          "gen",
+          "schirm"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-3-5",
+      "grade": 3,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "er"
+        },
+        {
+          "id": "tile-2",
+          "label": "wehr"
+        },
+        {
+          "id": "tile-3",
+          "label": "Feu"
+        }
+      ],
+      "title": "Feuerwehr bauen",
+      "prompt": "Baue das Wort „Feuerwehr“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Feu",
+          "er",
+          "wehr"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-3-6",
+      "grade": 3,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "mer"
+        },
+        {
+          "id": "tile-2",
+          "label": "Klas"
+        },
+        {
+          "id": "tile-3",
+          "label": "sen"
+        },
+        {
+          "id": "tile-4",
+          "label": "zim"
+        }
+      ],
+      "title": "Klassenzimmer bauen",
+      "prompt": "Baue das Wort „Klassenzimmer“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Klas",
+          "sen",
+          "zim",
+          "mer"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-3-7",
+      "grade": 3,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "ben"
+        },
+        {
+          "id": "tile-2",
+          "label": "saft"
+        },
+        {
+          "id": "tile-3",
+          "label": "Trau"
+        }
+      ],
+      "title": "Traubensaft bauen",
+      "prompt": "Baue das Wort „Traubensaft“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Trau",
+          "ben",
+          "saft"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-3-8",
+      "grade": 3,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "lam"
+        },
+        {
+          "id": "tile-2",
+          "label": "pe"
+        },
+        {
+          "id": "tile-3",
+          "label": "Ta"
+        },
+        {
+          "id": "tile-4",
+          "label": "schen"
+        }
+      ],
+      "title": "Taschenlampe bauen",
+      "prompt": "Baue das Wort „Taschenlampe“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Ta",
+          "schen",
+          "lam",
+          "pe"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "steps-4-1",
+      "grade": 4,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Die Frage ändern"
+        },
+        {
+          "id": "tile-2",
+          "label": "Das Balkenbild zeichnen"
+        },
+        {
+          "id": "tile-3",
+          "label": "Antworten sammeln"
+        },
+        {
+          "id": "tile-4",
+          "label": "Eine Frage wählen"
+        }
+      ],
+      "title": "Die Umfrage",
+      "context": "Stelle das Ergebnis als Balkenbild dar. Dafür musst du zuerst eine Frage wählen und danach die Antworten sammeln.",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Eine Frage wählen",
+          "Antworten sammeln",
+          "Das Balkenbild zeichnen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-4-2",
+      "grade": 4,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "24 und 3 addieren"
+        },
+        {
+          "id": "tile-2",
+          "label": "Den Preis von 90 Euro abziehen"
+        },
+        {
+          "id": "tile-3",
+          "label": "24 und 3 multiplizieren"
+        },
+        {
+          "id": "tile-4",
+          "label": "Den Rest in Euro nennen"
+        }
+      ],
+      "title": "Eintrittskarten",
+      "context": "24 Kinder bezahlen je 3 Euro. Die Klasse hat 90 Euro. Wie viel bleibt nach dem Kauf übrig?",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "24 und 3 multiplizieren",
+          "Den Preis von 90 Euro abziehen",
+          "Den Rest in Euro nennen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-4-3",
+      "grade": 4,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Den trockenen Kasten aufhängen"
+        },
+        {
+          "id": "tile-2",
+          "label": "Den Kasten streichen"
+        },
+        {
+          "id": "tile-3",
+          "label": "Den Kasten mit Wasser füllen"
+        },
+        {
+          "id": "tile-4",
+          "label": "Das Holz schleifen"
+        }
+      ],
+      "title": "Der Nistkasten",
+      "context": "Hänge den Nistkasten erst auf, wenn die Farbe trocken ist. Trage die Farbe nach dem Schleifen auf.",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Das Holz schleifen",
+          "Den Kasten streichen",
+          "Den trockenen Kasten aufhängen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-4-4",
+      "grade": 4,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Die Summe verdoppeln"
+        },
+        {
+          "id": "tile-2",
+          "label": "12 und 8 addieren"
+        },
+        {
+          "id": "tile-3",
+          "label": "8 von 12 abziehen"
+        },
+        {
+          "id": "tile-4",
+          "label": "Die Strecke in km angeben"
+        }
+      ],
+      "title": "Die Radroute",
+      "context": "Die Gruppe fährt vor der Pause 12 km und danach 8 km. Sie fährt auf demselben Weg zurück. Wie weit fährt sie insgesamt?",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "12 und 8 addieren",
+          "Die Summe verdoppeln",
+          "Die Strecke in km angeben"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-4-5",
+      "grade": 4,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Eine Bühne bauen"
+        },
+        {
+          "id": "tile-2",
+          "label": "Geräusche einfügen"
+        },
+        {
+          "id": "tile-3",
+          "label": "Die Stimmen aufnehmen"
+        },
+        {
+          "id": "tile-4",
+          "label": "Rollen verteilen"
+        }
+      ],
+      "title": "Ein Hörspiel",
+      "context": "Die Geräusche werden erst nach dem Sprechen eingefügt. Vor der Aufnahme verteilt ihr die Rollen.",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Rollen verteilen",
+          "Die Stimmen aufnehmen",
+          "Geräusche einfügen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-4-6",
+      "grade": 4,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "120 mit 6 multiplizieren"
+        },
+        {
+          "id": "tile-2",
+          "label": "Zum Ergebnis 2 dazuzählen"
+        },
+        {
+          "id": "tile-3",
+          "label": "120 durch 6 teilen"
+        },
+        {
+          "id": "tile-4",
+          "label": "Die Anzahl je Tisch nennen"
+        }
+      ],
+      "title": "Das Schulfest",
+      "context": "120 Becher sollen gleichmäßig auf 6 Tische verteilt werden. Auf jeden Tisch kommen danach noch 2 Stück. Wie viele stehen auf jedem Tisch?",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "120 durch 6 teilen",
+          "Zum Ergebnis 2 dazuzählen",
+          "Die Anzahl je Tisch nennen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-4-7",
+      "grade": 4,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Die Bilder aufhängen"
+        },
+        {
+          "id": "tile-2",
+          "label": "Rahmen suchen"
+        },
+        {
+          "id": "tile-3",
+          "label": "Die Wände streichen"
+        },
+        {
+          "id": "tile-4",
+          "label": "Bilder auswählen"
+        }
+      ],
+      "title": "Die Ausstellung",
+      "context": "Erst nach der Auswahl der Bilder könnt ihr passende Rahmen suchen. Sobald jedes Bild einen Rahmen hat, hängt ihr es auf.",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Bilder auswählen",
+          "Rahmen suchen",
+          "Die Bilder aufhängen"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "steps-4-8",
+      "grade": 4,
+      "kind": "instructions",
+      "competency": "language.instruction.sequencing",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "Die Summe verdoppeln"
+        },
+        {
+          "id": "tile-2",
+          "label": "7 und 3 addieren"
+        },
+        {
+          "id": "tile-3",
+          "label": "7 mit 3 multiplizieren"
+        },
+        {
+          "id": "tile-4",
+          "label": "Den Umfang in Metern angeben"
+        }
+      ],
+      "title": "Das Beet",
+      "context": "Das rechteckige Beet ist 7 m lang und 3 m breit. Berechne den Umfang, indem du zuerst die zwei verschiedenen Seitenlängen addierst.",
+      "prompt": "Wähle die drei passenden Schritte der Reihe nach.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "7 und 3 addieren",
+          "Die Summe verdoppeln",
+          "Den Umfang in Metern angeben"
+        ]
+      },
+      "hint": "Erzähl erst mit deinen Worten, was du tun sollst. Eine Karte brauchst du nicht.",
+      "example": "Hol das Papier. Falte es. Du holst erst das Papier und faltest es danach."
+    },
+    {
+      "id": "build-4-1",
+      "grade": 4,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "nen"
+        },
+        {
+          "id": "tile-2",
+          "label": "blu"
+        },
+        {
+          "id": "tile-3",
+          "label": "me"
+        },
+        {
+          "id": "tile-4",
+          "label": "Son"
+        }
+      ],
+      "title": "Sonnenblume bauen",
+      "prompt": "Baue das Wort „Sonnenblume“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Son",
+          "nen",
+          "blu",
+          "me"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-4-2",
+      "grade": 4,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "tags"
+        },
+        {
+          "id": "tile-2",
+          "label": "fest"
+        },
+        {
+          "id": "tile-3",
+          "label": "Ge"
+        },
+        {
+          "id": "tile-4",
+          "label": "burts"
+        }
+      ],
+      "title": "Geburtstagsfest bauen",
+      "prompt": "Baue das Wort „Geburtstagsfest“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Ge",
+          "burts",
+          "tags",
+          "fest"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-4-3",
+      "grade": 4,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "rad"
+        },
+        {
+          "id": "tile-2",
+          "label": "helm"
+        },
+        {
+          "id": "tile-3",
+          "label": "Fahr"
+        }
+      ],
+      "title": "Fahrradhelm bauen",
+      "prompt": "Baue das Wort „Fahrradhelm“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Fahr",
+          "rad",
+          "helm"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-4-4",
+      "grade": 4,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "ter"
+        },
+        {
+          "id": "tile-2",
+          "label": "man"
+        },
+        {
+          "id": "tile-3",
+          "label": "tel"
+        },
+        {
+          "id": "tile-4",
+          "label": "Win"
+        }
+      ],
+      "title": "Wintermantel bauen",
+      "prompt": "Baue das Wort „Wintermantel“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Win",
+          "ter",
+          "man",
+          "tel"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-4-5",
+      "grade": 4,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "gar"
+        },
+        {
+          "id": "tile-2",
+          "label": "ten"
+        },
+        {
+          "id": "tile-3",
+          "label": "Kin"
+        },
+        {
+          "id": "tile-4",
+          "label": "der"
+        }
+      ],
+      "title": "Kindergarten bauen",
+      "prompt": "Baue das Wort „Kindergarten“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Kin",
+          "der",
+          "gar",
+          "ten"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-4-6",
+      "grade": 4,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "ling"
+        },
+        {
+          "id": "tile-2",
+          "label": "Schmet"
+        },
+        {
+          "id": "tile-3",
+          "label": "ter"
+        }
+      ],
+      "title": "Schmetterling bauen",
+      "prompt": "Baue das Wort „Schmetterling“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Schmet",
+          "ter",
+          "ling"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-4-7",
+      "grade": 4,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "ber"
+        },
+        {
+          "id": "tile-2",
+          "label": "künst"
+        },
+        {
+          "id": "tile-3",
+          "label": "ler"
+        },
+        {
+          "id": "tile-4",
+          "label": "Zau"
+        }
+      ],
+      "title": "Zauberkünstler bauen",
+      "prompt": "Baue das Wort „Zauberkünstler“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Zau",
+          "ber",
+          "künst",
+          "ler"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
+    },
+    {
+      "id": "build-4-8",
+      "grade": 4,
+      "kind": "syllables",
+      "competency": "language.syllable.segmentation",
+      "locale": "de-AT",
+      "version": "1",
+      "review": "provisional",
+      "sources": [
+        "at-primary-german"
+      ],
+      "usage": "original-native-material",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "label": "baum"
+        },
+        {
+          "id": "tile-2",
+          "label": "Weih"
+        },
+        {
+          "id": "tile-3",
+          "label": "nachts"
+        }
+      ],
+      "title": "Weihnachtsbaum bauen",
+      "prompt": "Baue das Wort „Weihnachtsbaum“ aus den Silben.",
+      "validation": {
+        "strategy": "exact",
+        "sequence": [
+          "Weih",
+          "nachts",
+          "baum"
+        ]
+      },
+      "hint": "Sprich das Wort langsam. Tippe zuerst auf die Silbe, die du am Anfang hörst.",
+      "example": "Bei „Hase“ hörst du zuerst „Ha“ und dann „se“."
     }
   ],
   "languageResources": {

@@ -1,9 +1,11 @@
+import 'foundation_variety.dart';
 import 'language_foundations.dart';
 
 abstract final class LanguageFoundationsContent {
   static List<FoundationExercise> forTopic(FoundationTopic topic, int grade) =>
       (grade <= 2 ? _early : _extended)
           .where((exercise) => exercise.topic == topic)
+          .followedBy(FoundationVariety.more(topic, grade <= 2))
           .toList(growable: false);
 
   static const _early = [

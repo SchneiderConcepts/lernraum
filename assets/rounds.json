@@ -4432,6 +4432,414 @@
       "answerIndex": 1,
       "hint": "Vergleiche, wie Sami beim ersten und beim zweiten Versuch spricht.",
       "competency": "round.reading.inference"
+    },
+    {
+      "id": "lesen-1-13",
+      "grade": 1,
+      "title": "Der Hut",
+      "paragraphs": [
+        "Max hat Mut. Er setzt den Hut auf den Hund."
+      ],
+      "question": "Wer trägt den Hut?",
+      "choices": [
+        "Max",
+        "Der Hase",
+        "Der Hund"
+      ],
+      "answerIndex": 2,
+      "hint": "Suche das Wort aus der Frage im Text. Lies den Satz noch einmal.",
+      "competency": "round.reading.detail"
+    },
+    {
+      "id": "lesen-1-14",
+      "grade": 1,
+      "title": "Im Bad",
+      "paragraphs": [
+        "Mia badet. Dann zieht sie den Bademantel an."
+      ],
+      "question": "Was macht Mia zuerst?",
+      "choices": [
+        "Sie badet.",
+        "Sie zieht sich an.",
+        "Sie schläft."
+      ],
+      "answerIndex": 0,
+      "hint": "Was geschieht zuerst? Was folgt danach?",
+      "competency": "round.reading.sequence"
+    },
+    {
+      "id": "lesen-1-15",
+      "grade": 1,
+      "title": "Das Eis",
+      "paragraphs": [
+        "Die Sonne ist heiß. Das Eis tropft auf Tims Hand."
+      ],
+      "question": "Was passiert mit dem Eis?",
+      "choices": [
+        "Es wächst.",
+        "Es schmilzt.",
+        "Es wird hart."
+      ],
+      "answerIndex": 1,
+      "hint": "Verbinde die Hinweise im Text miteinander.",
+      "competency": "round.reading.inference"
+    },
+    {
+      "id": "lesen-1-16",
+      "grade": 1,
+      "title": "Die Maus",
+      "paragraphs": [
+        "Eine Maus läuft los. Sie huscht in ein Loch."
+      ],
+      "question": "Wohin läuft die Maus?",
+      "choices": [
+        "In ein Boot",
+        "In ein Loch",
+        "Auf das Sofa"
+      ],
+      "answerIndex": 1,
+      "hint": "Suche das Wort aus der Frage im Text. Lies den Satz noch einmal.",
+      "competency": "round.reading.detail"
+    },
+    {
+      "id": "lesen-1-17",
+      "grade": 1,
+      "title": "Das Licht",
+      "paragraphs": [
+        "Es ist dunkel. Lea macht Licht. Jetzt kann sie lesen."
+      ],
+      "question": "Wozu braucht Lea Licht?",
+      "choices": [
+        "Zum Lesen",
+        "Zum Schlafen",
+        "Zum Singen"
+      ],
+      "answerIndex": 0,
+      "hint": "Überlege, warum jemand das macht.",
+      "competency": "round.reading.purpose"
+    },
+    {
+      "id": "lesen-1-18",
+      "grade": 1,
+      "title": "Das Bild",
+      "paragraphs": [
+        "Oma malt ein Haus. Dann malt sie eine rote Tür."
+      ],
+      "question": "Was malt Oma zuletzt?",
+      "choices": [
+        "Eine Blume",
+        "Ein Haus",
+        "Eine Tür"
+      ],
+      "answerIndex": 2,
+      "hint": "Was geschieht zuerst? Was folgt danach?",
+      "competency": "round.reading.sequence"
+    },
+    {
+      "id": "lesen-2-13",
+      "grade": 2,
+      "title": "Die Spur",
+      "paragraphs": [
+        "Im Schnee sind kleine Abdrücke. Am Ende der Spur sitzt eine Katze. Ihre Pfoten passen genau in die Abdrücke."
+      ],
+      "question": "Wer hat wohl die Spur gemacht?",
+      "choices": [
+        "Die Katze",
+        "Ein Kind",
+        "Ein Pferd"
+      ],
+      "answerIndex": 0,
+      "hint": "Verbinde die Hinweise im Text miteinander.",
+      "competency": "round.reading.inference"
+    },
+    {
+      "id": "lesen-2-14",
+      "grade": 2,
+      "title": "Die Trommel",
+      "paragraphs": [
+        "Lio spannt Papier über eine Dose. Er befestigt es mit einem Band. Nun trommelt er mit den Fingern."
+      ],
+      "question": "Was macht Lio direkt vor dem Trommeln?",
+      "choices": [
+        "Er spannt das Papier.",
+        "Er befestigt das Papier.",
+        "Er öffnet die Dose."
+      ],
+      "answerIndex": 1,
+      "hint": "Was geschieht zuerst? Was folgt danach?",
+      "competency": "round.reading.sequence"
+    },
+    {
+      "id": "lesen-2-15",
+      "grade": 2,
+      "title": "Der Markt",
+      "paragraphs": [
+        "Beim Stand mit den Äpfeln wartet Papa. Nina holt am Stand daneben zwei Weckerl."
+      ],
+      "question": "Wo wartet Papa?",
+      "choices": [
+        "Beim Brot",
+        "Am Brunnen",
+        "Bei den Äpfeln"
+      ],
+      "answerIndex": 2,
+      "hint": "Suche das Wort aus der Frage im Text. Lies den Satz noch einmal.",
+      "competency": "round.reading.detail"
+    },
+    {
+      "id": "lesen-2-16",
+      "grade": 2,
+      "title": "Der Zettel",
+      "paragraphs": [
+        "An der Tür hängt ein Zettel. Bitte leise sein, die Babys schlafen."
+      ],
+      "question": "Wozu ist der Zettel da?",
+      "choices": [
+        "Damit Besuch klingelt.",
+        "Damit die Tür offen bleibt.",
+        "Damit die Babys weiterschlafen können."
+      ],
+      "answerIndex": 2,
+      "hint": "Überlege, warum jemand das macht.",
+      "competency": "round.reading.purpose"
+    },
+    {
+      "id": "lesen-2-17",
+      "grade": 2,
+      "title": "Die Pfütze",
+      "paragraphs": [
+        "Am Morgen spiegelt sich ein Baum in der Pfütze. Ein Stein fällt hinein. Auf einmal wackelt das Bild."
+      ],
+      "question": "Was bewegt sich durch den Stein?",
+      "choices": [
+        "Der Baum",
+        "Das Wasser",
+        "Der Weg"
+      ],
+      "answerIndex": 1,
+      "hint": "Verbinde die Hinweise im Text miteinander.",
+      "competency": "round.reading.inference"
+    },
+    {
+      "id": "lesen-2-18",
+      "grade": 2,
+      "title": "Die Höhle",
+      "paragraphs": [
+        "Tara legt eine Decke über zwei Sessel. Sie kriecht mit einer Lampe darunter. Zum Schluss holt sie ein Buch."
+      ],
+      "question": "Was holt Tara zuletzt?",
+      "choices": [
+        "Ein Buch",
+        "Eine Decke",
+        "Eine Lampe"
+      ],
+      "answerIndex": 0,
+      "hint": "Was geschieht zuerst? Was folgt danach?",
+      "competency": "round.reading.sequence"
+    },
+    {
+      "id": "lesen-3-13",
+      "grade": 3,
+      "title": "Die Rückgabe",
+      "paragraphs": [
+        "Die Bücherei ist schon geschlossen. Neben dem Eingang steht eine blaue Box. Auf dem Deckel steht, dass man auch nach dem Zusperren Bücher einwerfen darf."
+      ],
+      "question": "Wozu dient die Box?",
+      "choices": [
+        "Zum Verkauf alter Bücher",
+        "Zur Rückgabe außerhalb der Öffnungszeiten",
+        "Zur Bestellung neuer Bücher"
+      ],
+      "answerIndex": 1,
+      "hint": "Überlege, warum jemand das macht.",
+      "competency": "round.reading.purpose"
+    },
+    {
+      "id": "lesen-3-14",
+      "grade": 3,
+      "title": "Der Versuch",
+      "paragraphs": [
+        "Jana wiegt einen trockenen Schwamm. Danach taucht sie ihn in Wasser und wiegt ihn erneut. Jetzt zeigt die Waage mehr an."
+      ],
+      "question": "Warum ist der Schwamm schwerer?",
+      "choices": [
+        "Er hat Wasser verloren.",
+        "Er ist getrocknet.",
+        "Er hat Wasser aufgenommen."
+      ],
+      "answerIndex": 2,
+      "hint": "Verbinde die Hinweise im Text miteinander.",
+      "competency": "round.reading.inference"
+    },
+    {
+      "id": "lesen-3-15",
+      "grade": 3,
+      "title": "Die Bühne",
+      "paragraphs": [
+        "Zuerst stellen wir die Kulissen auf. Bevor die Gäste eintreffen, prüfen wir danach die Lampen. Sobald alle sitzen, geht der Vorhang auf."
+      ],
+      "question": "Was passiert direkt nach dem Aufstellen der Kulissen?",
+      "choices": [
+        "Wir prüfen die Lampen.",
+        "Die Gäste setzen sich.",
+        "Der Vorhang geht auf."
+      ],
+      "answerIndex": 0,
+      "hint": "Was geschieht zuerst? Was folgt danach?",
+      "competency": "round.reading.sequence"
+    },
+    {
+      "id": "lesen-3-16",
+      "grade": 3,
+      "title": "Der Plan",
+      "paragraphs": [
+        "Im Erdgeschoß gibt es eine Garderobe. Im ersten Stock zeigt das Museum Fossilien. Noch ein Stockwerk höher stehen Modelle von Raketen."
+      ],
+      "question": "Wo sind die Fossilien?",
+      "choices": [
+        "Im ersten Stock",
+        "Im Erdgeschoß",
+        "Im zweiten Stock"
+      ],
+      "answerIndex": 0,
+      "hint": "Suche das Wort aus der Frage im Text. Lies den Satz noch einmal.",
+      "competency": "round.reading.detail"
+    },
+    {
+      "id": "lesen-3-17",
+      "grade": 3,
+      "title": "Der Drachen",
+      "paragraphs": [
+        "Gestern tanzte der Drachen hoch über der Wiese. Heute hängen sogar die Fahnen schlaff herunter. Trotz langer Anläufe hebt der Drachen kaum ab."
+      ],
+      "question": "Was fehlt heute wahrscheinlich?",
+      "choices": [
+        "Sonnenlicht",
+        "Platz zum Laufen",
+        "Wind"
+      ],
+      "answerIndex": 2,
+      "hint": "Verbinde die Hinweise im Text miteinander.",
+      "competency": "round.reading.inference"
+    },
+    {
+      "id": "lesen-3-18",
+      "grade": 3,
+      "title": "Die Schilder",
+      "paragraphs": [
+        "Jede Gruppe hat eine andere Farbe. An jeder Weggabelung hängt für jede Gruppe ein Pfeil in ihrer Farbe. Alle Wege enden am See."
+      ],
+      "question": "Wobei helfen die Farben?",
+      "choices": [
+        "Die Entfernung zu messen",
+        "Den eigenen Weg zu finden",
+        "Die Tiefe des Sees zu erkennen"
+      ],
+      "answerIndex": 1,
+      "hint": "Überlege, warum jemand das macht.",
+      "competency": "round.reading.purpose"
+    },
+    {
+      "id": "lesen-4-13",
+      "grade": 4,
+      "title": "Der Fahrplan",
+      "paragraphs": [
+        "Die Fähre legt normalerweise um acht Uhr ab. Wegen der Bauarbeiten am Steg fährt sie diese Woche erst um halb neun. Die Rückfahrt bleibt unverändert um zwölf Uhr."
+      ],
+      "question": "Wann startet die Hinfahrt in dieser Woche?",
+      "choices": [
+        "Um acht Uhr",
+        "Um zwölf Uhr",
+        "Um halb neun"
+      ],
+      "answerIndex": 2,
+      "hint": "Suche das Wort aus der Frage im Text. Lies den Satz noch einmal.",
+      "competency": "round.reading.detail"
+    },
+    {
+      "id": "lesen-4-14",
+      "grade": 4,
+      "title": "Der Vergleich",
+      "paragraphs": [
+        "Zwei gleich große Eiswürfel liegen auf demselben Tisch. Einer ist in Wolle gewickelt. Nach einer Stunde ist von ihm mehr übrig als von dem anderen."
+      ],
+      "question": "Welche Vermutung passt zur Beobachtung?",
+      "choices": [
+        "Die Wolle verlangsamt das Schmelzen.",
+        "Die Wolle lässt das Eis schneller schmelzen.",
+        "Beide Würfel schmelzen gleich schnell."
+      ],
+      "answerIndex": 0,
+      "hint": "Verbinde die Hinweise im Text miteinander.",
+      "competency": "round.reading.inference"
+    },
+    {
+      "id": "lesen-4-15",
+      "grade": 4,
+      "title": "Die Zeitung",
+      "paragraphs": [
+        "Nach dem Interview sortiert Noor ihre Notizen und schreibt den Artikel. Bevor er gedruckt wird, lässt sie die interviewte Person die wörtlichen Zitate prüfen."
+      ],
+      "question": "Was geschieht zwischen Schreiben und Drucken?",
+      "choices": [
+        "Noor führt das Interview.",
+        "Die Zitate werden geprüft.",
+        "Noor sortiert ihre Notizen."
+      ],
+      "answerIndex": 1,
+      "hint": "Was geschieht zuerst? Was folgt danach?",
+      "competency": "round.reading.sequence"
+    },
+    {
+      "id": "lesen-4-16",
+      "grade": 4,
+      "title": "Das Archiv",
+      "paragraphs": [
+        "Die Klasse sammelt alte Fotos der Umgebung. Auf die Rückseite schreibt sie jeweils Aufnahmejahr und Ort. So können spätere Klassen dieselben Plätze wiederfinden und Veränderungen verfolgen."
+      ],
+      "question": "Wozu dienen die beiden Angaben zusammen?",
+      "choices": [
+        "Um den Preis der Fotos zu bestimmen",
+        "Um Bilder zeitlich und örtlich einzuordnen",
+        "Um die Fotografierenden zu erkennen"
+      ],
+      "answerIndex": 1,
+      "hint": "Überlege, warum jemand das macht.",
+      "competency": "round.reading.purpose"
+    },
+    {
+      "id": "lesen-4-17",
+      "grade": 4,
+      "title": "Die Probe",
+      "paragraphs": [
+        "Beim ersten Durchgang verstehen die Kinder in der letzten Reihe fast kein Wort. Beim zweiten Durchgang sprechen die Darsteller gleich laut, aber die Begleitmusik ist leiser. Nun ist der Text bis hinten verständlich."
+      ],
+      "question": "Was hat das Verstehen vermutlich erschwert?",
+      "choices": [
+        "Die laute Begleitmusik",
+        "Ein geänderter Text",
+        "Eine kürzere Sitzreihe"
+      ],
+      "answerIndex": 0,
+      "hint": "Verbinde die Hinweise im Text miteinander.",
+      "competency": "round.reading.inference"
+    },
+    {
+      "id": "lesen-4-18",
+      "grade": 4,
+      "title": "Das Turnier",
+      "paragraphs": [
+        "Erst wenn alle Teams angemeldet sind, werden die Gruppen ausgelost. Anschließend wird der Spielplan erstellt. Die Kapitäninnen erhalten ihn, bevor er am Eingang ausgehängt wird."
+      ],
+      "question": "Was folgt direkt auf die Auslosung?",
+      "choices": [
+        "Die Anmeldung beginnt.",
+        "Der Plan wird ausgehängt.",
+        "Der Spielplan wird erstellt."
+      ],
+      "answerIndex": 2,
+      "hint": "Was geschieht zuerst? Was folgt danach?",
+      "competency": "round.reading.sequence"
     }
   ]
 }

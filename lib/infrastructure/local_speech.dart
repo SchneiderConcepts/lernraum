@@ -12,9 +12,11 @@ final class LocalSpeech {
     PiperSpeech? piper,
     bool Function(String, bool)? linuxFallback,
     this.fallbackPlayback,
+    this.english = false,
   }) : _piper = piper ?? PiperSpeech(),
        _linuxFallback = linuxFallback;
 
+  final bool english;
   final PiperSpeech _piper;
   final bool Function(String, bool)? _linuxFallback;
   // Injected players without a completion signal remain stoppable.
@@ -55,8 +57,15 @@ final class LocalSpeech {
     }
   }
 
-  static Map<String, String>? voice(Iterable voices, {required bool android}) {
-    for (final tag in ['de-at', 'de-de']) {
+  static Map<String, String>? voice(
+    Iterable voices, {
+    required bool android,
+    bool english = false,
+  }) {
+    for (final tag
+        in english
+            ? ['en-gb', 'en-us', 'en-au', 'en-ca']
+            : ['de-at', 'de-de']) {
       for (final v in voices.whereType<Map>()) {
         if (android && v['network_required'] != '0') continue;
         final name = v['name'], locale = v['locale'];
@@ -78,12 +87,12 @@ final class LocalSpeech {
   }) async {
     final revision = ++_revision;
     try {
-      text = spokenText(text);
+      text = english ? text.trim() : spokenText(text);
       if (text.isEmpty) return false;
       if (Platform.isLinux) {
         _piper.stop();
         _linux?.stop();
-        final neural = preferPiper && await _piper.read(text, slow);
+        final neural = !english && preferPiper && await _piper.read(text, slow);
         if (revision != _revision) return false;
         usesPiper = neural;
         if (neural) {
@@ -98,7 +107,7 @@ final class LocalSpeech {
         }
         _active =
             _linuxFallback?.call(text, slow) ??
-            (_linux ??= _LinuxSpeech()).read(text, slow);
+            (_linux ??= _LinuxSpeech()).read(text, slow, english);
         if (_active && onDone != null) {
           unawaited(_waitForSystemVoice(revision, onDone));
         }
@@ -107,7 +116,11 @@ final class LocalSpeech {
       final speech = _tts ??= FlutterTts();
       final voices = await speech.getVoices;
       if (voices is! List || revision != _revision) return false;
-      final choice = voice(voices, android: Platform.isAndroid);
+      final choice = voice(
+        voices,
+        android: Platform.isAndroid,
+        english: english,
+      );
       if (choice == null) return false;
       await speech.stop();
       if (revision != _revision) return false;
@@ -198,9 +211,10 @@ final class LocalSpeech {
     return source
         .trim()
         .replaceAllMapped(
-          RegExp(r'(?<=\d)\s*([+−·×*÷=<>-]|\s:\s)\s*(?=\d|\?)'),
+          RegExp(r'(?<=[\d□])\s*([+−·×*÷=<>-]|\s:\s)\s*(?=[\d?□])'),
           (m) => ' ${operations[m[1]!.trim()]} ',
         )
+        .replaceAll('□', 'Lücke')
         .replaceAllMapped(RegExp(r'\b(\d+)/(10|[2-9])\b'), (m) {
           final d = int.parse(m[2]!);
           if (d == 2 && m[1] == '1') return 'ein Halb';
@@ -370,11 +384,6 @@ final class PiperSpeech {
       final checkedConfig = File('${work.path}/voice.json');
       await checkedConfig.writeAsString(configText);
       final wav = File('${work.path}/line.wav');
-      final filter = _onPath('ffmpeg');
-      final standard =
-          _environment['LERNRAUM_PIPER_MODEL'] == null &&
-          (jsonDecode(configText) as Map)['audio']?['sample_rate'] == 22050;
-      final brighten = standard && filter != null;
       final engine = await _start(piper, [
         '-m',
         model,
@@ -383,9 +392,9 @@ final class PiperSpeech {
         '-f',
         wav.path,
         '--length_scale',
-        brighten ? '1.25' : (slow ? '1.68' : '1.36'),
+        slow ? '1.68' : '1.36',
         '--sentence-silence',
-        brighten ? '.26' : '.38',
+        '.38',
         '--volume',
         '.90',
         '--noise-w-scale',
@@ -398,45 +407,11 @@ final class PiperSpeech {
       if (revision != _revision || exit.last != 0 || !await _isWave(wav)) {
         return false;
       }
-      var output = wav;
-      if (brighten) {
-        // Keep the installed model intact. Raise pitch, then stretch speech
-        // independently so that the little guide still leaves thinking time.
-        final result = File('${work.path}/friend.wav');
-        try {
-          final effect = await _start(filter, [
-            '-nostdin',
-            '-loglevel',
-            'error',
-            '-protocol_whitelist',
-            'file',
-            '-f',
-            'wav',
-            '-i',
-            wav.path,
-            '-af',
-            'asetrate=27342,aresample=24000,atempo=${slow ? ".56" : ".678"},lowpass=f=8400',
-            result.path,
-          ], revision);
-          if (effect == null) return false;
-          unawaited(effect.stdin.close());
-          final code = await effect.exitCode.timeout(
-            const Duration(seconds: 4),
-            onTimeout: () {
-              effect.kill(ProcessSignal.sigkill);
-              return -1;
-            },
-          );
-          if (code == 0 && await _isWave(result)) output = result;
-        } on ProcessException {
-          /* The unfiltered local voice remains available. */
-        }
-      }
       for (final player in players) {
         try {
           final playback = await _start(player.first, [
             ...player.skip(1),
-            output.path,
+            wav.path,
           ], revision);
           if (playback == null) return false;
           unawaited(playback.stdin.close());
@@ -548,19 +523,18 @@ final class _LinuxSpeech {
     if (start(0, 0, nullptr, 0x8000) <= 0) {
       throw StateError('Speech unavailable');
     }
-    final select = _lib
-        .lookupFunction<
-          Int32 Function(Pointer<Utf8>),
-          int Function(Pointer<Utf8>)
-        >('espeak_SetVoiceByName');
-    using((arena) {
-      if (select('de'.toNativeUtf8(allocator: arena)) != 0) {
-        throw StateError('Voice unavailable');
-      }
-    });
   }
-  bool read(String text, bool slow) => using((arena) {
+  late final _select = _lib
+      .lookupFunction<
+        Int32 Function(Pointer<Utf8>),
+        int Function(Pointer<Utf8>)
+      >('espeak_SetVoiceByName');
+  bool read(String text, bool slow, bool english) => using((arena) {
     stop();
+    // eSpeak NG uses "en" for its standard British voice.
+    if (_select((english ? 'en' : 'de').toNativeUtf8(allocator: arena)) != 0) {
+      return false;
+    }
     _rate(1, slow ? 92 : 113, 0);
     _rate(3, 62, 0);
     _rate(4, 58, 0);

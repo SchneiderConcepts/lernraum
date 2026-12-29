@@ -6,7 +6,7 @@ import 'learning_progress.dart';
 /// Most recent answer per task. Retrying one task cannot inflate the sample.
 final class TopicSnapshot {
   TopicSnapshot(LearningProgress progress) {
-    for (final answer in progress.answers) {
+    for (final answer in progress.practiceAnswers) {
       final evidence = PracticeEvidence.from(answer);
       if (evidence.outcome == null) continue;
       final date = DateTime.tryParse(answer.day ?? '');

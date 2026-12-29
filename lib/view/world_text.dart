@@ -18,6 +18,9 @@ abstract final class WorldText {
   static String get leave => Messages.text('WorldText_leave');
 
   static String decoration(WorldDecoration decoration) => switch (decoration) {
+    WorldDecoration.pinwheel => Messages.text('WorldText_decoration_pinwheel'),
+    WorldDecoration.flowers => Messages.text('WorldText_decoration_flowers'),
+    WorldDecoration.snowman => Messages.text('WorldText_decoration_snowman'),
     WorldDecoration.tree => Messages.text('WorldText_decoration_tree'),
     WorldDecoration.lantern => Messages.text('WorldText_decoration_lantern'),
     WorldDecoration.kite => Messages.text('WorldText_decoration_kite'),

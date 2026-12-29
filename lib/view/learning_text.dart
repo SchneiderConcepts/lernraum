@@ -27,6 +27,7 @@ class LearningText extends StatelessWidget {
   final TextStyle? style;
 
   static Locale language(String locale) => switch (locale) {
+    'en_GB' => const Locale('en', 'GB'),
     'tr_TR' => const Locale('tr', 'TR'),
     _ => const Locale('de', 'AT'),
   };

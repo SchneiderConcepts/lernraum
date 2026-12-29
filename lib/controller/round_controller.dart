@@ -91,6 +91,20 @@ final class RoundController extends ChangeNotifier {
   bool get busy => _busy;
   bool get paused => _paused;
   bool get solved => _solved;
+  int get incorrect => _incorrect;
+
+  Future<void> openRetry(RoundHelp help) async {
+    final current = task;
+    if (current == null ||
+        _busy ||
+        _paused ||
+        _solved ||
+        (_incorrect < 1 && help != RoundHelp.hint)) {
+      return;
+    }
+    await _recordHelp(current, help);
+  }
+
   bool get offersFoundation => !_solved && !_paused && _incorrect >= 2;
   bool get helpSaveFailed => _helpSaveFailed;
   RoundFeedback? get feedback => _feedback;
@@ -148,6 +162,16 @@ final class RoundController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void editAnswer() {
+    if (_busy || _solved || _paused) return;
+    if (_feedback == RoundFeedback.tryAgain ||
+        _feedback == RoundFeedback.incomplete) {
+      _feedback = null;
+      _pattern = null;
+      notifyListeners();
+    }
+  }
+
   void selectChoice(int? choice) {
     final current = task;
     if (_busy ||
@@ -160,7 +184,7 @@ final class RoundController extends ChangeNotifier {
       return;
     }
     _choice = choice;
-    _feedback = null;
+    if (_feedback != RoundFeedback.notSaved) _feedback = null;
     notifyListeners();
   }
 
@@ -296,6 +320,7 @@ final class RoundController extends ChangeNotifier {
       if (!_disposed) _pattern = pattern;
       if (_disposed) return;
       _solved = correct;
+      if (correct) _publishCheckpoint();
       if (!correct) _incorrect++;
       _feedback = correct ? RoundFeedback.correct : RoundFeedback.tryAgain;
     } catch (_) {
@@ -358,19 +383,35 @@ final class RoundController extends ChangeNotifier {
   }
 
   void _publishCheckpoint() {
+    if (!solved && !finished) {
+      onCheckpoint?.call(checkpoint);
+      return;
+    }
+    final tasks = _gradeTasks;
+    final index =
+        (_round * _roundSize + _position + (solved ? 1 : 0)) % tasks.length;
     onCheckpoint?.call({
       'version': 1,
       'grade': _grade,
-      'round': _round,
-      'position': _position,
-      'listening': _listening,
-      'taskId': task?.id,
-      'attemptId': _attemptId,
-      'usedHelp': _usedHelp.map((help) => help.name).toList(),
-      'recordedHelp': _recordedHelp.map((help) => help.name).toList(),
+      'round': index ~/ _roundSize,
+      'position': index % _roundSize,
+      'taskId': tasks[index].id,
       if (_interestId != null) 'interestId': _interestId,
     });
   }
+
+  Map<String, dynamic> get checkpoint => {
+    'version': 1,
+    'grade': _grade,
+    'round': _round,
+    'position': _position,
+    'listening': _listening,
+    'taskId': task?.id,
+    'attemptId': _attemptId,
+    'usedHelp': _usedHelp.map((help) => help.name).toList(),
+    'recordedHelp': _recordedHelp.map((help) => help.name).toList(),
+    if (_interestId != null) 'interestId': _interestId,
+  };
 
   void _restore(Map<String, dynamic>? stored) {
     if (stored == null || stored['version'] != 1) return;

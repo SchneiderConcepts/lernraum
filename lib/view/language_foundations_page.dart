@@ -1,3 +1,5 @@
+import 'focus_steps.dart';
+import '../controller/practice_cursor.dart';
 import '../model/messages.dart';
 import 'practice_sheet.dart';
 
@@ -11,9 +13,16 @@ import 'learning_text.dart';
 import 'read_aloud.dart';
 
 class LanguageFoundationsPage extends StatefulWidget {
-  const LanguageFoundationsPage({required this.grade, super.key});
+  const LanguageFoundationsPage({
+    required this.grade,
+    this.cursor,
+    this.onSolved,
+    super.key,
+  });
 
   final int grade;
+  final PracticeCursor? cursor;
+  final VoidCallback? onSolved;
 
   @override
   State<LanguageFoundationsPage> createState() =>
@@ -21,7 +30,11 @@ class LanguageFoundationsPage extends StatefulWidget {
 }
 
 class _LanguageFoundationsPageState extends State<LanguageFoundationsPage> {
-  late final _controller = LanguageFoundationsController(widget.grade);
+  late final _controller = LanguageFoundationsController(
+    widget.grade,
+    cursor: widget.cursor,
+    onSolved: widget.onSolved,
+  );
 
   @override
   void dispose() {
@@ -83,9 +96,23 @@ class _LanguageFoundationsPageState extends State<LanguageFoundationsPage> {
 
   Widget _exercise(FoundationExercise exercise) {
     final phase = _controller.phase;
+    if (phase == FoundationPhase.feedback) {
+      return ListView(
+        shrinkWrap: true,
+        key: ValueKey((exercise.id, phase)),
+        padding: learningPagePadding(context),
+        children: [
+          _feedback(exercise),
+          TextButton(
+            onPressed: _controller.closeTopic,
+            child: Text(LanguageFoundationsText.topics),
+          ),
+        ],
+      );
+    }
     return ListView(
       shrinkWrap: true,
-      key: ValueKey(exercise.id),
+      key: ValueKey((exercise.id, phase)),
       padding: learningPagePadding(context),
       children: [
         _StepIndicator(phase: phase),
@@ -131,19 +158,20 @@ class _LanguageFoundationsPageState extends State<LanguageFoundationsPage> {
                   key: ValueKey('${exercise.id}-repeat-passage'),
                 ),
             ],
-            Align(
-              alignment: Alignment.center,
-              child: OutlinedButton.icon(
-                key: const ValueKey('language-foundations-cards'),
-                onPressed: _controller.toggleCards,
-                icon: const Icon(Icons.menu_book_outlined),
-                label: Text(
-                  _controller.cardsVisible
-                      ? LanguageFoundationsText.hideCards
-                      : LanguageFoundationsText.showCards,
+            if (exercise.topic != FoundationTopic.syllables)
+              Align(
+                alignment: Alignment.center,
+                child: OutlinedButton.icon(
+                  key: const ValueKey('language-foundations-cards'),
+                  onPressed: _controller.toggleCards,
+                  icon: const Icon(Icons.menu_book_outlined),
+                  label: Text(
+                    _controller.cardsVisible
+                        ? LanguageFoundationsText.hideCards
+                        : LanguageFoundationsText.showCards,
+                  ),
                 ),
               ),
-            ),
             if (_controller.cardsVisible) _VisualCards(cards: exercise.cards),
             switch (phase) {
               FoundationPhase.study => FilledButton(
@@ -180,7 +208,10 @@ class _LanguageFoundationsPageState extends State<LanguageFoundationsPage> {
     children: [
       RadioGroup<int>(
         groupValue: _controller.choice,
-        onChanged: _controller.select,
+        onChanged: (choice) {
+          _controller.select(choice);
+          if (lesson.topic == FoundationTopic.syllables) _controller.check();
+        },
         child: Column(
           children: [
             for (final (index, option) in lesson.options.indexed)
@@ -205,21 +236,29 @@ class _LanguageFoundationsPageState extends State<LanguageFoundationsPage> {
         ),
       ),
       const SizedBox(height: 8),
-      FilledButton(
-        onPressed: _controller.canCheck ? _controller.check : null,
-        child: Text(LanguageFoundationsText.check),
-      ),
+      if (lesson.topic != FoundationTopic.syllables)
+        RevealAction(
+          key: ValueKey(_controller.canCheck),
+          enabled: _controller.canCheck,
+          FilledButton(
+            onPressed: _controller.canCheck ? _controller.check : null,
+            child: Text(LanguageFoundationsText.check),
+          ),
+        ),
     ],
   );
 
   Widget _feedback(FoundationExercise exercise) {
     final correct = _controller.correct == true;
+    final status = Messages.text(correct ? "Trail_yes" : "Trail_no");
     final feedback = correct ? exercise.explanation : exercise.hint;
     final responseType = correct ? 'solution' : 'hint';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 12,
       children: [
+        Icon(correct ? Icons.check_circle : Icons.refresh, size: 48),
+        Semantics(liveRegion: true, child: _instruction(status)),
         Semantics(
           liveRegion: true,
           child: LearningText.instruction(
@@ -228,7 +267,7 @@ class _LanguageFoundationsPageState extends State<LanguageFoundationsPage> {
           ),
         ),
         ReadAloud(
-          feedback,
+          '$status $feedback',
           key: ValueKey('${exercise.id}-$responseType'),
           lesson: true,
           autoStart: true,
@@ -241,7 +280,14 @@ class _LanguageFoundationsPageState extends State<LanguageFoundationsPage> {
                 ? LanguageFoundationsText.retry
                 : _controller.hasNext
                 ? LanguageFoundationsText.next
-                : LanguageFoundationsText.finish,
+                : Messages.text(
+                    'Trail_next',
+                    values: {
+                      'name': LanguageFoundationsText.topicLabel(
+                        _controller.following,
+                      ),
+                    },
+                  ),
           ),
         ),
       ],

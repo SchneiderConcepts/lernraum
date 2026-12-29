@@ -200,6 +200,72 @@ class _Landscape extends CustomPainter {
     canvas.save();
     canvas.translate(anchor.dx, anchor.dy);
     switch (decoration) {
+      case WorldDecoration.pinwheel:
+        canvas.drawLine(
+          Offset.zero,
+          const Offset(0, -62),
+          Paint()
+            ..strokeWidth = 4
+            ..color = const Color(0xff75472e),
+        );
+        canvas.translate(0, -62);
+        for (final color in const [
+          0xffe25650,
+          0xff5587ba,
+          0xffffca54,
+          0xff40937c,
+        ]) {
+          _fill(
+            canvas,
+            Path()
+              ..lineTo(0, -34)
+              ..lineTo(20, -24)
+              ..close(),
+            Color(color),
+          );
+          canvas.rotate(1.57079632679);
+        }
+        canvas.drawCircle(Offset.zero, 5, Paint()..color = Colors.white);
+      case WorldDecoration.flowers:
+        for (final x in [-24.0, 0.0, 24.0]) {
+          final top = Offset(x, x == 0 ? -55 : -32);
+          canvas.drawLine(
+            Offset(x, 0),
+            top,
+            Paint()
+              ..strokeWidth = 4
+              ..color = const Color(0xff225943),
+          );
+          canvas.save();
+          canvas.translate(top.dx, top.dy);
+          canvas.scale(3);
+          _flower(canvas, Offset.zero);
+          canvas.restore();
+        }
+      case WorldDecoration.snowman:
+        final white = Paint()..color = Colors.white;
+        final black = Paint()..color = const Color(0xff243340);
+        canvas.drawCircle(const Offset(0, -21), 26, white);
+        canvas.drawCircle(const Offset(0, -61), 19, white);
+        for (final x in [-7.0, 7.0]) {
+          canvas.drawCircle(Offset(x, -65), 2.6, black);
+        }
+        _fill(
+          canvas,
+          Path()
+            ..moveTo(0, -60)
+            ..lineTo(16, -56)
+            ..lineTo(0, -53)
+            ..close(),
+          Colors.orange,
+        );
+        canvas.drawLine(
+          const Offset(-15, -44),
+          const Offset(15, -44),
+          Paint()
+            ..strokeWidth = 6
+            ..color = Colors.red,
+        );
       case WorldDecoration.tree:
         _tree(canvas);
       case WorldDecoration.lantern:
@@ -349,4 +415,53 @@ class _Landscape extends CustomPainter {
   @override
   bool shouldRepaint(_Landscape oldDelegate) =>
       oldDelegate.decoration != decoration || oldDelegate.night != night;
+}
+
+class PlaceSymbol extends StatelessWidget {
+  const PlaceSymbol(this.item, {required this.size, super.key});
+  final WorldDecoration item;
+  final double size;
+  @override
+  Widget build(BuildContext context) => switch (item) {
+    WorldDecoration.kite => SizedBox.square(
+      dimension: size,
+      child: CustomPaint(painter: _KiteIcon()),
+    ),
+    WorldDecoration.tree => Icon(Icons.park_outlined, size: size),
+    WorldDecoration.lantern => Icon(Icons.emoji_objects_outlined, size: size),
+    WorldDecoration.flowers => Icon(Icons.local_florist_outlined, size: size),
+    WorldDecoration.pinwheel => Icon(Icons.wind_power, size: size),
+    WorldDecoration.snowman => Icon(Icons.ac_unit, size: size),
+  };
+}
+
+class _KiteIcon extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 24);
+    canvas.drawPath(
+      Path()
+        ..moveTo(12, 1)
+        ..lineTo(21, 8)
+        ..lineTo(12, 18)
+        ..lineTo(3, 8)
+        ..close(),
+      Paint()..color = const Color(0xffda5141),
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(12, 1)
+        ..lineTo(12, 18)
+        ..quadraticBezierTo(12, 21, 17, 23)
+        ..moveTo(3, 8)
+        ..lineTo(21, 8),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.6
+        ..color = const Color(0xffffce62),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_KiteIcon oldDelegate) => false;
 }

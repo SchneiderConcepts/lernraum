@@ -65,6 +65,7 @@ class ProfileMaintenance extends StatefulWidget {
     required this.controller,
     required this.profile,
     required this.create,
+    required this.onHistory,
     required this.onDeleted,
     required this.onImported,
     this.deleteProfile,
@@ -78,6 +79,7 @@ class ProfileMaintenance extends StatefulWidget {
   final ProfilePersonalization? Function(String)? personalization;
   final Future<void> Function(String, ProfilePersonalization)?
   restorePersonalization;
+  final HistoryChanged onHistory;
   final VoidCallback onDeleted, onImported;
   final Future<void> Function(String)? deleteProfile;
   final String? profileLabel;
@@ -142,7 +144,9 @@ class _ProfileMaintenanceState extends State<ProfileMaintenance> {
           ),
           FilledButton(
             onPressed: () => _act(() async {
+              final historyChanged = widget.onHistory;
               await widget.controller.deleteReport(profile.id);
+              await historyChanged(profile.id, const []);
               if (!mounted) return;
               _message = MaintenanceText.done;
               widget.onDeleted();
@@ -213,6 +217,7 @@ class _ProfileMaintenanceState extends State<ProfileMaintenance> {
                   code,
                   widget.create,
                   restore: widget.restorePersonalization,
+                  onHistory: widget.onHistory,
                 );
                 if (mounted) widget.onImported();
               }),
