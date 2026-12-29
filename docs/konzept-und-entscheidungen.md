@@ -47,3 +47,11 @@ Die Übersicht betrachtet die letzte auswertbare Antwort je Aufgabe im Berichtsf
 Die bisherigen Regeln für wiederkehrende Schwierigkeiten bleiben erhalten. Bei den letzten sechs verschiedenen Aufgaben müssen mindestens zwei letzte Antworten an mindestens zwei Tagen falsch gewesen sein und mindestens die Hälfte der betrachteten Aufgaben betreffen. Einzelne Beobachtungen sind früher sichtbar. Zehnerübergang und Rechengeschichten können sich überschneiden. Wiederholte Antwortmuster zählen Eingaben, auch bei derselben Aufgabe.
 
 Für jede protokollierte Hilfe zählt die erste anschließende Antwort zur gleichen Aufgabe und Versuchskennung. Mehrere Hilfen vor einer Antwort werden einzeln berücksichtigt. Fehlt die Kennung, bleibt die Öffnung ohne zugeordnete Antwort. Diese Zahlen beschreiben den Ablauf und erlauben keine Aussage über die Ursache eines Erfolgs. Frühere Berichte werden getrennt mit denselben Anzeigeregeln ausgewertet.
+
+## Lokale Übungsvorschläge
+
+Bei eingerichtetem Bericht speichert die App pro Profil einen abgeleiteten Übungsplan in den lokalen, unverschlüsselten Profileinstellungen. Er enthält die Regelversion, zu überspringende Grundlagen und je geplantem Thema eine Aufgabenkennung mit Priorität oder Fälligkeit. Diese Auswahl kann Rückschlüsse auf Übungsschwerpunkte erlauben. Die zugrunde liegenden Antworten, Hilfen und einzelnen Beobachtungstage werden nicht in den Plan kopiert. Die Kindersitzung erhält keinen Lesezugriff auf den Bericht.
+
+Nach dem Neustart sind bereits geplante Wiederholungen und gezielte Übungen direkt verfügbar. Einzelne Antworten unterhalb der Vorschlagsschwelle bleiben ausschließlich im geschützten Verlauf. Zum erneuten Auswerten der gesamten Vorgeschichte öffnet die Begleitperson den aktuellen Bericht des Profils. Das gilt auch beim ersten Einsatz dieser Funktion mit älteren Daten. Bei geänderter Regelversion wird der alte Plan ignoriert.
+
+Der Import berechnet den Plan aus dem übertragenen Bericht. Das Löschen des aktuellen Berichts oder Profils entfernt den zugehörigen Plan. Die Neueinrichtung des Berichts setzt die Pläne aller Profile zurück. Das Lesen eines Archivs verändert sie nicht.

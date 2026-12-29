@@ -17,6 +17,7 @@ void main() {
         String event = 'answer',
         String mode = 'practice',
         bool supported = false,
+        bool transfer = false,
         bool correct = true,
       }) => LearningObservation(
         subject: 'mathematics',
@@ -28,6 +29,7 @@ void main() {
         event: event,
         correct: correct,
         supported: supported,
+        transfer: transfer,
       );
 
       Future<void> showReport(List<LearningObservation> events) async {
@@ -57,6 +59,7 @@ void main() {
       ];
       await showReport([
         ...otherDays,
+        answer('transfer', day: today, mode: 'assessment', transfer: true),
         answer('repeat', day: today, supported: true),
         answer('repeat', day: today),
         answer('repeat', day: today),

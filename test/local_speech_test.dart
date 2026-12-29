@@ -7,6 +7,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lernraum/infrastructure/local_speech.dart';
 
 void main() {
+  test('German speech reads missing numbers and surrounding operators', () {
+    expect(LocalSpeech.spokenText('□ + 4 = 7'), 'Lücke plus 4 ist gleich 7');
+    expect(LocalSpeech.spokenText('7 − 4 = □'), '7 minus 4 ist gleich Lücke');
+    expect(LocalSpeech.spokenText('4 + □ = 7'), '4 plus Lücke ist gleich 7');
+  });
+
   const germanConfig = '{"phoneme_type":"espeak","espeak":{"voice":"de"}}';
   late Directory root;
   late Directory bin;
@@ -127,25 +133,34 @@ printf 'played' > '${root.path}/played'
     },
   );
 
-  test('Autodiscovers the voice in the Linux data directory', () async {
-    final voiceDirectory = await Directory('${root.path}/share/lernraum/voices')
-        .create(recursive: true);
-    final defaultModel =
-        '${voiceDirectory.path}/de_DE-thorsten_cc0-medium.onnx';
-    await model.copy(defaultModel);
-    await config.copy('$defaultModel.json');
-    piper = PiperSpeech(
-      environment: {'PATH': bin.path, 'XDG_DATA_HOME': '${root.path}/share'},
-      temporaryRoot: work,
-    );
-    await executable('piper', '''
+  test(
+    'Thorsten retains the original pitch even with FFmpeg on PATH',
+    () async {
+      final voiceDirectory = await Directory(
+        '${root.path}/share/lernraum/voices',
+      ).create(recursive: true);
+      final defaultModel =
+          '${voiceDirectory.path}/de_DE-thorsten_cc0-medium.onnx';
+      await model.copy(defaultModel);
+      await File('$defaultModel.json').writeAsString(
+        '{"phoneme_type":"espeak","espeak":{"voice":"de"},"audio":{"sample_rate":22050}}',
+      );
+      await executable('ffmpeg', "touch '${log.path}'");
+      piper = PiperSpeech(
+        environment: {'PATH': bin.path, 'XDG_DATA_HOME': '${root.path}/share'},
+        temporaryRoot: work,
+      );
+      await executable('piper', '''
 test "\$2" = '$defaultModel'
+test "\$8" = 1.36
 cat > /dev/null
 printf 'RIFF1234WAVE00000000000000000000000000000000000' > "\$6"
 ''');
-    await executable('aplay', 'exit 0');
-    expect(await piper.read('Bundel', false), isTrue);
-  });
+      await executable('aplay', 'exit 0');
+      expect(await piper.read('Bündel', false), isTrue);
+      expect(await log.exists(), isFalse);
+    },
+  );
 
   test('Stopping a pending request does not start the fallback', () async {
     await executable('piper', '''

@@ -1,3 +1,7 @@
+import 'focus_steps.dart';
+import '../model/messages.dart';
+import 'read_aloud.dart';
+
 import 'package:flutter/material.dart';
 
 import '../controller/app_controller.dart';
@@ -74,7 +78,7 @@ class _LearningWorldPageState extends State<LearningWorldPage> {
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
       flexibleSpace: const ForestCanopy(),
-      title: Text(WorldText.title),
+      title: Text(WorldText.open),
     ),
     body: SafeArea(
       child: Align(
@@ -110,11 +114,23 @@ class _LearningWorldPageState extends State<LearningWorldPage> {
               ? widget.controller.companionFor(widget.profileId)?.animal ??
                     CompanionAnimal.fox
               : null,
-          compact: !early,
+          compact: !early || stepByStep(context),
           equipped: _quiet ? const {} : rewards.equipped,
         ),
         const SizedBox(height: 24),
         Text(WorldText.design, style: theme.textTheme.titleLarge),
+        Row(
+          children: [
+            Expanded(child: Text(Messages.text('WorldText_placeHelp'))),
+            ReadAloud(
+              Messages.text(
+                'WorldText_placeHelp',
+                channel: MessageChannel.instruction,
+              ),
+              compact: true,
+            ),
+          ],
+        ),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
@@ -122,7 +138,7 @@ class _LearningWorldPageState extends State<LearningWorldPage> {
             for (final item in WorldDecoration.values)
               ChoiceChip(
                 padding: EdgeInsets.all(early ? 8 : 4),
-                avatar: Icon(_decorationIcon(item), size: early ? 22 : 18),
+                avatar: PlaceSymbol(item, size: early ? 22 : 18),
                 label: Text(WorldText.decoration(item)),
                 selected: item == _decoration,
                 onSelected: _saving
@@ -140,7 +156,17 @@ class _LearningWorldPageState extends State<LearningWorldPage> {
           onPressed: _saving
               ? null
               : () async {
-                  final id = await chooseScene(context, _theme);
+                  final profile = widget.controller.profiles.firstWhere(
+                    (p) => p.id == widget.profileId,
+                  );
+                  final id = await chooseScene(
+                    context,
+                    _theme,
+                    completed: widget.controller.completedWorlds(
+                      widget.profileId,
+                    ),
+                    subjects: widget.controller.completedSubjectWorlds(profile),
+                  );
                   if (mounted && id != null) setState(() => _theme = id);
                 },
         ),
@@ -161,11 +187,23 @@ class _LearningWorldPageState extends State<LearningWorldPage> {
         ),
         if (!_quiet) ...[
           const SizedBox(height: 24),
-          WorldRewardShop(
-            rewards: rewards,
-            onSelect: _selectReward,
-            busy: _selectingReward || _saving || world.quiet,
-          ),
+          if (stepByStep(context))
+            ExpansionTile(
+              title: Text(RewardText.collection),
+              children: [
+                WorldRewardShop(
+                  rewards: rewards,
+                  onSelect: _selectReward,
+                  busy: _selectingReward || _saving || world.quiet,
+                ),
+              ],
+            )
+          else
+            WorldRewardShop(
+              rewards: rewards,
+              onSelect: _selectReward,
+              busy: _selectingReward || _saving || world.quiet,
+            ),
           const SizedBox(height: 24),
           Text(WorldText.discoveries, style: theme.textTheme.titleLarge),
           const SizedBox(height: 8),
@@ -196,10 +234,4 @@ IconData discoveryIcon(Discovery discovery) => switch (discovery) {
   Discovery.representation => Icons.view_carousel_outlined,
   Discovery.connection => Icons.hub_outlined,
   Discovery.transfer => Icons.compare_arrows_rounded,
-};
-
-IconData _decorationIcon(WorldDecoration decoration) => switch (decoration) {
-  WorldDecoration.tree => Icons.park_outlined,
-  WorldDecoration.lantern => Icons.emoji_objects_outlined,
-  WorldDecoration.kite => Icons.toys_outlined,
 };

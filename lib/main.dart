@@ -171,6 +171,7 @@ class _LernraumAppState extends State<LernraumApp> with WidgetsBindingObserver {
   AppController get controller => widget.controller;
   Map<String, dynamic> get workshopData => widget.workshopData;
   late final _learningSessions = LearningSessionController(
+    preferences: (id) => controller.preferencesFor(id),
     onCompleted: (profileId, unit) =>
         controller.creditLearningUnit(profileId, unit),
   );
@@ -347,6 +348,7 @@ class _LernraumAppState extends State<LernraumApp> with WidgetsBindingObserver {
         : base;
     final media = MediaQuery.of(context);
     final reduceMotion =
+        preferences.focusSteps ||
         preferences.reduceMotion ||
         media.reduceMotion ||
         media.disableAnimations;
@@ -621,8 +623,11 @@ class _LernraumAppState extends State<LernraumApp> with WidgetsBindingObserver {
               ? tasks
               : [for (final id in practiceIds) focused![id]!],
           roundSize: rounds['${key}RoundSize'] as int,
+          onLeave: practice == null
+              ? (data) => controller.rememberRound(profile, key, data)
+              : null,
           initialCheckpoint: practice == null
-              ? controller.checkpoints?.read(profile.id, profile.draftArea(key))
+              ? controller.roundDraft(profile, key)
               : null,
           onCheckpoint: practice == null
               ? (data) => controller.saveDraft(
@@ -649,6 +654,7 @@ class _LernraumAppState extends State<LernraumApp> with WidgetsBindingObserver {
     bool instructionsOnly = false,
   }) {
     final checkpointArea = instructionsOnly ? 'instructions' : kind.name;
+
     Navigator.of(context).push(
       LearningPageRoute<void>(
         profile: profile,
@@ -656,6 +662,17 @@ class _LernraumAppState extends State<LernraumApp> with WidgetsBindingObserver {
           grade: profile.grade,
           kind: kind,
           instructionsOnly: instructionsOnly,
+          onLeave: foundation != null
+              ? null
+              : (finished) {
+                  if (!finished ||
+                      controller.lastLesson(profile) == checkpointArea) {
+                    controller.rememberLesson(
+                      profile,
+                      finished ? null : checkpointArea,
+                    );
+                  }
+                },
           onExplored: () => controller.exploreForDino(profile.id),
           openSpelling:
               kind == WorkshopKind.language &&
@@ -931,6 +948,42 @@ class _LernraumAppState extends State<LernraumApp> with WidgetsBindingObserver {
             onTheme: _setTheme,
             openTextDisplay: () => _openPreferences(context),
             openRound: (kind, profile) => _openRound(context, kind, profile),
+            recommend: (p, easy) {
+              if (easy) {
+                final warm = PracticeCatalog.warmUp(
+                  _roundTasks(RoundKind.math),
+                  p.grade,
+                );
+                if (warm == null) return null;
+                return (
+                  Messages.text('Day_warm'),
+                  () => _openPractice(context, p, warm),
+                );
+              }
+              final topics = {
+                for (final kind in RoundKind.values)
+                  ..._roundTopics(kind, p.grade),
+              };
+              final plan = controller.suggestPractice(p.id, topics.keys);
+              if (plan == null) return null;
+              for (final kind in RoundKind.values) {
+                final choice = PracticeCatalog.round(
+                  kind,
+                  _roundPractice(kind),
+                  p.grade,
+                  plan.competency,
+                  preferredTask: plan.preferredTask ?? plan.retryTask,
+                );
+                if (choice != null) {
+                  final label = Messages.text(
+                    'Day_suggest',
+                    values: {'topic': topics[plan.competency]!},
+                  );
+                  return (label, () => _openPractice(context, p, choice));
+                }
+              }
+              return null;
+            },
             openGuardian: () => _openGuardian(context),
             openWorkshop: (kind, profile) =>
                 _openWorkshop(context, kind, profile),

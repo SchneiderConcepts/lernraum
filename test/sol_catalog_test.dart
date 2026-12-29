@@ -18,6 +18,251 @@ List<Map<String, dynamic>> _tasks(String subject) =>
 
 // Expected learner-visible answers are authored independently of the asset keys.
 const _languageAnswers = <String, List<List<String>>>{
+  'steps-1-1': [
+    ['Den Teller holen', 'Den Apfel darauflegen'],
+  ],
+  'steps-1-2': [
+    ['5 Eier hinlegen', '2 Eier dazulegen', 'Alle Eier zählen'],
+  ],
+  'steps-1-3': [
+    ['Den Ball nehmen', 'Den Ball werfen'],
+  ],
+  'steps-1-4': [
+    ['6 Steine stapeln', '1 Stein wegnehmen', 'Die Steine am Turm zählen'],
+  ],
+  'steps-1-5': [
+    ['Die Schachtel holen', 'Den Ring hineinlegen'],
+  ],
+  'steps-1-6': [
+    ['3 Tiere hineinsetzen', '4 Tiere dazusetzen', 'Alle Tiere im Boot zählen'],
+  ],
+  'steps-1-7': [
+    ['Das Fenster öffnen', 'Oma winken'],
+  ],
+  'steps-1-8': [
+    ['8 Birnen hinlegen', '3 Birnen wegnehmen', 'Die Birnen am Tisch zählen'],
+  ],
+  'steps-1-9': [
+    ['Die Jacke anziehen', 'Den Schal nehmen'],
+  ],
+  'steps-1-10': [
+    ['4 Käfer hinlegen', '2 Käfer wegnehmen', 'Die Käfer im Gras zählen'],
+  ],
+  'steps-1-11': [
+    ['Das Blatt holen', 'Das Blatt falten'],
+  ],
+  'steps-1-12': [
+    ['7 Muscheln hinlegen', '3 Muscheln dazulegen', 'Alle Muscheln zählen'],
+  ],
+  'steps-2-1': [
+    ['Erde einfüllen', 'Die Bohne auflegen', 'Wasser dazugeben'],
+  ],
+  'steps-2-2': [
+    [
+      '12 Figuren aufstellen',
+      '5 Figuren wegnehmen',
+      'Die übrigen Figuren zählen',
+    ],
+  ],
+  'steps-2-3': [
+    ['Den Streifen ausschneiden', 'Punkte malen', 'Den Stern aufkleben'],
+  ],
+  'steps-2-4': [
+    ['14 Tauben hinlegen', '6 Tauben dazulegen', 'Alle Tauben zählen'],
+  ],
+  'steps-2-5': [
+    [
+      'Den Schlafanzug anziehen',
+      'Die Puppe ins Bett legen',
+      'Die Puppe zudecken',
+    ],
+  ],
+  'steps-2-6': [
+    [
+      '18 Stifte hineinstellen',
+      '8 Stifte herausnehmen',
+      'Die Stifte im Glas zählen',
+    ],
+  ],
+  'steps-2-7': [
+    ['Ein Foto auswählen', 'Das Foto einkleben', 'Den Ort dazuschreiben'],
+  ],
+  'steps-2-8': [
+    ['9 Karten hinlegen', '7 Karten dazulegen', 'Alle Karten zählen'],
+  ],
+  'steps-3-1': [
+    [
+      'Die Wasserhöhe markieren',
+      'Den Stein hineinlegen',
+      'Die Höhen vergleichen',
+    ],
+  ],
+  'steps-3-2': [
+    [
+      '65 Bücher darstellen',
+      '20 Bücher durchstreichen',
+      'Die übrigen Bücher zählen',
+    ],
+  ],
+  'steps-3-3': [
+    ['Fragen sammeln', 'Das Gespräch führen', 'Den Bericht schreiben'],
+  ],
+  'steps-3-4': [
+    ['300 Meter eintragen', '150 Meter anhängen', 'Die ganze Länge bestimmen'],
+  ],
+  'steps-3-5': [
+    ['Eine Karte holen', 'Das Museum betreten', 'Den Raum suchen'],
+  ],
+  'steps-3-6': [
+    [
+      '4 Schachteln aufstellen',
+      'In jede 10 Plättchen legen',
+      'Alle Plättchen zählen',
+    ],
+  ],
+  'steps-3-7': [
+    ['Die Karte ausbreiten', 'Norden finden', 'Den Weg einzeichnen'],
+  ],
+  'steps-3-8': [
+    ['80 cm abmessen', '25 cm abschneiden', 'Den Rest messen'],
+  ],
+  'steps-4-1': [
+    ['Eine Frage wählen', 'Antworten sammeln', 'Das Balkenbild zeichnen'],
+  ],
+  'steps-4-2': [
+    [
+      '24 und 3 multiplizieren',
+      'Den Preis von 90 Euro abziehen',
+      'Den Rest in Euro nennen',
+    ],
+  ],
+  'steps-4-3': [
+    [
+      'Das Holz schleifen',
+      'Den Kasten streichen',
+      'Den trockenen Kasten aufhängen',
+    ],
+  ],
+  'steps-4-4': [
+    ['12 und 8 addieren', 'Die Summe verdoppeln', 'Die Strecke in km angeben'],
+  ],
+  'steps-4-5': [
+    ['Rollen verteilen', 'Die Stimmen aufnehmen', 'Geräusche einfügen'],
+  ],
+  'steps-4-6': [
+    [
+      '120 durch 6 teilen',
+      'Zum Ergebnis 2 dazuzählen',
+      'Die Anzahl je Tisch nennen',
+    ],
+  ],
+  'steps-4-7': [
+    ['Bilder auswählen', 'Rahmen suchen', 'Die Bilder aufhängen'],
+  ],
+  'steps-4-8': [
+    [
+      '7 und 3 addieren',
+      'Die Summe verdoppeln',
+      'Den Umfang in Metern angeben',
+    ],
+  ],
+  'build-1-1': [
+    ['So', 'fa'],
+  ],
+  'build-1-2': [
+    ['Ro', 'bo', 'ter'],
+  ],
+  'build-1-3': [
+    ['Li', 'mo'],
+  ],
+  'build-1-4': [
+    ['Ka', 'me', 'ra'],
+  ],
+  'build-1-5': [
+    ['Re', 'gen'],
+  ],
+  'build-1-6': [
+    ['Pa', 'ket'],
+  ],
+  'build-1-7': [
+    ['Na', 'se'],
+  ],
+  'build-1-8': [
+    ['Ka', 'nu'],
+  ],
+  'build-2-1': [
+    ['Was', 'ser', 'me', 'lo', 'ne'],
+  ],
+  'build-2-2': [
+    ['Mar', 'me', 'la', 'de'],
+  ],
+  'build-2-3': [
+    ['Schul', 'ta', 'sche'],
+  ],
+  'build-2-4': [
+    ['Ge', 'mü', 'se'],
+  ],
+  'build-2-5': [
+    ['Fe', 'ri', 'en'],
+  ],
+  'build-2-6': [
+    ['Ka', 'len', 'der'],
+  ],
+  'build-2-7': [
+    ['Ra', 'ke', 'te'],
+  ],
+  'build-2-8': [
+    ['A', 'na', 'nas'],
+  ],
+  'build-3-1': [
+    ['Ge', 'birgs', 'bach'],
+  ],
+  'build-3-2': [
+    ['Was', 'ser', 'fall'],
+  ],
+  'build-3-3': [
+    ['Blu', 'men', 'topf'],
+  ],
+  'build-3-4': [
+    ['Re', 'gen', 'schirm'],
+  ],
+  'build-3-5': [
+    ['Feu', 'er', 'wehr'],
+  ],
+  'build-3-6': [
+    ['Klas', 'sen', 'zim', 'mer'],
+  ],
+  'build-3-7': [
+    ['Trau', 'ben', 'saft'],
+  ],
+  'build-3-8': [
+    ['Ta', 'schen', 'lam', 'pe'],
+  ],
+  'build-4-1': [
+    ['Son', 'nen', 'blu', 'me'],
+  ],
+  'build-4-2': [
+    ['Ge', 'burts', 'tags', 'fest'],
+  ],
+  'build-4-3': [
+    ['Fahr', 'rad', 'helm'],
+  ],
+  'build-4-4': [
+    ['Win', 'ter', 'man', 'tel'],
+  ],
+  'build-4-5': [
+    ['Kin', 'der', 'gar', 'ten'],
+  ],
+  'build-4-6': [
+    ['Schmet', 'ter', 'ling'],
+  ],
+  'build-4-7': [
+    ['Zau', 'ber', 'künst', 'ler'],
+  ],
+  'build-4-8': [
+    ['Weih', 'nachts', 'baum'],
+  ],
+
   'letters-rose': [
     ['R', 'o', 's', 'e'],
   ],
@@ -57,16 +302,16 @@ const _languageAnswers = <String, List<List<String>>>{
     ['Den Stift nehmen', 'Einen Kreis malen'],
   ],
   'instruction-marbles': [
-    ['17 Murmeln bereitlegen', '7 Murmeln wegnehmen', 'Übrige Murmeln zählen'],
+    ['17 Murmeln hinlegen', '7 Murmeln wegnehmen', 'Übrige Murmeln zählen'],
   ],
   'instruction-balls': [
-    ['16 Bälle bereitlegen', '6 Bälle wegnehmen', 'Übrige Bälle zählen'],
+    ['16 Bälle hinlegen', '6 Bälle wegnehmen', 'Übrige Bälle zählen'],
   ],
   'instruction-beads': [
-    ['36 Perlen bereitlegen', '30 Perlen wegnehmen', 'Übrige Perlen zählen'],
+    ['36 Perlen hinlegen', '30 Perlen wegnehmen', 'Übrige Perlen zählen'],
   ],
   'instruction-cards': [
-    ['420 Karten bereitlegen', '400 Karten wegnehmen', 'Übrige Karten zählen'],
+    ['420 Karten hinlegen', '400 Karten wegnehmen', 'Übrige Karten zählen'],
   ],
   'sounds-rhyme': [
     ['Maus'],

@@ -1,3 +1,4 @@
+import 'focus_steps.dart';
 import 'practice_sheet.dart';
 
 import 'package:flutter/material.dart';
@@ -72,7 +73,9 @@ class _QuantityFoundationsPageState extends State<QuantityFoundationsPage> {
     super.dispose();
   }
 
+  bool _ready = false;
   void _start(VoidCallback action) {
+    _ready = false;
     action();
     _scroll.jumpTo(0);
   }
@@ -174,65 +177,69 @@ class _QuantityFoundationsPageState extends State<QuantityFoundationsPage> {
                   autoStart: true,
                   autoKey: 'quantity-${c.revision}',
                 ),
-                _board(),
-                if (c.activity == QuantityActivity.compare && c.moved > 0)
-                  LearningText.instruction(
-                    QuantityFoundationsText.lesson('matched', {'n': c.moved}),
-                  ),
-                if (!complete) ...[
+                if (stepByStep(context) && !_ready)
+                  StartStep(() => setState(() => _ready = true))
+                else ...[
+                  _board(),
+                  if (c.activity == QuantityActivity.compare && c.moved > 0)
+                    LearningText.instruction(
+                      QuantityFoundationsText.lesson('matched', {'n': c.moved}),
+                    ),
+                  if (!complete) ...[
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 10,
+                      runSpacing: 10,
+                      children: _actions(),
+                    ),
+                    if (c.activity == QuantityActivity.compare) ...[
+                      for (final choice in QuantityComparison.values)
+                        _choice(choice),
+                    ] else
+                      FilledButton(onPressed: _check, child: Text(ui('check'))),
+                  ],
+                  if (feedback != null)
+                    LearningSurface(
+                      key: _feedback,
+                      color: Theme.of(context).colorScheme.secondaryContainer,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        spacing: 10,
+                        children: [
+                          Semantics(
+                            liveRegion: true,
+                            child: LearningText.instruction(
+                              feedback,
+                              style: style.titleMedium,
+                            ),
+                          ),
+                          ReadAloud(
+                            feedback,
+                            compact: true,
+                            autoStart: true,
+                            autoKey: 'feedback-$_checks',
+                          ),
+                        ],
+                      ),
+                    ),
                   Wrap(
                     alignment: WrapAlignment.center,
                     spacing: 10,
-                    runSpacing: 10,
-                    children: _actions(),
+                    children: [
+                      if (c.canUndo)
+                        TextButton.icon(
+                          icon: const Icon(Icons.undo),
+                          onPressed: c.undo,
+                          label: Text(ui('undo')),
+                        ),
+                      if (complete)
+                        FilledButton(
+                          onPressed: () => _start(c.next),
+                          child: Text(ui('next')),
+                        ),
+                    ],
                   ),
-                  if (c.activity == QuantityActivity.compare) ...[
-                    for (final choice in QuantityComparison.values)
-                      _choice(choice),
-                  ] else
-                    FilledButton(onPressed: _check, child: Text(ui('check'))),
                 ],
-                if (feedback != null)
-                  LearningSurface(
-                    key: _feedback,
-                    color: Theme.of(context).colorScheme.secondaryContainer,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: 10,
-                      children: [
-                        Semantics(
-                          liveRegion: true,
-                          child: LearningText.instruction(
-                            feedback,
-                            style: style.titleMedium,
-                          ),
-                        ),
-                        ReadAloud(
-                          feedback,
-                          compact: true,
-                          autoStart: true,
-                          autoKey: 'feedback-$_checks',
-                        ),
-                      ],
-                    ),
-                  ),
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 10,
-                  children: [
-                    if (c.canUndo)
-                      TextButton.icon(
-                        icon: const Icon(Icons.undo),
-                        onPressed: c.undo,
-                        label: Text(ui('undo')),
-                      ),
-                    if (complete)
-                      FilledButton(
-                        onPressed: () => _start(c.next),
-                        child: Text(ui('next')),
-                      ),
-                  ],
-                ),
               ],
             ),
           ),

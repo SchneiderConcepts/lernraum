@@ -1,3 +1,4 @@
+import 'focus_steps.dart';
 import 'learning_layout.dart';
 
 import 'dart:math' as math;
@@ -22,6 +23,12 @@ class NumberMaterial extends StatelessWidget {
     final board = controller.board;
     final maximum = controller.scope;
     final theme = Theme.of(context);
+    final bundleReady =
+        controller.canEditNumber &&
+        !controller.automatic &&
+        controller.representation == NumberRepresentation.boxes &&
+        maximum >= NumberBoard.base &&
+        board.countAt(0) >= NumberBoard.base;
     final hideTotal =
         controller.numberTask?.operation == NumberActivity.quantity &&
         controller.scored &&
@@ -31,16 +38,21 @@ class NumberMaterial extends StatelessWidget {
       child: Column(
         crossAxisAlignment: lessonAxis(context),
         children: [
-          if (!controller.scored &&
-              !controller.automatic &&
-              controller.representation == NumberRepresentation.boxes &&
-              maximum >= 10 &&
-              board.total < 10)
+          if (!controller.scored)
             Padding(
               padding: const EdgeInsets.only(bottom: 16),
               child: Text(
-                Messages.text('Lesson_fill'),
-                style: theme.textTheme.titleLarge,
+                Messages.text(
+                  controller.representation != NumberRepresentation.boxes ||
+                          controller.automatic
+                      ? 'Trail_more'
+                      : maximum >= 10 && board.total < 10
+                      ? 'Trail_free'
+                      : board.counts.first >= 10
+                      ? 'Trail_bundle'
+                      : 'Trail_more',
+                ),
+                style: theme.textTheme.bodyLarge,
               ),
             ),
           if (!hideTotal)
@@ -61,13 +73,22 @@ class NumberMaterial extends StatelessWidget {
               spacing: 12,
               runSpacing: 10,
               children: [
-                FilledButton.icon(
-                  icon: const Icon(Icons.add),
-                  onPressed: board.total < maximum
-                      ? () => controller.moveUnits(NumberMove.add)
-                      : null,
-                  label: Text(WorkshopStrings.add),
-                ),
+                if (bundleReady)
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.add),
+                    onPressed: board.total < maximum
+                        ? () => controller.moveUnits(NumberMove.add)
+                        : null,
+                    label: Text(WorkshopStrings.add),
+                  )
+                else
+                  FilledButton.icon(
+                    icon: const Icon(Icons.add),
+                    onPressed: board.total < maximum
+                        ? () => controller.moveUnits(NumberMove.add)
+                        : null,
+                    label: Text(WorkshopStrings.add),
+                  ),
                 if (board.counts.first > 0)
                   OutlinedButton(
                     onPressed: () => controller.moveUnits(NumberMove.remove),
@@ -214,7 +235,19 @@ class _BoxesState extends State<_Boxes> {
     return Column(
       children: [
         if (canEdit &&
-            (board.total >= 10 || exchange != null || controller.scored)) ...[
+            !controller.automatic &&
+            controller.scope >= NumberBoard.base &&
+            board.countAt(0) >= NumberBoard.base)
+          RevealAction(
+            FilledButton.icon(
+              icon: const Icon(Icons.inventory_2_outlined),
+              onPressed: () => _move((level: 0, move: NumberMove.bundle)),
+              label: Text(WorkshopStrings.bundle[0]),
+            ),
+          ),
+        if (canEdit &&
+            (board.total >= 10 || exchange != null || controller.scored) &&
+            (controller.scored || board.countAt(0) < NumberBoard.base)) ...[
           _ExchangeGuide(exchange: exchange),
           const SizedBox(height: 12),
           Text(WorkshopStrings.numberDrag, textAlign: TextAlign.center),
@@ -326,10 +359,11 @@ class _BoxesState extends State<_Boxes> {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         if (canBundle && count >= NumberBoard.base) ...[
-          TextButton(
-            onPressed: () => _move((level: level, move: NumberMove.bundle)),
-            child: Text(WorkshopStrings.bundle[level]),
-          ),
+          if (level != 0 || controller.automatic)
+            TextButton(
+              onPressed: () => _move((level: level, move: NumberMove.bundle)),
+              child: Text(WorkshopStrings.bundle[level]),
+            ),
           _handle(
             level,
             NumberMove.bundle,

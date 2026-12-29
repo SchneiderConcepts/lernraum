@@ -1,6 +1,6 @@
 import 'learning_observation.dart';
 
-enum WorldDecoration { tree, lantern, kite }
+enum WorldDecoration { tree, lantern, kite, pinwheel, flowers, snowman }
 
 enum Discovery {
   maths,
@@ -55,6 +55,8 @@ final class LearningWorld {
     'dinosaurs',
     'vehicles',
   };
+
+  String get scene => interests.contains(interest) ? interest! : 'nature';
 
   final String? interest;
   final WorldDecoration decoration;

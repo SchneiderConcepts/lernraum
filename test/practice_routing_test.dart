@@ -16,6 +16,7 @@ import 'package:lernraum/model/learning_progress.dart';
 import 'package:lernraum/model/learning_world.dart';
 import 'package:lernraum/model/practice_catalog.dart';
 import 'package:lernraum/model/round_task.dart';
+import 'package:lernraum/services/observation_writer.dart';
 import 'package:lernraum/view/guardian_page.dart';
 import 'package:lernraum/view/progress_report.dart';
 import 'package:lernraum/view/round_strings.dart';
@@ -50,7 +51,96 @@ Map<String, dynamic> asset(String name) =>
     jsonDecode(File('assets/$name.json').readAsStringSync())
         as Map<String, dynamic>;
 
+class _Writer implements ObservationWriter {
+  @override
+  Future<void> record(String id, LearningObservation event) async {}
+}
+
 void main() {
+  test('Restored plans observe due dates and drop corrected retries', () {
+    const rules = ProgressRules();
+    final planned = PracticeRouting(rules)
+      ..observe(answer('a', '2026-01-01'))
+      ..observe(answer('b', '2026-01-02'));
+    final next = PracticeRouting(rules)..restorePlan(planned.plan);
+    expect(next.suggest([subtraction], today: '2026-01-04'), isNull);
+    expect(
+      next.suggest([subtraction], today: '2026-01-05')?.preferredTask,
+      'b',
+    );
+    next.observe(answer('b', '2026-01-05'));
+    expect(next.suggest([subtraction], today: '2026-01-06'), isNull);
+    expect(
+      next.suggest([subtraction], today: '2026-01-08')?.preferredTask,
+      'b',
+    );
+    final retries = PracticeRouting(rules)
+      ..observe(answer('x', '2026-01-01', correct: false))
+      ..observe(answer('y', '2026-01-02', correct: false));
+    final resumed = PracticeRouting(rules)..restorePlan(retries.plan);
+    resumed.observe(answer('x', '2026-01-03'));
+    expect(resumed.suggest([subtraction])?.retryTask, 'y');
+    resumed.observe(answer('y', '2026-01-03', supported: true));
+    expect(resumed.suggest([subtraction]), isNull);
+  });
+
+  test('Local choices survive restart without report access and clear with history', () async {
+    final root = await Directory.systemTemp.createTemp('learner-plan');
+    addTearDown(() => root.delete(recursive: true));
+    Future<AppController> restart({
+      bool enrolled = true,
+      String version = '1',
+    }) async {
+      final settings = Checkpoints(root);
+      await settings.load();
+      final app = AppController(
+        ProfileStore(root),
+        _Writer(),
+        [first, second],
+        companionSettings: settings,
+        enrolled: enrolled,
+        rules: ProgressRules(version: version),
+      );
+      addTearDown(app.dispose);
+      return app;
+    }
+
+    final app = await restart();
+    await app.saveObservation(first.id, answer('a', '2001-01-01'));
+    await app.saveObservation(first.id, answer('b', '2001-01-02'));
+    await app.seedRouting(second.id, [
+      answer('c', '2001-01-01', correct: false),
+      answer('d', '2001-01-02', correct: false),
+    ]);
+    final stored = await File('${root.path}/workspace.json').readAsString();
+    for (final field in [
+      'correct',
+      'supported',
+      '2001-01-01',
+      '2001-01-02',
+      'attemptId',
+    ]) {
+      expect(stored, isNot(contains(field)));
+    }
+    final next = await restart();
+    expect(next.suggestPractice(first.id, [subtraction])?.preferredTask, 'b');
+    expect(next.routing(first.id).prioritize([subtraction]), isEmpty);
+    expect(next.suggestPractice(second.id, [subtraction])?.retryTask, 'd');
+    expect(
+      (await restart(version: '2')).suggestPractice(first.id, [subtraction]),
+      isNull,
+    );
+    expect(
+      (await restart(enrolled: false)).suggestPractice(first.id, [subtraction]),
+      isNull,
+    );
+    await next.seedRouting(first.id, []);
+    await next.removeProfile(second.id, () async {});
+    final cleared = await restart();
+    expect(cleared.suggestPractice(first.id, [subtraction]), isNull);
+    expect(cleared.suggestPractice(second.id, [subtraction]), isNull);
+  });
+
   test(
     'Difficulty requires recent incorrect answers on distinct tasks and days',
     () {

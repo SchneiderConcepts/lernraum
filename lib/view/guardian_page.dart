@@ -54,7 +54,7 @@ class GuardianPage extends StatefulWidget {
   restorePersonalization;
   final Future<List<LearnerProfile>> Function(String)? deleteProfile;
   final VoidCallback onEnrolled;
-  final void Function(String, List<LearningObservation>) onHistory;
+  final HistoryChanged onHistory;
   final ProgressRules rules;
   final Map<String, String> labels;
   final List<LearnerProfile> profiles;
@@ -161,7 +161,7 @@ class _GuardianPageState extends State<GuardianPage> {
     final revision = _revision;
     final events = await widget.controller.readFor(id);
     if (mounted && revision == _revision && widget.controller.isUnlocked) {
-      widget.onHistory(id, events);
+      await widget.onHistory(id, events);
     }
     return events;
   }
@@ -400,11 +400,14 @@ class _GuardianPageState extends State<GuardianPage> {
     try {
       if (enroll) {
         if (restart) {
+          final historyChanged = widget.onHistory;
+          final profiles = _profiles;
           await widget.controller.saveNewReport(code);
+          await Future.wait([
+            for (final profile in profiles)
+              Future.sync(() => historyChanged(profile.id, const [])),
+          ]);
           if (!mounted) return;
-          for (final profile in widget.profiles) {
-            widget.onHistory(profile.id, const []);
-          }
         } else {
           await widget.controller.enroll(code);
         }
@@ -739,10 +742,10 @@ class _GuardianPageState extends State<GuardianPage> {
           personalization: widget.personalization,
           restorePersonalization: widget.restorePersonalization,
           deleteProfile: widget.deleteProfile == null ? null : _removeProfile,
+          onHistory: widget.onHistory,
           onDeleted: () {
-            final id = _profile!.id;
-            widget.onHistory(id, const []);
-            setState(() => _report = _read(id));
+            if (!widget.controller.isUnlocked || _profile == null) return;
+            setState(() => _report = _read(_profile!.id));
           },
           onImported: () {
             _lock();

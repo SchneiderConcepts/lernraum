@@ -1,3 +1,4 @@
+import 'focus_steps.dart';
 import 'storybook.dart';
 
 import 'package:flutter/material.dart';
@@ -5,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../model/learning_recap.dart';
 import '../model/reward_text.dart';
 import '../model/session_text.dart';
+import '../model/break_game_text.dart';
 import 'break_games.dart';
 import 'learning_layout.dart';
 
@@ -39,7 +41,7 @@ class LearningBreakPage extends StatelessWidget {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        flexibleSpace: const ForestCanopy(),
+        flexibleSpace: stepByStep(context) ? null : const ForestCanopy(),
         title: Text(SessionText.title),
         automaticallyImplyLeading: false,
       ),
@@ -90,7 +92,13 @@ class LearningBreakPage extends StatelessWidget {
                   _Recap(summary: summary, onRetry: onRetryReward),
                   const SizedBox(height: 16),
                 ],
-                BreakGames(grade: grade),
+                if (stepByStep(context))
+                  ExpansionTile(
+                    title: Text(BreakGameText.allGames),
+                    children: [BreakGames(grade: grade)],
+                  )
+                else
+                  BreakGames(grade: grade),
               ],
             ),
           ),

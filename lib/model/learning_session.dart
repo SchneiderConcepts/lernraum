@@ -1,19 +1,37 @@
 final class LearningSession {
-  LearningSession(int grade) : limit = learningLimit(grade);
+  LearningSession(int grade, {int minutes = 0, this.pause = breakLength})
+    : _limit = learningLimit(grade, minutes);
+  Duration pause;
 
   static const breakLength = Duration(minutes: 10);
 
-  static Duration learningLimit(int grade) => Duration(
-    minutes: switch (grade) {
-      1 => 10,
-      2 => 30,
-      3 => 45,
-      4 => 50,
-      _ => throw ArgumentError.value(grade, 'grade'),
-    },
-  );
+  static Duration learningLimit(int grade, [int minutes = 0]) {
+    final maximum = Duration(
+      minutes: switch (grade) {
+        1 => 10,
+        2 => 30,
+        3 => 45,
+        4 => 50,
+        _ => throw ArgumentError.value(grade, 'grade'),
+      },
+    );
 
-  final Duration limit;
+    return minutes >= 5 && minutes < maximum.inMinutes
+        ? Duration(minutes: minutes)
+        : maximum;
+  }
+
+  Duration _limit;
+  Duration get limit => _limit;
+
+  void changeGrade(int grade, DateTime now, {int minutes = 0}) {
+    final used = limit - _learningRemaining;
+    _limit = learningLimit(grade, minutes);
+    if (_breakEndsAt != null) return;
+    _learningRemaining = limit;
+    recordLearning(used, now);
+  }
+
   late Duration _learningRemaining = limit;
   DateTime? _breakEndsAt;
 
@@ -26,7 +44,7 @@ final class LearningSession {
       return;
     }
     _learningRemaining = Duration.zero;
-    _breakEndsAt = now.add(breakLength);
+    _breakEndsAt = now.add(pause);
   }
 
   Duration? breakRemaining(DateTime now) {

@@ -1,3 +1,6 @@
+import '../model/number_discovery.dart';
+import 'read_aloud.dart';
+import 'focus_steps.dart';
 import 'learning_layout.dart';
 
 import 'package:flutter/material.dart';
@@ -13,9 +16,11 @@ class DiscoveryNumberEntry extends StatefulWidget {
     required this.maximum,
     required this.onSubmit,
     this.initial,
+    this.onEdit,
     this.minimum = 0,
   });
 
+  final VoidCallback? onEdit;
   final String label;
   final String action;
   final int maximum;
@@ -73,7 +78,10 @@ class _DiscoveryNumberEntryState extends State<DiscoveryNumberEntry> {
                 values: {'minimum': widget.minimum, 'maximum': widget.maximum},
               );
             },
-            onChanged: (value) => _entry = value,
+            onChanged: (value) {
+              _entry = value;
+              widget.onEdit?.call();
+            },
             onFieldSubmitted: (_) => _submit(),
           ),
         ),
@@ -83,14 +91,47 @@ class _DiscoveryNumberEntryState extends State<DiscoveryNumberEntry> {
   );
 }
 
-class DiscoveryFeedback extends StatelessWidget {
-  const DiscoveryFeedback(this.text, {super.key});
+class DiscoveryFeedback extends StatefulWidget {
+  const DiscoveryFeedback(this.result, {this.prefix = '', super.key});
 
-  final String? text;
+  final DiscoveryResult? result;
+  final String prefix;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    liveRegion: true,
-    child: text == null ? const SizedBox.shrink() : Text(text!),
-  );
+  State<DiscoveryFeedback> createState() => _DiscoveryFeedbackState();
+}
+
+class _DiscoveryFeedbackState extends State<DiscoveryFeedback> {
+  Object _attempt = Object();
+
+  @override
+  void didUpdateWidget(DiscoveryFeedback oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.result != oldWidget.result) _attempt = Object();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final key = widget.result?.name;
+    if (key == null) return const SizedBox.shrink();
+    return RevealAction(
+      key: ValueKey(key),
+      Row(
+        children: [
+          Expanded(
+            child: Semantics(
+              liveRegion: true,
+              child: Text('${widget.prefix}${NumberDiscoveryText.text(key)}'),
+            ),
+          ),
+          ReadAloud(
+            NumberDiscoveryText.instruction(key),
+            compact: true,
+            autoStart: true,
+            autoKey: _attempt,
+          ),
+        ],
+      ),
+    );
+  }
 }

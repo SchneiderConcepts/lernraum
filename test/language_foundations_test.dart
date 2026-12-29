@@ -8,12 +8,12 @@ import 'package:lernraum/view/language_foundations_text.dart';
 import 'package:lernraum/view/read_aloud.dart';
 
 void main() {
-  test('Every topic has two early and two extended exercises', () {
+  test('Every topic has ten early and ten extended exercises', () {
     final ids = <String>{};
     for (final topic in FoundationTopic.values) {
       for (final grade in [1, 3]) {
         final exercises = LanguageFoundationsContent.forTopic(topic, grade);
-        expect(exercises, hasLength(2));
+        expect(exercises, hasLength(10));
         for (final exercise in exercises) {
           expect(ids.add(exercise.id), isTrue);
           expect(exercise.cards, isNotEmpty);
@@ -71,7 +71,15 @@ void main() {
       controller.select(controller.exercise!.answerIndex);
       controller.check();
       controller.next();
-      expect(controller.topic, isNull);
+      expect(controller.topic, FoundationTopic.sounds);
+      controller.beginQuestion();
+      controller.select(controller.exercise!.answerIndex);
+      controller.check();
+      controller.next();
+      expect(controller.topic, FoundationTopic.syllables);
+      expect(controller.cardsVisible, isTrue);
+      expect(controller.phase, FoundationPhase.choose);
+      controller.closeTopic();
       expect(controller.exercise, isNull);
     },
   );

@@ -1,3 +1,4 @@
+import 'focus_steps.dart';
 import 'practice_sheet.dart';
 
 import 'package:flutter/material.dart';
@@ -168,6 +169,7 @@ class _ExercisePage extends StatefulWidget {
 }
 
 class _ExercisePageState extends State<_ExercisePage> {
+  PathQuestion? _revealed;
   final _feedback = GlobalKey();
 
   @override
@@ -197,6 +199,11 @@ class _ExercisePageState extends State<_ExercisePage> {
       listenable: ctrl,
       builder: (context, _) {
         final question = ctrl.current;
+        final ready =
+            !stepByStep(context) ||
+            _revealed == question ||
+            ctrl.selection != null ||
+            ctrl.correct != null;
         final reading = ctrl.source?.goal.reading == true && route == null;
         return PopScope(
           canPop: !ctrl.busy,
@@ -295,7 +302,7 @@ class _ExercisePageState extends State<_ExercisePage> {
                         choice,
                       ],
                       question.prompt,
-                      ...ctrl.options,
+                      if (ready) ...ctrl.options,
                     ].join('. '),
                     lesson: true,
                     autoStart: !reading && ctrl.correct == null,
@@ -303,135 +310,145 @@ class _ExercisePageState extends State<_ExercisePage> {
                     onRead: reading ? ctrl.hearReading : null,
                   ),
                   const SizedBox(height: 8),
-                  RadioGroup<String>(
-                    groupValue: ctrl.selection,
-                    onChanged: ctrl.select,
-                    child: Column(
-                      children: [
-                        for (final option in ctrl.options)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 10),
-                            child: LearningSurface(
-                              padding: const EdgeInsets.symmetric(vertical: 4),
-                              child: Row(
-                                children: [
-                                  Expanded(
-                                    child: RadioListTile<String>(
-                                      value: option,
-                                      enabled: ctrl.editable,
-                                      title: LearningText.instruction(option),
+                  if (!ready)
+                    StartStep(() => setState(() => _revealed = question))
+                  else ...[
+                    RadioGroup<String>(
+                      groupValue: ctrl.selection,
+                      onChanged: ctrl.select,
+                      child: Column(
+                        children: [
+                          for (final option in ctrl.options)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: LearningSurface(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 4,
+                                ),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: RadioListTile<String>(
+                                        value: option,
+                                        enabled: ctrl.editable,
+                                        title: LearningText.instruction(option),
+                                      ),
                                     ),
-                                  ),
-                                  ReadAloud(
-                                    option,
-                                    compact: true,
-                                    onRead: reading ? ctrl.hearReading : null,
-                                  ),
-                                ],
+                                    ReadAloud(
+                                      option,
+                                      compact: true,
+                                      onRead: reading ? ctrl.hearReading : null,
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                      ],
-                    ),
-                  ),
-                  if (ctrl.failed)
-                    Semantics(
-                      key: _feedback,
-                      liveRegion: true,
-                      child: Text(
-                        CurriculumText.feedback(CurriculumFeedback.writeFailed),
-                      ),
-                    ),
-                  if (ctrl.correct case final correct?) ...[
-                    LearningSurface(
-                      key: _feedback,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Semantics(
-                            liveRegion: true,
-                            header: true,
-                            child: Text(
-                              correct
-                                  ? PathText.correct
-                                  : ctrl.reason == null
-                                  ? PathText.wrong
-                                  : ctrl.mainAnswerMatches
-                                  ? PathText.answerFits
-                                  : ctrl.reasonMatches
-                                  ? PathText.reasonFits
-                                  : PathText.wrong,
-                              style: theme.textTheme.titleMedium,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          if (ctrl.reason != null) ...[
-                            LearningText.instruction(
-                              ctrl.question.answer,
-                              style: theme.textTheme.titleMedium,
-                            ),
-                            LearningText.instruction(ctrl.question.explanation),
-                            const SizedBox(height: 10),
-                          ],
-                          if (!correct || ctrl.reason != null) ...[
-                            LearningText.instruction(
-                              question.answer,
-                              style: theme.textTheme.titleMedium,
-                            ),
-                            const SizedBox(height: 6),
-                          ],
-                          LearningText.instruction(
-                            question.explanation,
-                            style: theme.textTheme.bodyLarge,
-                          ),
-                          ReadAloud(
-                            [
-                              if (ctrl.reason != null) ...[
-                                ctrl.question.answer,
-                                ctrl.question.explanation,
-                              ],
-                              question.answer,
-                              question.explanation,
-                            ].join(' '),
-                            autoStart: true,
-                            lesson: true,
-                            autoKey: ctrl.attempt,
-                          ),
                         ],
                       ),
                     ),
-                    if (ctrl.reflection case final reflection?) ...[
-                      const SizedBox(height: 18),
+                    if (ctrl.failed)
                       Semantics(
-                        header: true,
+                        key: _feedback,
+                        liveRegion: true,
                         child: Text(
-                          PathText.reflect,
-                          style: theme.textTheme.titleMedium,
+                          CurriculumText.feedback(
+                            CurriculumFeedback.writeFailed,
+                          ),
                         ),
                       ),
-                      const SizedBox(height: 6),
-                      LearningText.instruction(
-                        reflection,
-                        style: theme.textTheme.bodyLarge,
+                    if (ctrl.correct case final correct?) ...[
+                      LearningSurface(
+                        key: _feedback,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Semantics(
+                              liveRegion: true,
+                              header: true,
+                              child: Text(
+                                correct
+                                    ? PathText.correct
+                                    : ctrl.reason == null
+                                    ? PathText.wrong
+                                    : ctrl.mainAnswerMatches
+                                    ? PathText.answerFits
+                                    : ctrl.reasonMatches
+                                    ? PathText.reasonFits
+                                    : PathText.wrong,
+                                style: theme.textTheme.titleMedium,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            if (ctrl.reason != null) ...[
+                              LearningText.instruction(
+                                ctrl.question.answer,
+                                style: theme.textTheme.titleMedium,
+                              ),
+                              LearningText.instruction(
+                                ctrl.question.explanation,
+                              ),
+                              const SizedBox(height: 10),
+                            ],
+                            if (!correct || ctrl.reason != null) ...[
+                              LearningText.instruction(
+                                question.answer,
+                                style: theme.textTheme.titleMedium,
+                              ),
+                              const SizedBox(height: 6),
+                            ],
+                            LearningText.instruction(
+                              question.explanation,
+                              style: theme.textTheme.bodyLarge,
+                            ),
+                            ReadAloud(
+                              [
+                                if (ctrl.reason != null) ...[
+                                  ctrl.question.answer,
+                                  ctrl.question.explanation,
+                                ],
+                                question.answer,
+                                question.explanation,
+                              ].join(' '),
+                              autoStart: true,
+                              lesson: true,
+                              autoKey: ctrl.attempt,
+                            ),
+                          ],
+                        ),
                       ),
-                      ReadAloud(reflection, lesson: true),
-                    ],
-                    if (!correct && route != null)
-                      OutlinedButton(
-                        onPressed: () => Navigator.of(context).pop(true),
-                        child: Text(PathText.swap),
+                      if (ctrl.reflection case final reflection?) ...[
+                        const SizedBox(height: 18),
+                        Semantics(
+                          header: true,
+                          child: Text(
+                            PathText.reflect,
+                            style: theme.textTheme.titleMedium,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        LearningText.instruction(
+                          reflection,
+                          style: theme.textTheme.bodyLarge,
+                        ),
+                        ReadAloud(reflection, lesson: true),
+                      ],
+                      if (!correct && route != null)
+                        OutlinedButton(
+                          onPressed: () => Navigator.of(context).pop(true),
+                          child: Text(PathText.swap),
+                        ),
+                    ] else
+                      FilledButton(
+                        onPressed: ctrl.selection == null || ctrl.busy
+                            ? null
+                            : _check,
+                        child: Text(
+                          ctrl.needsReason
+                              ? PathText.chooseReason
+                              : PathText.check,
+                        ),
                       ),
-                  ] else
-                    FilledButton(
-                      onPressed: ctrl.selection == null || ctrl.busy
-                          ? null
-                          : _check,
-                      child: Text(
-                        ctrl.needsReason
-                            ? PathText.chooseReason
-                            : PathText.check,
-                      ),
-                    ),
+                  ],
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
                     onPressed: ctrl.busy

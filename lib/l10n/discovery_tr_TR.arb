@@ -1,0 +1,70 @@
+{
+  "@@locale": "tr_TR",
+  "Trail_newWorld": "Ana sayfadaki dünya simgesinden yeni bir dünya seç. Tamamladığın yol orada baştan başlar. Eski dünyadaki ilerlemen saklanır.",
+  "Explore_firstOpen": "İlk çözülmemiş alıştırma",
+  "Explore_retry": "Tekrar dene.",
+  "Explore_title": "Diğer dersler",
+  "Explore_science": "Hayat bilgisi",
+  "Explore_english": "İngilizce",
+  "Explore_travel": "Trafik ve ulaşım",
+  "Explore_math": "Matematiği dene",
+  "Explore_german": "Almanca etkinlikleri",
+  "Explore_music": "Müzik",
+  "Explore_art": "Sanat ve tasarım",
+  "Explore_design": "Teknoloji ve tasarım",
+  "Explore_movement": "Hareket ve spor",
+  "Explore_project": "Kendin dene",
+  "Explore_show": "İngilizce metni göster",
+  "Explore_audio": "İngilizce dinle",
+  "Explore_discuss": "Denediğin şeyi birine göster veya anlat.",
+  "Explore_back": "Tüm dersler",
+  "Explore_step": "Soru {i} / {n}",
+  "@Explore_step": {
+    "placeholders": {
+      "i": {},
+      "n": {}
+    }
+  },
+  "Explore_path": "Ders yolu",
+  "Explore_first": "Yeni bir adım!",
+  "Explore_again": "Tekrar",
+  "Explore_complete": "Tüm sorular tamamlandı!",
+  "Explore_progress": "{n} / {total}",
+  "@Explore_progress": {
+    "placeholders": {
+      "n": {},
+      "total": {}
+    }
+  },
+  "Explore_goal": "Her yeni çözümle bir adım ilerlersin. İstediğin zaman tekrar yapabilirsin.",
+  "Explore_transfer": "Sıra sende",
+  "Explore_resume": "Devam et",
+  "Explore_skip": "Atla",
+  "Explore_stepCount": "Adım {n} / {total}",
+  "@Explore_stepCount": {
+    "placeholders": {
+      "n": {},
+      "total": {}
+    }
+  },
+  "Explore_more": "İleri",
+  "Explore_previous": "Geri",
+  "Explore_hint": "İpucu",
+  "Explore_help": "Yardım",
+  "Explore_question": "Soru",
+  "Explore_undo": "Geri al",
+  "Explore_check": "Kontrol et",
+  "Explore_reading": "Soruyu dinle",
+  "Explore_plan": "Solda dağ, bir yol ve sağda kuyu işareti olan plan.",
+  "Explore_mountain": "Dağ",
+  "Explore_well": "Kuyu",
+  "Explore_number": "Sayın",
+  "Explore_order": "Sırayla dokun.",
+  "Explore_multi": "İki tane seç.",
+  "Explore_short_travel": "Trafik",
+  "Explore_short_math": "Matematik",
+  "Explore_short_german": "Almanca",
+  "Explore_short_art": "Sanat",
+  "Explore_short_design": "Teknoloji",
+  "Explore_short_movement": "Spor"
+}

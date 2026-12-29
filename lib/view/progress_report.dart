@@ -277,11 +277,11 @@ abstract final class ReportText {
   static String summary(LearningProgress p) => Messages.text(
     'ReportText_summary',
     values: {
-      'length': p.answers.length,
-      'assisted': p.assisted,
-      'length2': p.tasks.length,
-      'length3': p.days.length,
-      'length4': p.views.length,
+      'length': p.practiceAnswers.length,
+      'assisted': p.practiceAnswers.where((e) => e.supported).length,
+      'length2': p.practiceTasks.length,
+      'length3': p.practiceDays.length,
+      'length4': p.practiceViews.length,
     },
     channel: MessageChannel.guardian,
   );
@@ -689,7 +689,7 @@ class ProgressReport extends StatelessWidget {
         ? AppText.guardianMath
         : AppText.guardianGerman;
     final patterns = <String, int>{};
-    for (final answer in progress.answers.where((e) => !e.correct)) {
+    for (final answer in progress.practiceAnswers.where((e) => !e.correct)) {
       if (AnswerPatternText.observation(answer.errorPattern) case final text?) {
         patterns.update(text, (v) => v + 1, ifAbsent: () => 1);
       }
@@ -789,7 +789,7 @@ class ProgressReport extends StatelessWidget {
   ) {
     final localizations = MaterialLocalizations.of(context);
     final patterns = <String, int>{};
-    for (final event in progress.answers.where((e) => !e.correct)) {
+    for (final event in progress.practiceAnswers.where((e) => !e.correct)) {
       if (AnswerPatternText.observation(event.errorPattern) case final text?) {
         patterns.update(text, (count) => count + 1, ifAbsent: () => 1);
       }
@@ -828,7 +828,7 @@ class ProgressReport extends StatelessWidget {
             title: Text(ReportText.development),
             children: [
               for (final day in progress.activityDays.reversed)
-                _day(localizations, day, progress.answers),
+                _day(localizations, day, progress.practiceAnswers),
             ],
           ),
         ListTile(

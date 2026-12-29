@@ -1,3 +1,4 @@
+import 'focus_steps.dart';
 import 'learning_layout.dart';
 
 import 'package:flutter/material.dart';
@@ -11,12 +12,6 @@ import 'number_house.dart';
 import 'workshop_strings.dart';
 
 typedef _Text = NumberDiscoveryText;
-
-String? discoveryFeedback(DiscoveryResult? result) => switch (result) {
-  DiscoveryResult.match => _Text.text('match'),
-  DiscoveryResult.retry => _Text.text('retry'),
-  null => null,
-};
 
 class DiscoveryTable extends StatelessWidget {
   const DiscoveryTable(this.controller, {super.key});
@@ -238,7 +233,9 @@ class DiscoveryLine extends StatelessWidget {
         ),
         if (result != null)
           DiscoveryFeedback(
-            '${WorkshopStrings.linePosition(controller.linePosition)}. ${discoveryFeedback(result)}',
+            result,
+            prefix:
+                '${WorkshopStrings.linePosition(controller.linePosition)}. ',
           ),
         Wrap(
           alignment: WrapAlignment.center,
@@ -312,17 +309,22 @@ class DiscoveryNeighbors extends StatelessWidget {
       for (final (label, previous, result) in [
         ('previous', true, controller.previousResult),
         ('next', false, controller.nextResult),
-      ]) ...[
-        DiscoveryNumberEntry(
-          key: ValueKey((label, controller.neighborTarget)),
-          label: _Text.text(label),
-          action: _Text.text('check'),
-          maximum: 110,
-          onSubmit: (value) =>
-              controller.checkNeighbor(value, previous: previous),
-        ),
-        DiscoveryFeedback(discoveryFeedback(result)),
-      ],
+      ])
+        if (previous ||
+            !stepByStep(context) ||
+            controller.previousResult != null ||
+            result != null) ...[
+          DiscoveryNumberEntry(
+            key: ValueKey((label, controller.neighborTarget)),
+            onEdit: () => controller.clearResult(previous: previous),
+            label: _Text.text(label),
+            action: _Text.text('check'),
+            maximum: 110,
+            onSubmit: (value) =>
+                controller.checkNeighbor(value, previous: previous),
+          ),
+          DiscoveryFeedback(result),
+        ],
       TextButton(
         onPressed: controller.nextNeighbor,
         child: Text(_Text.text('another')),

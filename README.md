@@ -4,6 +4,8 @@ Lernraum ist aus den Erfahrungen einer Familie mit ihren Kindern entstanden. Die
 
 Die App befindet sich in Erprobung. Hier findest du den Quellcode, die Lerninhalte und den Browser-Prototyp. Die [Website von Lernraum](https://lernraum.schneider-concepts.at/) stellt das Projekt für Familien und Fachkräfte vor.
 
+Für die [pädagogische Erprobung](docs/erprobung/README.md) stehen ein Prüfplan und leere Beobachtungsbögen für den Probelauf mit Erwachsenen bereit. Die Wirksamkeitsprüfung steht noch aus.
+
 ## Mitmachen
 
 Welche Aufgabe würde deinem Kind beim Üben helfen? Was fehlt im Unterricht? Schreib uns über das [Kontaktformular](https://lernraum.schneider-concepts.at/kontakt.html) oder [eröffne ein öffentliches Issue](https://github.com/SchneiderConcepts/lernraum/issues/new). Für Änderungen am Code oder den Lerninhalten kannst du einen Pull Request einreichen.
@@ -18,7 +20,7 @@ Lernraum ist kostenlos. Pädagogische und therapeutische Fachkräfte dürfen die
 
 ## Bilderbuchansicht für die lokale Erprobung
 
-Über **Profil wechseln** lässt sich ein Kind auswählen oder ein weiteres Profil anlegen. Der Lernpfad beginnt gleich auf der Startseite. Fünf Stationen verbinden Mathematik, Zahlenwerkstatt, Sprachwerkstatt, Lesen und Aufgabenwerkstatt. Über die Weltkugel wählen Kinder eine von zwölf illustrierten Welten. Die kurze Zusatzaufgabe und die Rechengeschichten passen zum gewählten Thema. **Meine Geschichte** spielt die bereits erreichten Bilder ab. Die Lehrpläne findet eine Begleitperson nach dem Entsperren unter **Im Lehrplan stöbern**. Bei Auswahl des Faches sperrt sich der Bericht wieder.
+Über **Profil wechseln** lässt sich ein Kind auswählen oder ein weiteres Profil anlegen. Der Lernpfad beginnt gleich auf der Startseite. Fünf Stationen verbinden Mathematik, Zahlenwerkstatt, Sprachwerkstatt, Lesen und Aufgabenwerkstatt. Über die Weltkugel wählen Kinder eine von zwölf illustrierten Welten. Die kurze Zusatzaufgabe und die Rechengeschichten passen zum gewählten Thema. **Meine Geschichte** zeigt die erreichten Bilder zum Durchblättern. Nach Abschluss eines Pfads startet für dasselbe Profil in einer neuen Welt ein weiterer Durchgang. In der bisherigen Welt bleibt das Ergebnis erhalten. Die Lehrpläne findet eine Begleitperson nach dem Entsperren unter **Im Lehrplan stöbern**. Bei Auswahl des Faches sperrt sich der Bericht wieder.
 
 Über **Hilf mir** gibt der Lernbegleiter einen Tipp zur aktuellen Aufgabe. In der Mathematikrunde bietet er auch die Bildhilfe an. **Übung wechseln** öffnet die Werkstatteinstellungen. Auf schmalen Bildschirmen steht das Reglersymbol für **Übung wechseln** oder **Runde ändern**. In der Zahlenwerkstatt lassen sich zehn Einer bündeln, sobald sie auf der Fläche liegen. In der Sprachwerkstatt lassen sich die Bausteine antippen oder ziehen. In den Lernrunden ist die Auswahl von Schulstufe, Runde und Thema unter **Runde ändern** zusammengefasst.
 
@@ -27,6 +29,18 @@ Lernraum ist kostenlos. Pädagogische und therapeutische Fachkräfte dürfen die
 [Lernzeiten, Pausenspiele und neue Übungen ausprobieren](docs/lernzeiten-und-werkstaetten.md)
 
 Installierbare Local-First-App für Android, iOS, Windows, macOS und Linux. Die installierbare App liegt im Hauptverzeichnis. Der [Browser-Prototyp](prototype/README.md) bleibt als eigenständige Referenz unter `prototype/` erhalten.
+
+## Eine Sache nach der anderen
+
+Wähle ein Profil, öffne **Sprache und Anzeige** über das Symbol für Barrierefreiheit und aktiviere **Eine Sache nach der anderen**. Die Auswahl gilt für dieses Profil. Auf der Startseite erscheinen die Lernangebote als Liste. **[Mehr Fächer](docs/mehr-faecher.md)** öffnet neun Bereiche mit jeweils 50 Übungen pro Schulstufe. Bei vielen Aufgaben siehst du zuerst den Auftrag und öffnest mit **Los geht’s** das Material oder die Eingabe. Freies Ausprobieren bleibt direkt zugänglich.
+
+**Weitermachen** führt zur zuletzt verlassenen offenen Runde oder Werkstatt. Beim Zurückgehen bleiben noch ungeprüfte Zahlen und ausgewählte Antworten aus den regulären Runden für die laufende App-Sitzung erhalten. Nach einem Neustart öffnet die App den gespeicherten Aufgabenstand ohne diese Eingaben. [Abläufe zum Ausprobieren](docs/lernzeiten-und-werkstaetten.md#eine-sache-nach-der-anderen)
+
+## Weiterlernen und Gerätewechsel
+
+Bei eingerichtetem Bericht bleiben geplante [Übungsvorschläge](docs/konzept-und-entscheidungen.md#lokale-übungsvorschläge) nach dem Neustart verfügbar. Für schon vorhandene Berichte öffnet eine Begleitperson einmal den aktuellen Bericht jedes Profils, um die bisherigen Beobachtungen einzubeziehen.
+
+Der verschlüsselte Profiltransfer nimmt auch [Abenteuerfortschritt, Münzen und Ausrüstung](docs/dino-pfad.md) mit. Für die Übernahme dieser Angaben muss die Ziel-App die Erweiterung unterstützen. Offene Übungen bleiben auf dem Ausgangsgerät.
 
 ## Version 0.9.0 für die lokale Erprobung
 
@@ -58,7 +72,7 @@ Für 80 Lernziele der 1. bis 4. Schulstufe stehen 228 Beispiele und 122 Anwendun
 
 Über das Symbol für Barrierefreiheit rechts oben lässt sich **Sprache und Anzeige** bereits vor dem Anlegen des ersten Profils öffnen. Deutsch (Österreich) und Türkisch sind für Bedienung, Tipps und Begleitbereich getrennt wählbar. Unterricht, Lehrplan und Vorlesestimme bleiben deutsch. Die App merkt Schrift, Abstände, Kontrast, Bewegung und Erscheinungsbild je Profil.
 
-In der **Zahlenwerkstatt → Ausprobieren → Punktemuster entdecken** lassen sich kleine und gruppierte Mengen in Ruhe ansehen, verdecken und als Text lesen. „Meine Lernwelt“ würdigt auch das Weiterarbeiten nach einer Schwierigkeit. Die türkischen Texte sind zur Erprobung vorgesehen. Auf den Zielgeräten stehen weitere Prüfungen mit Hilfstechnologien aus.
+In der **Zahlenwerkstatt → Ausprobieren → Punktemuster entdecken** lassen sich kleine und gruppierte Mengen in Ruhe ansehen, verdecken und als Text lesen. „Meine Dinge“ würdigt auch das Weiterarbeiten nach einer Schwierigkeit. Die türkischen Texte sind zur Erprobung vorgesehen. Auf den Zielgeräten stehen weitere Prüfungen mit Hilfstechnologien aus.
 
 [Umsetzungsplan und Stand aller Konzeptbereiche](docs/konzeptumsetzung.md) · [Prüfplan für Barrierefreiheit](docs/barrierefreiheit.md) · [Quellen und Entscheidungen der 18 Projektchats](docs/originalchats-abgleich.md)
 
@@ -72,7 +86,7 @@ Die Zahlenwerkstatt stellt das Bündeln mit räumlichen Würfeln und gefüllten 
 
 ## Version 0.4.0 für die lokale Erprobung
 
-Unter **Meine Lernwelt** können Kinder ihren Platz gestalten, ein Thema für Rechengeschichten wählen und Erfolgssymbole ausblenden. Neben den regulären Runden gibt es gezielte Übungen. Begleitpersonen können im geschützten Bericht Zehnerübergang und Rechengeschichten getrennt betrachten, eine passende Übung öffnen und die verwendeten Quellen nachlesen.
+Unter **Meine Dinge** können Kinder ihren Platz gestalten, Münzen einlösen, ein Thema für Rechengeschichten wählen und Erfolgssymbole ausblenden. Neben den regulären Runden gibt es gezielte Übungen. Begleitpersonen können im geschützten Bericht Zehnerübergang und Rechengeschichten getrennt betrachten, eine passende Übung öffnen und die verwendeten Quellen nachlesen.
 
 [Alle 18 Projektchats](docs/originalchats-abgleich.md) · [Umsetzung, Tests und offene Punkte](docs/umsetzung-0.4.md) · [Lernstandsregeln](docs/evaluation.md) · [Wissenskatalog](docs/wissenskatalog.md) · [Lokaler Lernbegleiter](docs/ki-sicherheit-0.4.md)
 
@@ -100,7 +114,7 @@ Bei verlorenem Zugangscode führt **Für Begleitpersonen → Erwachsenenbereich 
 - 56 Aufgaben in der Zahlenwerkstatt bis zur Million. Bündeln und Entbündeln per Ziehen oder Schaltfläche, Rückgängig und lokale Hinweise.
 - 37 Sprachaufgaben zu Buchstaben, Silben, Sätzen, Lesen und Arbeitsaufträgen. Neun davon lassen sich in der Aufgabenwerkstatt mit eigenem Zwischenstand üben. Gezielte Aufgaben akzeptieren mehrere fachlich gültige Antworten.
 - Vier Lernmodi, freiwillige Grundlagenangebote und vier Verbindungen vom Zerlegen zum Sprachtraining mit Rückkehr.
-- Mehrere lokale Profile mit Fantasiename und Schulstufe. Kinder sehen die Aufgaben, Hilfen und Rückmeldungen zum Weiterüben. Die Zeiterfassung ist außerhalb dieses Stands.
+- Mehrere lokale Profile mit Fantasiename und Schulstufe. Kinder sehen die Aufgaben, Hilfen und Rückmeldungen zum Weiterüben. Der lokale Pausentimer berücksichtigt Änderungen der Schulstufe. Lerntempo und Bearbeitungszeit fließen nicht in die Bewertung ein.
 - Separater Bereich für Begleitpersonen. Die Kindersitzung kann Lernbeobachtungen verschlüsselt ablegen. Ein automatisch erzeugter Zugangscode öffnet den Leseschlüssel. Ab Version 0.9.1 sperrt sich der Bericht beim Schließen, beim Ausblenden und nach drei Minuten ohne Bedienung. Am Desktop verdeckt ein kurzer Fokuswechsel den Bericht. Nach 30 Sekunden ohne Fensterfokus sperrt er sich. Auf Mobilgeräten sperrt er sich bereits bei Fokusverlust. Ohne eingerichteten Zugang speichert die App keine Leistungsbeobachtungen.
 
 Vor dem Testen ein fiktives Lernprofil anlegen. Eine Begleitperson bestätigt die Ersteinrichtung mit einer Gerätefreigabe und verwahrt den Code sicher. Auf Linux sind pkexec und ein aktiver Polkit-Agent erforderlich. Die Freigabe muss der erwachsenen Person vorbehalten sein. Der getrennte Wiederherstellungscode erhält den Bericht beim Wechsel auf einen neuen Zugangscode. Wurde vorher keiner eingerichtet, bleibt ein Bericht mit verlorenem Zugangscode verschlüsselt. [Konzept, Datenflüsse und Schutzgrenzen](docs/konzept-und-entscheidungen.md)

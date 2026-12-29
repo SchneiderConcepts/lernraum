@@ -151,6 +151,20 @@ final class NumberDiscoveryController extends ChangeNotifier {
     _publish();
   }
 
+  void clearResult({bool? previous}) {
+    if (previous == null) {
+      if (_result == null) return;
+      _result = null;
+    } else if (previous) {
+      if (_previousResult == null) return;
+      _previousResult = null;
+    } else {
+      if (_nextResult == null) return;
+      _nextResult = null;
+    }
+    notifyListeners();
+  }
+
   void check(int? value) {
     final answer = switch (_station) {
       NumberStation.line => lineTarget,

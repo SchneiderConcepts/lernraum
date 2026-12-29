@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../infrastructure/report_vault.dart';
 import '../infrastructure/device_approval.dart';
 import '../infrastructure/transfer.dart';
@@ -5,6 +7,10 @@ import '../model/learner_profile.dart';
 import '../model/profile_personalization.dart';
 import '../model/learning_observation.dart';
 
+typedef HistoryChanged = FutureOr<void> Function(
+  String,
+  List<LearningObservation>,
+);
 typedef ImportProfile = Future<void> Function(
   String,
   int,
@@ -99,6 +105,7 @@ final class GuardianController {
     String code,
     ImportProfile create, {
     Future<void> Function(String, ProfilePersonalization)? restore,
+    HistoryChanged? onHistory,
   }) async {
     final session = _active;
     final data = await Transfer.open(payload, code);
@@ -107,12 +114,15 @@ final class GuardianController {
     if (personalization != null && restore == null) {
       throw StateError('Profile settings unavailable');
     }
+    late final String destination;
     await create(data.name, data.grade, (id) async {
+      destination = id;
       if (_active != session) throw const VaultAccessException();
       if (personalization != null) await restore!(id, personalization);
       if (_active != session) throw const VaultAccessException();
       await session.replace(id, data.history);
     });
+    if (onHistory != null) await onHistory(destination, data.history);
   }
 
   Future<bool> hasRecovery() => _vault.hasRecovery();

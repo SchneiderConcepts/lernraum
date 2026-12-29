@@ -1,6 +1,5 @@
+import 'focus_steps.dart';
 import 'lesson_scene.dart';
-
-import 'dart:async';
 
 import 'package:flutter/material.dart';
 
@@ -138,50 +137,37 @@ class DinoPath extends StatefulWidget {
 class _DinoPathState extends State<DinoPath> {
   late int? task = widget.initial;
   int? frame;
+  int? picked;
+  bool wrong = false;
   @override
   void initState() {
     super.initState();
-    if (widget.initial == null) {
-      frame = 0;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted &&
-            d.stage > 0 &&
-            !MediaQuery.disableAnimationsOf(context) &&
-            !widget.app.preferencesFor(widget.id).reduceMotion) {
-          replay();
-        }
-      });
-    }
+    if (widget.initial == null) frame = 0;
   }
 
+  bool _ready = false;
   bool tip = false,
       busy = false,
       success = false,
       failed = false,
       paused = false;
-  Timer? timer;
+
   final scroll = ScrollController();
   @override
   void dispose() {
-    timer?.cancel();
     scroll.dispose();
     super.dispose();
   }
 
   Dino get d => widget.app.dinoFor(widget.id);
-  void replay() {
-    timer?.cancel();
-    setState(() => frame = 0);
-    timer = Timer.periodic(const Duration(seconds: 4), (t) {
-      if (t.tick >= d.stage) t.cancel();
-      if (mounted) setState(() => frame = t.tick);
-    });
-  }
-
   Future<void> answer(int choice) async {
     final i = task!;
     if (choice != Dino.answers[i]) {
-      setState(() => tip = true);
+      setState(() {
+        tip = true;
+        wrong = true;
+        picked = null;
+      });
       return;
     }
     setState(() => busy = true);
@@ -227,6 +213,10 @@ class _DinoPathState extends State<DinoPath> {
       child: Text(label, textAlign: TextAlign.center),
     );
     final current = frame ?? d.stage;
+    final solved = List.generate(
+      Dino.answers.length,
+      (i) => i,
+    ).where(d.solved).length;
     final id = sceneId(widget.app.worldFor(widget.id).interest);
     final dinos = id == 'dinosaurs';
     final q = task == null
@@ -284,7 +274,14 @@ class _DinoPathState extends State<DinoPath> {
                             q.last,
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
-                          ReadAloud(q.last, compact: true, autoStart: true),
+                          ReadAloud(
+                            wrong
+                                ? "${Messages.text('Explore_retry', channel: MessageChannel.instruction)} ${q.last}"
+                                : q.last,
+                            compact: true,
+                            autoStart: true,
+                            autoKey: (task, wrong),
+                          ),
                         ],
                       ],
                     ),
@@ -316,47 +313,145 @@ class _DinoPathState extends State<DinoPath> {
                       style: title,
                       textAlign: TextAlign.center,
                     ),
-                    LinearProgressIndicator(value: d.steps / 15),
-                    if (!success && still && current < d.stage)
-                      action(
-                        _label(5),
-                        () => setState(() => frame = current + 1),
+                    Center(
+                      child: ReadAloud(
+                        success
+                            ? "${Messages.text('Trail_yes', channel: MessageChannel.instruction)} ${stageText(id, current)}"
+                            : stageText(id, current),
+                        lesson: true,
+                        autoStart: true,
+                        autoKey: (task, current),
                       ),
+                    ),
+                    if (!success)
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 8,
+                        children: [
+                          if (current > 0)
+                            OutlinedButton(
+                              onPressed: () =>
+                                  setState(() => frame = current - 1),
+                              child: Text(Messages.text('Explore_previous')),
+                            ),
+                          if (current < d.stage)
+                            action(
+                              _label(5),
+                              () => setState(() => frame = current + 1),
+                            ),
+                        ],
+                      ),
+                    Text(Messages.text('Story_images', values: {'n': d.stage})),
+                    Text(Messages.text('Story_tasks', values: {'n': solved})),
+                    Text(Messages.text('Story_progressHelp')),
+                    if (success && solved < Dino.answers.length)
+                      action(
+                        Messages.text('Story_next'),
+                        () => setState(() {
+                          task = d.nextTask;
+                          frame = null;
+                          picked = null;
+                          success = wrong = tip = failed = _ready = false;
+                          if (scroll.hasClients) scroll.jumpTo(0);
+                        }),
+                      ),
+                    if (d.steps == 15) Text(Messages.text('Trail_newWorld')),
                     OutlinedButton(
                       onPressed: () => Navigator.pop(context),
-                      child: Text(_label(6)),
+                      child: Text(Messages.text('Story_backHome')),
                     ),
                   ] else ...[
                     Text(q.first, style: title, textAlign: TextAlign.center),
-                    Center(child: ReadAloud(q.first, compact: true)),
-                    if (task! < 5)
-                      dinos
-                          ? picture(_art('4', 126, 230, 1188, 372), 600)
-                          : CountingGroup(id),
-                    const SizedBox(height: 16),
-                    Wrap(
-                      alignment: WrapAlignment.center,
-                      spacing: 12,
-                      runSpacing: 8,
-                      children: [
-                        for (int j = 0; j < 3; j++)
-                          FilledButton.tonal(
-                            onPressed: busy ? null : () => answer(j),
-                            child: Padding(
-                              padding: const EdgeInsets.all(12),
-                              child: Text(
-                                q[j + 1],
-                                style: const TextStyle(fontSize: 24),
-                              ),
-                            ),
-                          ),
-                      ],
+                    Center(
+                      child: ReadAloud(
+                        q.first,
+                        compact: true,
+                        autoStart: !tip,
+                        autoKey: task,
+                      ),
                     ),
+                    if (task! < 5)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        child: CountingGroup(id, subtract: task == 2),
+                      ),
+                    if (wrong)
+                      Semantics(
+                        liveRegion: true,
+                        child: Text(
+                          Messages.text('Explore_retry'),
+                          textAlign: TextAlign.center,
+                          style: title,
+                        ),
+                      ),
+                    const SizedBox(height: 16),
+                    if (stepByStep(context) && !_ready)
+                      StartStep(() => setState(() => _ready = true))
+                    else ...[
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 12,
+                        runSpacing: 8,
+                        children: [
+                          for (int j = 0; j < 3; j++)
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Flexible(
+                                  child: Semantics(
+                                    selected: picked == j,
+                                    child: FilledButton.tonalIcon(
+                                      icon: Icon(
+                                        picked == j
+                                            ? Icons.radio_button_checked
+                                            : Icons.radio_button_unchecked,
+                                      ),
+                                      style: FilledButton.styleFrom(
+                                        backgroundColor: picked == j
+                                            ? Theme.of(context)
+                                                  .colorScheme
+                                                  .primary
+                                            : null,
+                                        foregroundColor: picked == j
+                                            ? Theme.of(context)
+                                                  .colorScheme
+                                                  .onPrimary
+                                            : null,
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 14,
+                                          vertical: 12,
+                                        ),
+                                      ),
+                                      onPressed: busy
+                                          ? null
+                                          : () => setState(() {
+                                              picked = j;
+                                              wrong = false;
+                                              failed = false;
+                                            }),
+                                      label: Text(
+                                        q[j + 1],
+                                        style: const TextStyle(fontSize: 24),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                ReadAloud(q[j + 1], compact: true),
+                              ],
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      action(
+                        Messages.text('Explore_check'),
+                        busy || picked == null ? null : () => answer(picked!),
+                      ),
+                    ],
                     const SizedBox(height: 18),
                     if (failed) Text(AppText.draftError),
                     OutlinedButton(
                       onPressed: busy ? null : () => Navigator.pop(context),
-                      child: Text(_label(6)),
+                      child: Text(Messages.text('Story_backHome')),
                     ),
                   ],
                 ],

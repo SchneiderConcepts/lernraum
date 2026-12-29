@@ -25,6 +25,58 @@ LearningSessionController _controller(
 }
 
 void main() {
+  testWidgets(
+    'Grade changes count elapsed minutes and preserve a running break',
+    (tester) async {
+      final c = _controller(tester);
+      addTearDown(c.dispose);
+      c.updateProfiles(_second.id, _profiles);
+      c.showLearningFor(_second);
+      await tester.pump(const Duration(minutes: 1));
+      c.showLearningFor(null);
+      final younger = _second.withGrade(1);
+      c.updateProfiles(younger.id, [_first, younger]);
+      c.showLearningFor(younger);
+      await tester.pump(const Duration(minutes: 9));
+      expect(c.breakRemaining(younger.id), const Duration(minutes: 10));
+      await tester.pump(const Duration(minutes: 2));
+      c.updateProfiles(_second.id, _profiles);
+      expect(c.breakRemaining(_second.id), const Duration(minutes: 8));
+      await tester.pump(const Duration(minutes: 8));
+      c.resume(_second.id);
+      await tester.pump(const Duration(minutes: 49));
+      expect(c.breakRemaining(_second.id), isNull);
+      await tester.pump(const Duration(minutes: 1));
+      expect(c.breakRemaining(_second.id), const Duration(minutes: 10));
+    },
+  );
+
+  testWidgets(
+    'Shortening a completed limit triggers just one break for that profile',
+    (tester) async {
+      var count = 0;
+      final c = _controller(
+        tester,
+        onCompleted: (_, _) async {
+          count++;
+          return true;
+        },
+      );
+      addTearDown(c.dispose);
+      c.showLearningFor(_first);
+      await tester.pump(const Duration(minutes: 6));
+      final older = _first.withGrade(4);
+      c.updateProfiles(older.id, [older, _second]);
+      await tester.pump(const Duration(minutes: 5));
+      expect(c.breakRemaining(_first.id), isNull);
+      c.updateProfiles(_first.id, _profiles);
+      c.updateProfiles(_first.id, _profiles);
+      expect(c.breakRemaining(_first.id), const Duration(minutes: 10));
+      expect(c.breakRemaining(_second.id), isNull);
+      expect(count, 1);
+    },
+  );
+
   test(
     'Each school grade has its own learning limit and a ten-minute break',
     () {

@@ -131,7 +131,19 @@ void main() {
         ),
       );
       expect(creations, 0);
-      await target.importProfile(sealed.payload, sealed.code, create);
+      var seeded = false;
+      await target.importProfile(
+        sealed.payload,
+        sealed.code,
+        create,
+        onHistory: (id, history) {
+          expect(creations, 1);
+          expect(id, 'new-destination-id');
+          expect(history.single.toJson(), _answer.toJson());
+          seeded = true;
+        },
+      );
+      expect(seeded, isTrue);
       expect(creations, 1);
       target.lock();
       expect(

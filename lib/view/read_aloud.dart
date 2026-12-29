@@ -129,6 +129,7 @@ class ReadAloud extends StatefulWidget {
     super.key,
     this.onRead,
     this.speech,
+    this.english = false,
     this.autoStart = false,
     this.compact = false,
     this.lesson = false,
@@ -139,7 +140,7 @@ class ReadAloud extends StatefulWidget {
   final String passage;
   final VoidCallback? onRead;
   final LocalSpeech? speech;
-  final bool autoStart, compact, lesson;
+  final bool autoStart, compact, lesson, english;
   final String? playLabel;
   final Object? autoKey;
   final bool? preferPiper;
@@ -155,7 +156,7 @@ class _ReadAloudState extends State<ReadAloud> {
   // Keep only authored text and attempt identifiers, and release them with
   // their route. ListView may discard and recreate an off-screen control.
   static final _played = Expando<Set<(Object?, String)>>();
-  late final _speech = widget.speech ?? LocalSpeech();
+  late final _speech = widget.speech ?? LocalSpeech(english: widget.english);
   bool _slow = false, _neural = false;
   bool _automatic = false, _preferPiper = true;
   bool _canAutoPlay = false, _current = false;
@@ -381,7 +382,9 @@ class _ReadAloudState extends State<ReadAloud> {
                 ),
                 if (!_canStop && widget.passage.isNotEmpty)
                   LocaleStringAttribute(
-                    locale: LearningText.language('de_AT'),
+                    locale: LearningText.language(
+                      widget.english ? 'en_GB' : 'de_AT',
+                    ),
                     range: TextRange(
                       start: tooltip.length - widget.passage.length,
                       end: tooltip.length,

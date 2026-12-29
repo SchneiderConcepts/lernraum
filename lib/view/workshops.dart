@@ -1,3 +1,10 @@
+import '../controller/practice_cursor.dart';
+import '../model/number_trail.dart';
+import 'number_trail_page.dart';
+import 'focus_steps.dart';
+import 'day_plan.dart';
+import 'retry_steps.dart';
+import '../model/session_text.dart';
 import 'lesson_scene.dart';
 import 'storybook.dart';
 
@@ -52,6 +59,7 @@ class WorkshopPage extends StatefulWidget {
     this.openSpelling,
     this.quietSuccess = false,
     this.instructionsOnly = false,
+    this.onLeave,
     this.bridgeTasks = const [],
     this.links = const [],
     this.difficultiesBeforeOffer = 2,
@@ -68,6 +76,7 @@ class WorkshopPage extends StatefulWidget {
   final void Function(BuildContext)? openSpelling;
   final bool quietSuccess;
   final bool instructionsOnly;
+  final ValueChanged<bool>? onLeave;
   final FoundationRouting? routing;
   final Map<String, dynamic>? initialCheckpoint;
   final void Function(Map<String, dynamic>?)? onCheckpoint;
@@ -84,8 +93,22 @@ class _WorkshopPageState extends State<WorkshopPage> {
   late final WorkshopController _main;
   WorkshopController? _bridge;
   final _numberAnswer = TextEditingController();
+  String? _revealed;
   var _readable = false;
   bool _settings = false;
+  PracticeCursor? _cursor;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final app = CompanionScope.of(context)?.notifier;
+    _cursor ??= PracticeCursor(app, app?.selected);
+  }
+
+  Widget _openWords() => LanguageFoundationsPage(
+    grade: widget.grade,
+    cursor: _cursor,
+    onSolved: widget.onExplored,
+  );
   bool _tileAudio = false;
 
   WorkshopController get _active => _bridge ?? _main;
@@ -95,13 +118,16 @@ class _WorkshopPageState extends State<WorkshopPage> {
     super.initState();
     _main = _create(widget.kind, widget.tasks, widget.grade);
     _numberAnswer.text = _main.draftAnswer;
+    if (_main.tokens.isNotEmpty || _numberAnswer.text.isNotEmpty) {
+      _revealed = _main.attempt;
+    }
     _main.addListener(_persist);
     _numberAnswer.addListener(_persist);
   }
 
   void _persist() {
     _main.draftAnswer = _numberAnswer.text;
-    widget.onCheckpoint?.call(_main.checkpoint);
+    widget.onCheckpoint?.call(_main.continuation);
   }
 
   WorkshopController _create(
@@ -190,7 +216,9 @@ class _WorkshopPageState extends State<WorkshopPage> {
 
   Future<void> _submit(WorkshopController controller, String answer) async {
     final canCheck = controller.canCheck && controller.canEdit;
+    FocusManager.instance.primaryFocus?.unfocus();
     await controller.submit(numberAnswer: answer);
+    if (!mounted) return;
     if (canCheck && controller.feedback == WorkshopFeedback.correct) {
       widget.onDiscovery?.call(Discovery.workshop);
     }
@@ -207,7 +235,13 @@ class _WorkshopPageState extends State<WorkshopPage> {
     return PopScope(
       canPop: _bridge == null,
       onPopInvokedWithResult: (popped, _) {
-        if (!popped) _closeBridge();
+        if (popped) {
+          widget.onLeave?.call(
+            _main.solved || _main.feedback == WorkshopFeedback.correct,
+          );
+        } else {
+          _closeBridge();
+        }
       },
       child: ListenableBuilder(
         listenable: controller,
@@ -217,9 +251,10 @@ class _WorkshopPageState extends State<WorkshopPage> {
               if (!controller.paused) ...[
                 LessonAction(
                   discoverMore,
-                  _settings ? Icons.close : Icons.tune_rounded,
+                  _settings ? Icons.close : Icons.swap_horiz,
                   () => setState(() => _settings = !_settings),
                   active: _settings,
+                  showLabel: true,
                   key: const ValueKey('more-workshop'),
                 ),
                 LessonAction(
@@ -253,11 +288,36 @@ class _WorkshopPageState extends State<WorkshopPage> {
     );
   }
 
+  Widget _numberLink(TrailKind kind) => OutlinedButton(
+    style: OutlinedButton.styleFrom(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+    ),
+    onPressed: () => Navigator.of(context).push(
+      LearningPageRoute.child<void>(
+        context,
+        (_) => NumberTrailPage(
+          grade: widget.grade,
+          initial: kind,
+          cursor: _cursor!,
+          onSolved: widget.onExplored,
+        ),
+      ),
+    ),
+    child: FittedBox(fit: BoxFit.scaleDown, child: Text(trailName(kind))),
+  );
   Widget _body(BuildContext context, WorkshopController controller) {
     final task = controller.task;
     final number = controller.kind == WorkshopKind.number;
     final bridgeTarget = _bridgeTarget();
-    final responses = task == null || controller.paused
+    final ready =
+        !stepByStep(context) ||
+        _revealed == controller.attempt ||
+        controller.feedback != null ||
+        controller.tokens.isNotEmpty ||
+        controller.draftAnswer.isNotEmpty ||
+        controller.canUndo ||
+        (number && !controller.scored);
+    final responses = task == null || controller.paused || !ready
         ? const <Widget>[]
         : _responseWidgets(controller);
     final taskHint = task == null || controller.paused || controller.solved
@@ -277,247 +337,301 @@ class _WorkshopPageState extends State<WorkshopPage> {
               onHelp: () => controller.useHelp('companion'),
             )
           : null,
-      lesson: ListView(
-        shrinkWrap: true,
-        key: ValueKey('workshop-${controller.kind.name}'),
-        padding: learningPagePadding(context),
-        children: [
-          if (controller.paused) ...[
-            Semantics(
-              header: true,
-              child: Text(
-                WorkshopStrings.pauseTitle,
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
-            ),
-            Text(WorkshopStrings.pauseBody),
-            const SizedBox(height: 12),
-            FilledButton(
-              onPressed: () => _setPaused(controller, false),
-              child: Text(WorkshopStrings.resume),
-            ),
-            if (_bridge != null)
-              TextButton(
-                onPressed: _closeBridge,
-                child: Text(WorkshopStrings.bridgeReturn),
-              ),
-          ] else ...[
-            if (_bridge != null) ...[
-              Text(WorkshopStrings.bridgeIntro),
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TextButton(
-                  onPressed: controller.busy ? null : _closeBridge,
-                  child: Text(WorkshopStrings.bridgeReturn),
-                ),
-              ),
-            ],
-            if (_settings) ...[
-              LearningFields(
-                children: [
-                  _selector<WorkshopMode>(
-                    key: ValueKey('mode-${controller.mode.name}'),
-                    label: WorkshopStrings.mode,
-                    current: controller.mode,
-                    values: WorkshopMode.values,
-                    title: WorkshopStrings.modeLabel,
-                    onChanged: controller.busy
-                        ? null
-                        : (next) {
-                            _clearNumberInput();
-                            controller.selectMode(next);
-                          },
+      lesson: StepViewport(
+        action: task != null && !controller.paused && !ready && !_settings
+            ? StartStep(() => setState(() => _revealed = controller.attempt))
+            : null,
+        child: SingleChildScrollView(
+          key: ValueKey((controller.attempt, controller.paused, _settings)),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: learningPagePadding(context),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (controller.paused) ...[
+                Semantics(
+                  header: true,
+                  child: Text(
+                    WorkshopStrings.pauseTitle,
+                    style: Theme.of(context).textTheme.headlineSmall,
                   ),
-                  if (task != null && (!number || controller.scored)) ...[
-                    _selector<String>(
-                      key: ValueKey('task-${task.id}'),
-                      label: WorkshopStrings.task,
-                      current: task.id,
-                      values: controller.tasks.map((item) => item.id),
-                      title: (id) => switch (controller.tasks.firstWhere(
-                        (item) => item.id == id,
-                      )) {
-                        NumberTask task => _taskLabel(controller, task),
-                        LanguageTask task => task.title,
-                        _ => id,
-                      },
+                ),
+                Text(WorkshopStrings.pauseBody),
+                const SizedBox(height: 12),
+                FilledButton(
+                  onPressed: () => _setPaused(controller, false),
+                  child: Text(WorkshopStrings.resume),
+                ),
+                const PauseChoices(),
+                if (_bridge != null)
+                  TextButton(
+                    onPressed: _closeBridge,
+                    child: Text(WorkshopStrings.bridgeReturn),
+                  ),
+              ] else ...[
+                if (_bridge != null) ...[
+                  Text(WorkshopStrings.bridgeIntro),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton(
+                      onPressed: controller.busy ? null : _closeBridge,
+                      child: Text(WorkshopStrings.bridgeReturn),
+                    ),
+                  ),
+                ],
+                if (number && (!controller.scored || _settings))
+                  if (_settings)
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 8,
+                      children: [
+                        for (final kind in TrailKind.values) _numberLink(kind),
+                      ],
+                    )
+                  else
+                    Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 420),
+                        child: Row(
+                          spacing: 8,
+                          children: [
+                            Expanded(child: _numberLink(TrailKind.house)),
+                            Expanded(child: _numberLink(TrailKind.line)),
+                          ],
+                        ),
+                      ),
+                    ),
+                if (_settings) ...[
+                  LearningFields(
+                    children: [
+                      _selector<WorkshopMode>(
+                        key: ValueKey('mode-${controller.mode.name}'),
+                        label: WorkshopStrings.mode,
+                        current: controller.mode,
+                        values: WorkshopMode.values,
+                        title: WorkshopStrings.modeLabel,
+                        onChanged: controller.busy
+                            ? null
+                            : (next) {
+                                _clearNumberInput();
+                                controller.selectMode(next);
+                              },
+                      ),
+                      if (task != null && (!number || controller.scored)) ...[
+                        _selector<String>(
+                          key: ValueKey('task-${task.id}'),
+                          label: WorkshopStrings.task,
+                          current: task.id,
+                          values: controller.tasks.map((item) => item.id),
+                          title: (id) => switch (controller.tasks.firstWhere(
+                            (item) => item.id == id,
+                          )) {
+                            NumberTask task => _taskLabel(controller, task),
+                            LanguageTask task => task.title,
+                            _ => id,
+                          },
+                          onChanged: controller.busy
+                              ? null
+                              : (next) {
+                                  _clearNumberInput();
+                                  controller.selectTask(next);
+                                },
+                        ),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  if (!controller.scored || !number) ...[
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        OutlinedButton.icon(
+                          onPressed: controller.busy
+                              ? null
+                              : () => Navigator.of(context).push(
+                                  LearningPageRoute.child<void>(
+                                    context,
+                                    (_) => number
+                                        ? QuantityFoundationsPage(
+                                            grade: widget.grade,
+                                          )
+                                        : _openWords(),
+                                  ),
+                                ),
+                          icon: Icon(
+                            number
+                                ? Icons.scatter_plot_outlined
+                                : Icons.record_voice_over_outlined,
+                          ),
+                          label: Text(
+                            number
+                                ? QuantityFoundationsText.open
+                                : LanguageFoundationsText.open,
+                          ),
+                        ),
+                        if (!number &&
+                            _bridge == null &&
+                            widget.openSpelling != null)
+                          OutlinedButton.icon(
+                            onPressed: controller.busy
+                                ? null
+                                : () => widget.openSpelling!(context),
+                            icon: const Icon(Icons.menu_book_outlined),
+                            label: Text(SpellingText.open),
+                          ),
+                        if (number) ...[
+                          OutlinedButton.icon(
+                            onPressed: () => Navigator.of(context).push(
+                              LearningPageRoute.child<void>(
+                                context,
+                                (_) => NumberDiscoveryPage(grade: widget.grade),
+                              ),
+                            ),
+                            icon: const Icon(Icons.grid_on_outlined),
+                            label: Text(NumberDiscoveryText.text('open')),
+                          ),
+                          OutlinedButton.icon(
+                            onPressed: () => Navigator.of(context).push(
+                              LearningPageRoute.child<void>(
+                                context,
+                                (_) => SubitizingPage(
+                                  schoolGrade: widget.grade,
+                                  quietSuccess: widget.quietSuccess,
+                                ),
+                              ),
+                            ),
+                            icon: const Icon(Icons.grain_rounded),
+                            label: Text(SubitizingText.open),
+                          ),
+                        ],
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                  ],
+                  if (controller.scopes.isNotEmpty)
+                    _selector<int>(
+                      key: ValueKey('scope-${controller.scope}'),
+                      label: number
+                          ? WorkshopStrings.numberRange
+                          : WorkshopStrings.grade,
+                      current: controller.scope,
+                      values: controller.scopes,
+                      title: number
+                          ? WorkshopStrings.numberScope
+                          : WorkshopStrings.gradeScope,
                       onChanged: controller.busy
                           ? null
                           : (next) {
                               _clearNumberInput();
-                              controller.selectTask(next);
+                              controller.selectScope(next);
                             },
                     ),
+                  Text(
+                    WorkshopStrings.modeDescription(
+                      controller.mode,
+                      controller.kind,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  if (number && task != null) ...[
+                    if (controller.numberRepresentations.length > 1)
+                      _selector<NumberRepresentation>(
+                        key: ValueKey(
+                          'representation-${controller.representation.name}',
+                        ),
+                        label: WorkshopStrings.representation,
+                        current: controller.representation,
+                        values: controller.numberRepresentations,
+                        title: WorkshopStrings.representationLabel,
+                        onChanged: controller.busy
+                            ? null
+                            : controller.setRepresentation,
+                      ),
+                    if (controller.canEditNumber &&
+                        (!controller.scored ||
+                            !controller.numberTask!.usesManualGrouping))
+                      SwitchListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(WorkshopStrings.automatic),
+                        value: controller.automatic,
+                        onChanged: controller.setAutomatic,
+                      ),
                   ],
+                  if (!number)
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(Messages.text('Lesson_tiles')),
+                      value: _tileAudio,
+                      onChanged: (value) => setState(() => _tileAudio = value),
+                    ),
+                  if (!number)
+                    CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(WorkshopStrings.readable),
+                      value: _readable,
+                      onChanged: (value) =>
+                          setState(() => _readable = value ?? false),
+                    ),
+                  const Divider(height: 24),
                 ],
-              ),
-              const SizedBox(height: 8),
-              if (!controller.scored || !number) ...[
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    OutlinedButton.icon(
+                if (!number &&
+                    !widget.instructionsOnly &&
+                    !_settings &&
+                    _bridge == null &&
+                    !controller.solved)
+                  Align(
+                    child: OutlinedButton(
+                      onPressed: () => Navigator.of(context).push(
+                        LearningPageRoute.child<void>(
+                          context,
+                          (_) => _openWords(),
+                        ),
+                      ),
+                      child: Text(LanguageFoundationsText.open),
+                    ),
+                  ),
+                if (task == null)
+                  Text(WorkshopStrings.empty)
+                else if (number)
+                  ..._numberWidgets(context, controller, ready)
+                else ...[
+                  LanguageMaterial(
+                    controller: controller,
+                    readable: _readable,
+                    tileAudio: _tileAudio,
+                    promptOnly: !ready,
+                  ),
+                ],
+                if (task != null && !ready && _settings)
+                  StartStep(
+                    () => setState(() => _revealed = controller.attempt),
+                  ),
+                if (responses.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  ...responses,
+                ],
+                if (ready &&
+                    bridgeTarget != null &&
+                    (!stepByStep(context) ||
+                        controller.feedback != null ||
+                        _settings)) ...[
+                  Text(WorkshopStrings.bridgePrompt),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: OutlinedButton(
                       onPressed: controller.busy
                           ? null
-                          : () => Navigator.of(context).push(
-                              LearningPageRoute.child<void>(
-                                context,
-                                (_) => number
-                                    ? QuantityFoundationsPage(
-                                        grade: widget.grade,
-                                      )
-                                    : LanguageFoundationsPage(
-                                        grade: widget.grade,
-                                      ),
-                              ),
-                            ),
-                      icon: Icon(
-                        number
-                            ? Icons.scatter_plot_outlined
-                            : Icons.record_voice_over_outlined,
-                      ),
-                      label: Text(
-                        number
-                            ? QuantityFoundationsText.open
-                            : LanguageFoundationsText.open,
-                      ),
+                          : () => _openBridge(bridgeTarget),
+                      child: Text(WorkshopStrings.bridgeOpen),
                     ),
-                    if (!number &&
-                        _bridge == null &&
-                        widget.openSpelling != null)
-                      OutlinedButton.icon(
-                        onPressed: controller.busy
-                            ? null
-                            : () => widget.openSpelling!(context),
-                        icon: const Icon(Icons.menu_book_outlined),
-                        label: Text(SpellingText.open),
-                      ),
-                    if (number) ...[
-                      OutlinedButton.icon(
-                        onPressed: () => Navigator.of(context).push(
-                          LearningPageRoute.child<void>(
-                            context,
-                            (_) => NumberDiscoveryPage(grade: widget.grade),
-                          ),
-                        ),
-                        icon: const Icon(Icons.grid_on_outlined),
-                        label: Text(NumberDiscoveryText.text('open')),
-                      ),
-                      OutlinedButton.icon(
-                        onPressed: () => Navigator.of(context).push(
-                          LearningPageRoute.child<void>(
-                            context,
-                            (_) => SubitizingPage(
-                              schoolGrade: widget.grade,
-                              quietSuccess: widget.quietSuccess,
-                            ),
-                          ),
-                        ),
-                        icon: const Icon(Icons.grain_rounded),
-                        label: Text(SubitizingText.open),
-                      ),
-                    ],
-                  ],
-                ),
-                const SizedBox(height: 12),
-              ],
-              if (controller.scopes.isNotEmpty)
-                _selector<int>(
-                  key: ValueKey('scope-${controller.scope}'),
-                  label: number
-                      ? WorkshopStrings.numberRange
-                      : WorkshopStrings.grade,
-                  current: controller.scope,
-                  values: controller.scopes,
-                  title: number
-                      ? WorkshopStrings.numberScope
-                      : WorkshopStrings.gradeScope,
-                  onChanged: controller.busy
-                      ? null
-                      : (next) {
-                          _clearNumberInput();
-                          controller.selectScope(next);
-                        },
-                ),
-              Text(
-                WorkshopStrings.modeDescription(
-                  controller.mode,
-                  controller.kind,
-                ),
-              ),
-              const SizedBox(height: 8),
-              if (number && task != null) ...[
-                if (controller.numberRepresentations.length > 1)
-                  _selector<NumberRepresentation>(
-                    key: ValueKey(
-                      'representation-${controller.representation.name}',
-                    ),
-                    label: WorkshopStrings.representation,
-                    current: controller.representation,
-                    values: controller.numberRepresentations,
-                    title: WorkshopStrings.representationLabel,
-                    onChanged: controller.busy
-                        ? null
-                        : controller.setRepresentation,
                   ),
-                if (controller.canEditNumber &&
-                    (!controller.scored ||
-                        !controller.numberTask!.usesManualGrouping))
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(WorkshopStrings.automatic),
-                    value: controller.automatic,
-                    onChanged: controller.setAutomatic,
-                  ),
+                ],
               ],
-              if (!number)
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(Messages.text('Lesson_tiles')),
-                  value: _tileAudio,
-                  onChanged: (value) => setState(() => _tileAudio = value),
-                ),
-              if (!number)
-                CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(WorkshopStrings.readable),
-                  value: _readable,
-                  onChanged: (value) =>
-                      setState(() => _readable = value ?? false),
-                ),
-              const Divider(height: 24),
             ],
-            if (task == null)
-              Text(WorkshopStrings.empty)
-            else if (number)
-              ..._numberWidgets(context, controller)
-            else ...[
-              LanguageMaterial(
-                controller: controller,
-                readable: _readable,
-                tileAudio: _tileAudio,
-              ),
-            ],
-            if (responses.isNotEmpty) ...[
-              const SizedBox(height: 12),
-              ...responses,
-            ],
-            if (bridgeTarget != null) ...[
-              Text(WorkshopStrings.bridgePrompt),
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: OutlinedButton(
-                  onPressed: controller.busy
-                      ? null
-                      : () => _openBridge(bridgeTarget),
-                  child: Text(WorkshopStrings.bridgeOpen),
-                ),
-              ),
-            ],
-          ],
-        ],
+          ),
+        ),
       ),
     );
   }
@@ -534,6 +648,7 @@ class _WorkshopPageState extends State<WorkshopPage> {
   List<Widget> _numberWidgets(
     BuildContext context,
     WorkshopController controller,
+    bool ready,
   ) {
     final task = controller.numberTask!;
     return [
@@ -554,13 +669,25 @@ class _WorkshopPageState extends State<WorkshopPage> {
           task: task,
           solved: controller.solved,
         ),
-      if (controller.numberRepresentations.isNotEmpty)
+      if (ready && controller.numberRepresentations.isNotEmpty)
         NumberMaterial(controller: controller),
-      if (controller.scored && !task.editsBoard && !controller.solved)
+      if (ready && controller.scored && !task.editsBoard && !controller.solved)
         TextField(
           key: const ValueKey('number-answer'),
           controller: _numberAnswer,
-          decoration: InputDecoration(labelText: WorkshopStrings.answer),
+          onChanged: (_) => controller.editAnswer(),
+          decoration: InputDecoration(
+            labelText: WorkshopStrings.answer,
+            suffixIcon: MediaQuery.viewInsetsOf(context).bottom > 0
+                ? IconButton(
+                    tooltip: WorkshopStrings.check,
+                    icon: const Icon(Icons.check),
+                    onPressed: controller.busy
+                        ? null
+                        : () => _submit(controller, _numberAnswer.text),
+                  )
+                : null,
+          ),
           keyboardType: TextInputType.number,
           maxLength: task.range.toString().length,
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -605,6 +732,14 @@ class _WorkshopPageState extends State<WorkshopPage> {
         : HelpTranslations.resolve('language.${language.id}', language.hint);
   }
 
+  Widget _checkAction(WorkshopController controller, Widget child) {
+    final language = controller.languageTask;
+    return language != null &&
+            controller.tokens.length >= language.requiredTiles
+        ? RevealAction(child)
+        : child;
+  }
+
   List<Widget> _responseWidgets(WorkshopController controller) {
     final language = controller.languageTask;
     final stage = controller.hintStage;
@@ -647,16 +782,19 @@ class _WorkshopPageState extends State<WorkshopPage> {
             ),
           ),
         if (controller.canCheck)
-          Align(
-            alignment: wideLesson(context)
-                ? Alignment.center
-                : AlignmentDirectional.centerStart,
-            child: FilledButton(
-              style: FilledButton.styleFrom(minimumSize: const Size(156, 54)),
-              onPressed: controller.busy
-                  ? null
-                  : () => _submit(controller, _numberAnswer.text),
-              child: Text(WorkshopStrings.check),
+          _checkAction(
+            controller,
+            Align(
+              alignment: wideLesson(context)
+                  ? Alignment.center
+                  : AlignmentDirectional.centerStart,
+              child: FilledButton(
+                style: FilledButton.styleFrom(minimumSize: const Size(156, 54)),
+                onPressed: controller.busy
+                    ? null
+                    : () => _submit(controller, _numberAnswer.text),
+                child: Text(WorkshopStrings.check),
+              ),
             ),
           ),
       ],
@@ -667,11 +805,29 @@ class _WorkshopPageState extends State<WorkshopPage> {
           schoolGrade: widget.grade,
         )
       else if (feedback != null)
-        Semantics(
-          liveRegion: true,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Text(WorkshopStrings.feedback(feedback)),
+        RevealAction(
+          Semantics(
+            liveRegion: true,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Text(WorkshopStrings.feedback(feedback)),
+            ),
+          ),
+        ),
+      if (feedback == WorkshopFeedback.incorrect && controller.incorrect > 0)
+        RevealAction(
+          key: ValueKey(controller.incorrect),
+          RetryOffer(
+            count: controller.incorrect,
+            onOpen: () => controller.useHelp(
+              controller.incorrect == 1 ? 'hint' : 'example',
+            ),
+            prompt:
+                language?.prompt ??
+                WorkshopStrings.numberPrompt(controller.numberTask!),
+            hint: _hintFor(controller),
+            example: () =>
+                LearningText.help(_hintFor(controller, example: true)),
           ),
         ),
       if (feedback != null && feedback != WorkshopFeedback.notSaved)
@@ -711,18 +867,38 @@ class _WorkshopPageState extends State<WorkshopPage> {
           onPressed: controller.busy ? null : controller.redo,
           child: Text(WorkshopStrings.redo),
         ),
-      if (!controller.solved &&
-          controller.scored &&
+      if (!controller.returning &&
           controller.tasks.length > 1 &&
-          (_settings || feedback != null))
-        TextButton(
-          onPressed: controller.busy
-              ? null
-              : () {
-                  _clearNumberInput();
-                  controller.skip();
-                },
-          child: Text(WorkshopStrings.skip),
+          (controller.solved ||
+              feedback == WorkshopFeedback.correct ||
+              feedback == WorkshopFeedback.incorrect ||
+              feedback == WorkshopFeedback.incomplete ||
+              (_settings && controller.scored)))
+        RevealAction(
+          FilledButton.tonal(
+            onPressed: controller.busy
+                ? null
+                : () {
+                    _clearNumberInput();
+                    setState(() => _settings = false);
+                    controller.nextTask();
+                  },
+            child: Text(
+              feedback == WorkshopFeedback.correct
+                  ? Messages.text('FocusSteps_next')
+                  : WorkshopStrings.skip,
+            ),
+          ),
+        ),
+      if (controller.tasks.length == 1 &&
+          feedback != null &&
+          feedback != WorkshopFeedback.notSaved &&
+          _bridge == null)
+        RevealAction(
+          FilledButton.tonal(
+            onPressed: controller.busy ? null : () => Navigator.pop(context),
+            child: Text(SessionText.home),
+          ),
         ),
       if (controller.solved)
         TextButton(

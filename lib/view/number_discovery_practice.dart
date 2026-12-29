@@ -1,3 +1,4 @@
+import 'focus_steps.dart';
 import 'learning_layout.dart';
 import 'storybook.dart';
 
@@ -11,7 +12,6 @@ import '../model/number_discovery_text.dart';
 import 'dienes_material.dart';
 import 'learning_text.dart';
 import 'number_discovery_controls.dart';
-import 'number_discovery_material.dart';
 import 'read_aloud.dart';
 
 class DiscoveryStrategies extends StatelessWidget {
@@ -60,38 +60,52 @@ class DiscoveryStrategies extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineSmall,
           ),
         ),
-        DiscoveryNumberEntry(
+        ReadAloud(
+          exercise.equation,
+          lesson: true,
+          autoStart: controller.result == null,
+        ),
+        StepContent(
           key: ValueKey(exercise.equation),
-          label: NumberDiscoveryText.text('answer'),
-          action: NumberDiscoveryText.text('check'),
-          maximum: controller.grade < 3 ? 100 : 1000,
-          onSubmit: controller.check,
-        ),
-        DiscoveryFeedback(discoveryFeedback(controller.result)),
-        TextButton(
-          onPressed: controller.nextStrategy,
-          child: Text(NumberDiscoveryText.text('another')),
-        ),
-        ExpansionTile(
-          key: ValueKey(('strategy-material', exercise.equation)),
-          title: Text(NumberDiscoveryText.text('showMaterial')),
-          expandedCrossAxisAlignment: lessonAxis(context),
           children: [
-            for (final amount in [exercise.first, exercise.second]) ...[
-              Text(
-                NumberDiscoveryText.text('group', values: {'number': amount}),
+            DiscoveryNumberEntry(
+              key: ValueKey(exercise.equation),
+              label: NumberDiscoveryText.text('answer'),
+              action: NumberDiscoveryText.text('check'),
+              maximum: controller.grade < 3 ? 100 : 1000,
+              onEdit: controller.clearResult,
+              onSubmit: controller.check,
+            ),
+            DiscoveryFeedback(controller.result),
+            TextButton(
+              onPressed: controller.nextStrategy,
+              child: Text(NumberDiscoveryText.text('another')),
+            ),
+            ExpansionTile(
+              key: ValueKey(('strategy-material', exercise.equation)),
+              title: Text(NumberDiscoveryText.text('showMaterial')),
+              expandedCrossAxisAlignment: lessonAxis(context),
+              children: [
+                for (final amount in [exercise.first, exercise.second]) ...[
+                  Text(
+                    NumberDiscoveryText.text(
+                      'group',
+                      values: {'number': amount},
+                    ),
+                  ),
+                  DienesMaterial(board: NumberBoard.canonical(amount)),
+                ],
+              ],
+            ),
+            for (final (index, label) in [(0, 'firstWay'), (1, 'secondWay')])
+              _ReadSolution(
+                key: ValueKey((label, exercise.equation)),
+                title: NumberDiscoveryText.text(label),
+                text: NumberDiscoveryText.way(exercise, index),
+                passage: NumberDiscoveryText.way(exercise, index, spoken: true),
               ),
-              DienesMaterial(board: NumberBoard.canonical(amount)),
-            ],
           ],
         ),
-        for (final (index, label) in [(0, 'firstWay'), (1, 'secondWay')])
-          _ReadSolution(
-            key: ValueKey((label, exercise.equation)),
-            title: NumberDiscoveryText.text(label),
-            text: NumberDiscoveryText.way(exercise, index),
-            passage: NumberDiscoveryText.way(exercise, index, spoken: true),
-          ),
       ],
     );
   }
@@ -138,26 +152,33 @@ class DiscoveryStories extends StatelessWidget {
         ReadAloud(
           NumberDiscoveryText.instruction(story),
           key: ValueKey(('story-speech', story)),
+          autoStart: controller.result == null,
         ),
-        DiscoveryNumberEntry(
+        StepContent(
           key: ValueKey(story),
-          label: NumberDiscoveryText.text('answer'),
-          action: NumberDiscoveryText.text('check'),
-          maximum: 1000,
-          onSubmit: controller.check,
+          children: [
+            DiscoveryNumberEntry(
+              key: ValueKey(story),
+              label: NumberDiscoveryText.text('answer'),
+              action: NumberDiscoveryText.text('check'),
+              maximum: 1000,
+              onEdit: controller.clearResult,
+              onSubmit: controller.check,
+            ),
+            DiscoveryFeedback(controller.result),
+            TextButton(
+              onPressed: controller.nextStory,
+              child: Text(NumberDiscoveryText.text('another')),
+            ),
+            _ReadSolution(
+              key: ValueKey(('story-way', story)),
+              title: NumberDiscoveryText.text('showWay'),
+              text: NumberDiscoveryText.text('${story}_way'),
+              passage: NumberDiscoveryText.instruction('${story}_way'),
+            ),
+            _WriteStory(grade: controller.grade),
+          ],
         ),
-        DiscoveryFeedback(discoveryFeedback(controller.result)),
-        TextButton(
-          onPressed: controller.nextStory,
-          child: Text(NumberDiscoveryText.text('another')),
-        ),
-        _ReadSolution(
-          key: ValueKey(('story-way', story)),
-          title: NumberDiscoveryText.text('showWay'),
-          text: NumberDiscoveryText.text('${story}_way'),
-          passage: NumberDiscoveryText.instruction('${story}_way'),
-        ),
-        _WriteStory(grade: controller.grade),
       ],
     );
   }
@@ -195,6 +216,9 @@ class _WriteStoryState extends State<_WriteStory> {
           minLines: 3,
           maxLines: 7,
           maxLength: 500,
+          onChanged: (_) {
+            if (_result != null) setState(() => _result = null);
+          },
           keyboardType: TextInputType.multiline,
         ),
         for (final item in ['allNumbers', 'matchingQuestion'])
@@ -217,13 +241,16 @@ class _WriteStoryState extends State<_WriteStory> {
           label: NumberDiscoveryText.text('storyResult'),
           action: NumberDiscoveryText.text('check'),
           maximum: 1000,
+          onEdit: () {
+            if (_result != null) setState(() => _result = null);
+          },
           onSubmit: (value) => setState(() {
             _result = value == template.result
                 ? DiscoveryResult.match
                 : DiscoveryResult.retry;
           }),
         ),
-        DiscoveryFeedback(discoveryFeedback(_result)),
+        DiscoveryFeedback(_result),
       ],
     );
   }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../model/reward_text.dart';
+import '../model/messages.dart';
+import 'read_aloud.dart';
 import '../model/world_rewards.dart';
 import 'learning_layout.dart';
 
@@ -31,6 +33,15 @@ class WorldRewardShop extends StatelessWidget {
       Semantics(
         liveRegion: true,
         child: Text(RewardText.balance(rewards.coins)),
+      ),
+      Row(
+        children: [
+          Expanded(child: Text(Messages.text('Reward_how'))),
+          ReadAloud(
+            Messages.text('Reward_how', channel: MessageChannel.instruction),
+            compact: true,
+          ),
+        ],
       ),
       LearningFields(
         children: [for (final item in WorldReward.values) _offer(item)],

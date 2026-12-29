@@ -73,6 +73,21 @@ final class WorkshopController extends ChangeNotifier {
   }
 
   String draftAnswer = '';
+  Map<String, dynamic>? get continuation {
+    if ((solved || feedback == WorkshopFeedback.correct) &&
+        tasks.length > 1 &&
+        !returning) {
+      final available = tasks;
+      return {
+        'version': 1,
+        'task':
+            available[(available.indexOf(_task!) + 1) % available.length].id,
+        'mode': mode.name,
+      };
+    }
+    return checkpoint;
+  }
+
   Map<String, dynamic>? get checkpoint => solved || _task == null
       ? null
       : {
@@ -274,18 +289,33 @@ final class WorkshopController extends ChangeNotifier {
   bool get canEditNumber =>
       canEdit && (!scored || numberTask?.editsBoard == true);
   bool get returning => _returnTask != null;
+  int get incorrect => _incorrect;
   int get hintStage => _hintStage;
   WorkshopFeedback? get feedback => _feedback;
 
   List<int> get scopes => _catalog.map(_taskScope).toSet().toList()..sort();
 
-  List<WorkshopTask> get tasks => _catalog
-      .where(
-        (task) =>
-            _taskScope(task) == _scope &&
-            (_mode == WorkshopMode.assessment || !task.transfer),
-      )
-      .toList();
+  List<WorkshopTask> get tasks {
+    final items = _catalog
+        .where(
+          (task) =>
+              _taskScope(task) == _scope &&
+              (_mode == WorkshopMode.assessment || !task.transfer),
+        )
+        .toList();
+    if (kind != WorkshopKind.language) return items;
+    final groups = <String, List<WorkshopTask>>{};
+    for (final item in items) {
+      (groups[item.activity] ??= []).add(item);
+    }
+    final ordered = <WorkshopTask>[];
+    for (int i = 0; ordered.length < items.length; i++) {
+      for (final group in groups.values) {
+        if (i < group.length) ordered.add(group[i]);
+      }
+    }
+    return ordered;
+  }
 
   static int _taskScope(WorkshopTask task) => switch (task) {
     NumberTask(:final range) => range,
@@ -312,6 +342,27 @@ final class WorkshopController extends ChangeNotifier {
     if (_busy || _task?.id == id || !tasks.any((task) => task.id == id)) return;
     _selectCurrentTask(preferred: id);
     notifyListeners();
+  }
+
+  void nextTask() {
+    final available = tasks;
+    if (_busy || available.length < 2 || _task == null) return;
+    if (!solved && scored) {
+      skip();
+      return;
+    }
+    selectTask(
+      available[(available.indexOf(_task!) + 1) % available.length].id,
+    );
+  }
+
+  void editAnswer() {
+    if (!canEdit) return;
+    if (_feedback == WorkshopFeedback.incorrect ||
+        _feedback == WorkshopFeedback.incomplete) {
+      _feedback = null;
+      notifyListeners();
+    }
   }
 
   void retry() {
@@ -413,7 +464,7 @@ final class WorkshopController extends ChangeNotifier {
 
   void _afterEdit() {
     if (!scored && kind == WorkshopKind.number) _freeBoards[_scope] = _board;
-    _feedback = null;
+    if (_feedback != WorkshopFeedback.notSaved) _feedback = null;
     notifyListeners();
   }
 

@@ -1,3 +1,4 @@
+import 'focus_steps.dart';
 import 'practice_sheet.dart';
 import 'learning_text.dart';
 
@@ -36,6 +37,7 @@ class MathStoryBridge extends StatefulWidget {
 }
 
 class _MathStoryBridgeState extends State<MathStoryBridge> {
+  int? _started;
   int _step = 0;
   int _attempt = 0;
   bool? _found;
@@ -98,35 +100,38 @@ class _MathStoryBridgeState extends State<MathStoryBridge> {
                 autoKey: _step,
               ),
               const SizedBox(height: 8),
-              for (final (index, sentence) in story.sentences.indexed)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton(
-                          key: ValueKey('story-sentence-$index'),
-                          style: OutlinedButton.styleFrom(
-                            alignment: AlignmentDirectional.centerStart,
-                            minimumSize: const Size.fromHeight(48),
-                            padding: const EdgeInsets.all(12),
+              if (stepByStep(context) && _started != _step)
+                StartStep(() => setState(() => _started = _step))
+              else
+                for (final (index, sentence) in story.sentences.indexed)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton(
+                            key: ValueKey('story-sentence-$index'),
+                            style: OutlinedButton.styleFrom(
+                              alignment: AlignmentDirectional.centerStart,
+                              minimumSize: const Size.fromHeight(48),
+                              padding: const EdgeInsets.all(12),
+                            ),
+                            onPressed: () => setState(() {
+                              _attempt++;
+                              _found =
+                                  index ==
+                                  (_step == 0
+                                      ? story.questionIndex
+                                      : story.actionIndex);
+                            }),
+                            child: LearningText.instruction(sentence),
                           ),
-                          onPressed: () => setState(() {
-                            _attempt++;
-                            _found =
-                                index ==
-                                (_step == 0
-                                    ? story.questionIndex
-                                    : story.actionIndex);
-                          }),
-                          child: LearningText.instruction(sentence),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      ReadAloud(sentence, compact: true, autoKey: _step),
-                    ],
+                        const SizedBox(width: 8),
+                        ReadAloud(sentence, compact: true, autoKey: _step),
+                      ],
+                    ),
                   ),
-                ),
               if (_found case final found?) ...[
                 Semantics(
                   liveRegion: true,

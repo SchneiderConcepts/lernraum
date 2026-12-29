@@ -153,6 +153,7 @@ def check_bundle(binary):
             raise RuntimeError("AT-SPI could not fill in the fictional profile")
         activate("Speichern")
         activate("Mathematik üben")
+        activate("Los geht’s")
         for label in ("Vorlesen", "Prüfen", "Pause machen"):
             control(label, buttons)
         print("AT-SPI created a temporary profile and found the three mathematics controls.")

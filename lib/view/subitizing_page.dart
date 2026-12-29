@@ -1,3 +1,4 @@
+import 'focus_steps.dart';
 import 'practice_sheet.dart';
 
 import 'package:flutter/material.dart';
@@ -30,6 +31,7 @@ class _SubitizingPageState extends State<SubitizingPage> {
   var _described = false;
   int _index = 0;
   int _round = 0, _checkNumber = 0;
+  bool _ready = false;
   bool? _correct;
 
   List<DotPattern> get _patterns =>
@@ -52,6 +54,7 @@ class _SubitizingPageState extends State<SubitizingPage> {
     setState(() {
       _grouped = grouped;
       _index = index;
+      _ready = false;
       _round++;
       _visible = true;
       _correct = null;
@@ -189,66 +192,70 @@ class _SubitizingPageState extends State<SubitizingPage> {
           ],
         ),
         const SizedBox(height: 14),
-        TextField(
-          textAlign: TextAlign.center,
-          key: const ValueKey('subitizing-answer'),
-          controller: _answer,
-          enabled: _correct != true,
-          inputFormatters: [
-            FilteringTextInputFormatter.digitsOnly,
-            LengthLimitingTextInputFormatter(2),
-          ],
-          keyboardType: TextInputType.number,
-          decoration: InputDecoration(
-            labelText: SubitizingText.answer,
-            border: const OutlineInputBorder(),
-          ),
-          onChanged: (_) => setState(() => _correct = null),
-          onSubmitted: (_) => _check(),
-        ),
-        if (_correct == true)
-          LearningEncouragement(
-            SubitizingText.correct,
-            schoolGrade: widget.schoolGrade,
-            quiet: widget.quietSuccess,
-          )
-        else if (_correct == false)
-          Padding(
-            padding: const EdgeInsets.only(top: 10),
-            child: Semantics(
-              liveRegion: true,
-              child: Text(SubitizingText.tryAgain),
+        if (stepByStep(context) && !_ready)
+          StartStep(() => setState(() => _ready = true))
+        else ...[
+          TextField(
+            textAlign: TextAlign.center,
+            key: const ValueKey('subitizing-answer'),
+            controller: _answer,
+            enabled: _correct != true,
+            inputFormatters: [
+              FilteringTextInputFormatter.digitsOnly,
+              LengthLimitingTextInputFormatter(2),
+            ],
+            keyboardType: TextInputType.number,
+            decoration: InputDecoration(
+              labelText: SubitizingText.answer,
+              border: const OutlineInputBorder(),
             ),
+            onChanged: (_) => setState(() => _correct = null),
+            onSubmitted: (_) => _check(),
           ),
-        if (_correct case final correct?)
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: ReadAloud(
-              SubitizingText.spoken(correct ? 'correct' : 'tryAgain'),
-              autoStart: true,
-              autoKey: _checkNumber,
-              compact: true,
-            ),
-          ),
-        const SizedBox(height: 12),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            if (_correct != true)
-              FilledButton(
-                onPressed: _answer.text.isEmpty ? null : _check,
-                child: Text(SubitizingText.check),
-              )
-            else
-              FilledButton(
-                onPressed: () =>
-                    _newPattern(_grouped, (_index + 1) % _patterns.length),
-                child: Text(SubitizingText.next),
+          if (_correct == true)
+            LearningEncouragement(
+              SubitizingText.correct,
+              schoolGrade: widget.schoolGrade,
+              quiet: widget.quietSuccess,
+            )
+          else if (_correct == false)
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: Semantics(
+                liveRegion: true,
+                child: Text(SubitizingText.tryAgain),
               ),
-          ],
-        ),
+            ),
+          if (_correct case final correct?)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: ReadAloud(
+                SubitizingText.spoken(correct ? 'correct' : 'tryAgain'),
+                autoStart: true,
+                autoKey: _checkNumber,
+                compact: true,
+              ),
+            ),
+          const SizedBox(height: 12),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              if (_correct != true)
+                FilledButton(
+                  onPressed: _answer.text.isEmpty ? null : _check,
+                  child: Text(SubitizingText.check),
+                )
+              else
+                FilledButton(
+                  onPressed: () =>
+                      _newPattern(_grouped, (_index + 1) % _patterns.length),
+                  child: Text(SubitizingText.next),
+                ),
+            ],
+          ),
+        ],
       ],
     );
   }
