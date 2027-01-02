@@ -56,15 +56,18 @@ void main() {
         final recorder = _Recorder();
         final a = LearnerProfile(id: 'one', name: 'A', grade: grade);
         final b = LearnerProfile(id: 'two', name: 'B', grade: grade);
-        final settings = Checkpoints(Directory('${dir.path}/settings'));
-        final drafts = Checkpoints(Directory('${dir.path}/drafts'));
-        AppController start(Checkpoints d, Checkpoints s) => AppController(
-          ProfileStore(dir),
-          recorder,
-          [a, b],
-          checkpoints: d,
-          companionSettings: s,
+        final settings = Checkpoints.synthetic(
+          Directory('${dir.path}/settings'),
         );
+        final drafts = Checkpoints.synthetic(Directory('${dir.path}/drafts'));
+        AppController start(Checkpoints d, Checkpoints s) =>
+            AppController.synthetic(
+              ProfileStore.synthetic(dir),
+              recorder,
+              [a, b],
+              checkpoints: d,
+              companionSettings: s,
+            );
         var app = start(drafts, settings);
         DiscoveryController open(LearnerProfile p) => DiscoveryController(
           p.grade,
@@ -95,8 +98,12 @@ void main() {
         await drafts.save('barrier', 'test', null);
         c.dispose();
         app.dispose();
-        final d = Checkpoints(drafts.directory),
-            s = Checkpoints(settings.directory);
+        final d = Checkpoints.synthetic(
+              Directory.fromUri(dir.uri.resolve('drafts/')),
+            ),
+            s = Checkpoints.synthetic(
+              Directory.fromUri(dir.uri.resolve('settings/')),
+            );
         await d.load();
         await s.load();
         app = start(d, s);
@@ -185,7 +192,11 @@ void main() {
       final dir = Directory.systemTemp.createTempSync('discovery-ui-');
       addTearDown(() => dir.deleteSync(recursive: true));
       final recorder = _Recorder();
-      final app = AppController(ProfileStore(dir), recorder, [profile]);
+      final app = AppController.synthetic(
+        ProfileStore.synthetic(dir),
+        recorder,
+        [profile],
+      );
       addTearDown(app.dispose);
       t.view.devicePixelRatio = 1;
       t.view.physicalSize = small || i >= 8

@@ -38,15 +38,17 @@ void main() {
   setUp(() async {
     root = await Directory.systemTemp.createTemp('profile-removal');
     draftDirectory = Directory.fromUri(root.uri.resolve('drafts/'));
-    drafts = Checkpoints(draftDirectory);
-    settings = Checkpoints(Directory.fromUri(root.uri.resolve('settings/')));
-    store = ProfileStore(root);
+    drafts = Checkpoints.synthetic(draftDirectory);
+    settings = Checkpoints.synthetic(
+      Directory.fromUri(root.uri.resolve('settings/')),
+    );
+    store = ProfileStore.synthetic(root);
     await store.save([_first, _other]);
     final vault = ReportVault(Directory.fromUri(root.uri.resolve('reports/')));
     guardian = GuardianController(vault, approve: (_) async => true);
     code = await guardian.beginEnrollment('Test');
     await guardian.enroll(code);
-    app = AppController(
+    app = AppController.synthetic(
       store,
       vault.childWriter,
       [_first, _other],
@@ -166,11 +168,13 @@ void main() {
     expect(await guardian.readFor(_other.id), hasLength(1));
     expect((await store.read()).map((profile) => profile.id), [_other.id]);
     expect(app.profiles, [_other]);
-    expect(app.selected, _other);
+    expect(app.selected, isNull);
     expect(app.companionFor(_first.id), isNull);
 
-    final restoredDrafts = Checkpoints(drafts.directory);
-    final restoredSettings = Checkpoints(settings.directory);
+    final restoredDrafts = Checkpoints.synthetic(draftDirectory);
+    final restoredSettings = Checkpoints.synthetic(
+      Directory.fromUri(root.uri.resolve('settings/')),
+    );
     await restoredDrafts.load();
     await restoredSettings.load();
     expect(restoredDrafts.read(_first.id, 'math'), isNull);
@@ -202,11 +206,11 @@ void main() {
     await obstruction.delete();
     await guardian.deleteProfile(_first.id, app.removeProfile);
     expect((await store.read()).map((profile) => profile.id), [_other.id]);
-    expect(app.selected, _other);
+    expect(app.selected, isNull);
   });
 
   testWidgets(
-    'Deletion confirms the selected duplicate and switches to the remaining profile',
+    'Deletion confirms the selected duplicate and leaves learner access unset',
     (tester) async {
       await tester.runAsync(() => guardian.unlock(code));
       Future<void>? pendingDeletion;
@@ -286,11 +290,16 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       await tester.pump();
+      expect(selection(), isEmpty);
       expect(
-        selection(),
+        tester
+            .widget<DropdownMenu<LearnerProfile>>(menu)
+            .dropdownMenuEntries
+            .single
+            .label,
         AppText.profileLabel(_other.name, _other.grade, null),
       );
-      expect(app.selected, _other);
+      expect(app.selected, isNull);
     },
   );
 }

@@ -1,0 +1,13 @@
+{
+  "@@locale": "de_AT",
+  "@Session_id": {"placeholders":{"id":{"type":"String"}}},
+  "Session_reason": "Bitte den Profilzugang auf diesem Gerät bestätigen.",
+  "Session_dev": "Entwicklung · Nur für Erwachsene mit erfundenen Daten",
+  "Session_rehearsal": "Probe · Nur für Erwachsene mit erfundenen Daten. Beim Neustart beginnt eine neue Probe.",
+  "Session_denied": "Freigabe fehlt. Bitte die Gerätefreigabe prüfen und erneut versuchen.",
+  "Session_entry": "Profilzugang freigeben",
+  "Session_exit": "Sitzung beenden",
+  "Session_choose": "Bitte das Profil anhand der Kennung prüfen. Nach dem Start das Gerät übergeben.",
+  "Session_id": "Profilkennung {id}",
+  "Session_start": "Lernen starten"
+}

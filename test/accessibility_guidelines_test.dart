@@ -39,8 +39,8 @@ LernraumApp _app({bool profile = true}) {
   final folder = Directory.systemTemp.createTempSync('a11y-fixture-');
   addTearDown(() => folder.deleteSync(recursive: true));
   final vault = ReportVault(folder);
-  final controller = AppController(
-    ProfileStore(folder),
+  final controller = AppController.synthetic(
+    ProfileStore.synthetic(folder),
     vault.childWriter,
     profile ? [_profile] : [],
   );

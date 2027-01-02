@@ -1,0 +1,348 @@
+{
+  "baseline": {
+    "date": "2027-01-02",
+    "branch": "codex/lernwelten-faecherpfad",
+    "commit": "05d0dfba736e639733e5415b7199e5aef865ce74",
+    "version": "0.9.4+17"
+  },
+  "scope": "WP-01",
+  "readiness": "HOLD",
+  "statusVocabulary": [
+    "OPEN",
+    "IMPLEMENTATION_PARTIAL",
+    "IMPLEMENTED_PENDING_VERIFICATION",
+    "AUTOMATED_VERIFICATION_PASSED",
+    "INDEPENDENT_REVIEW_REQUIRED",
+    "CLOSED_VERIFIED"
+  ],
+  "findings": [
+    {
+      "id": "ARCH-01",
+      "title": "Layer exceptions need a narrow contract",
+      "baselineStatus": "partial",
+      "status": "IMPLEMENTATION_PARTIAL",
+      "implementedChanges": "Private model settings store and restricted composition. Existing adapter exceptions remain",
+      "implementationEvidence": [
+        "lib/infrastructure/companion_api.dart",
+        "lib/bootstrap.dart"
+      ],
+      "automatedVerificationEvidence": [
+        "test/companion_api_test.dart",
+        "docs/remediation/p0/wp-01/verification-report.md"
+      ],
+      "automatedScope": "Related regression only, no finding-level proof",
+      "automatedStatus": "AUTOMATED_VERIFICATION_PASSED",
+      "remainingRequirements": "Assess and narrow remaining adapter contracts",
+      "independentValidationStatus": "INDEPENDENT_REVIEW_REQUIRED",
+      "independentlyVerified": false,
+      "closureEligible": false,
+      "residualRisk": "Direct view adapters still require review",
+      "relatedFutureWorkPackages": [
+        "WP-03",
+        "WP-04"
+      ]
+    },
+    {
+      "id": "PRIV-01",
+      "title": "Shared-device profile privacy",
+      "baselineStatus": "partial",
+      "status": "IMPLEMENTED_PENDING_VERIFICATION",
+      "implementedChanges": "Scoped stores, explicit handoff and route replacement",
+      "implementationEvidence": [
+        "lib/controller/app_controller.dart",
+        "lib/infrastructure/checkpoints.dart",
+        "lib/infrastructure/profile_store.dart"
+      ],
+      "automatedVerificationEvidence": [
+        "test/profile_authority_test.dart",
+        "test/session_access_test.dart",
+        "test/profile_removal_test.dart",
+        "test/spelling_notebook_test.dart",
+        "docs/remediation/p0/wp-01/verification-report.md"
+      ],
+      "automatedScope": "WP-01 synthetic controls only",
+      "automatedStatus": "AUTOMATED_VERIFICATION_PASSED",
+      "remainingRequirements": "Witness separate OS users and identity mapping, secure retained text or exclude it",
+      "independentValidationStatus": "INDEPENDENT_REVIEW_REQUIRED",
+      "independentlyVerified": false,
+      "closureEligible": false,
+      "residualRisk": "Same-account plaintext, stale OS output and shared factors",
+      "relatedFutureWorkPackages": [
+        "WP-02",
+        "WP-06",
+        "WP-07",
+        "WP-09"
+      ]
+    },
+    {
+      "id": "PRIV-02",
+      "title": "Erasure stops at current data",
+      "baselineStatus": "partial",
+      "status": "IMPLEMENTATION_PARTIAL",
+      "implementedChanges": "Current removal requires separate adult scope and has no learner fallback",
+      "implementationEvidence": [
+        "lib/controller/app_controller.dart",
+        "lib/view/guardian_page.dart"
+      ],
+      "automatedVerificationEvidence": [
+        "test/profile_removal_test.dart",
+        "test/guardian_restart_test.dart",
+        "docs/remediation/p0/wp-01/verification-report.md"
+      ],
+      "automatedScope": "Related regression only, no finding-level proof",
+      "automatedStatus": "AUTOMATED_VERIFICATION_PASSED",
+      "remainingRequirements": "Reconcile failures, staging, journals, wrappers and withdrawal",
+      "independentValidationStatus": "INDEPENDENT_REVIEW_REQUIRED",
+      "independentlyVerified": false,
+      "closureEligible": false,
+      "residualRisk": "Old generations and partial deletion remain possible",
+      "relatedFutureWorkPackages": [
+        "WP-02",
+        "WP-06"
+      ]
+    },
+    {
+      "id": "PRIV-03",
+      "title": "Device backup and clipboard boundaries",
+      "baselineStatus": "unverified",
+      "status": "OPEN",
+      "implementedChanges": "No backup or clipboard control changes. Rehearsal has a separate workspace",
+      "implementationEvidence": [
+        "lib/bootstrap.dart"
+      ],
+      "automatedVerificationEvidence": [
+        "test/sol_guardian_transfer_test.dart",
+        "docs/remediation/p0/wp-01/verification-report.md"
+      ],
+      "automatedScope": "Related regression only, no finding-level proof",
+      "automatedStatus": "AUTOMATED_VERIFICATION_PASSED",
+      "remainingRequirements": "Trace backup and clipboard copies through migration and restore",
+      "independentValidationStatus": "INDEPENDENT_REVIEW_REQUIRED",
+      "independentlyVerified": false,
+      "closureEligible": false,
+      "residualRisk": "External copies can survive revocation",
+      "relatedFutureWorkPackages": [
+        "WP-02",
+        "WP-03",
+        "WP-06"
+      ]
+    },
+    {
+      "id": "PRIV-04",
+      "title": "Native network and diagnostic evidence",
+      "baselineStatus": "unverified",
+      "status": "OPEN",
+      "implementedChanges": "Model adapter omitted in rehearsal. No native capture",
+      "implementationEvidence": [
+        "lib/bootstrap.dart"
+      ],
+      "automatedVerificationEvidence": [
+        "test/companion_api_test.dart",
+        "docs/remediation/p0/wp-01/verification-report.md"
+      ],
+      "automatedScope": "Related regression only, no finding-level proof",
+      "automatedStatus": "AUTOMATED_VERIFICATION_PASSED",
+      "remainingRequirements": "Independently observe traffic, speech and diagnostic sinks",
+      "independentValidationStatus": "INDEPENDENT_REVIEW_REQUIRED",
+      "independentlyVerified": false,
+      "closureEligible": false,
+      "residualRisk": "Unknown OS or runtime traces",
+      "relatedFutureWorkPackages": [
+        "WP-02",
+        "WP-03",
+        "WP-06"
+      ]
+    },
+    {
+      "id": "SEC-01",
+      "title": "Guardian and storage assurance",
+      "baselineStatus": "unverified",
+      "status": "IMPLEMENTATION_PARTIAL",
+      "implementedChanges": "Device-approved roster, revocable grants, report lock and scoped append",
+      "implementationEvidence": [
+        "lib/model/session_access.dart",
+        "lib/controller/guardian_controller.dart",
+        "lib/infrastructure/report_vault.dart"
+      ],
+      "automatedVerificationEvidence": [
+        "test/guardian_controller_test.dart",
+        "test/guardian_lifecycle_test.dart",
+        "test/guardian_recovery_test.dart",
+        "test/guardian_restart_test.dart",
+        "test/report_security_test.dart",
+        "test/profile_authority_test.dart",
+        "docs/remediation/p0/wp-01/verification-report.md"
+      ],
+      "automatedScope": "WP-01 synthetic controls only",
+      "automatedStatus": "AUTOMATED_VERIFICATION_PASSED",
+      "remainingRequirements": "Validate exclusive factors, lifecycle, protected storage and recovery on device",
+      "independentValidationStatus": "INDEPENDENT_REVIEW_REQUIRED",
+      "independentlyVerified": false,
+      "closureEligible": false,
+      "residualRisk": "Compromised accounts and shared unlock remain outside app control",
+      "relatedFutureWorkPackages": [
+        "WP-02",
+        "WP-06",
+        "WP-09"
+      ]
+    },
+    {
+      "id": "AI-01",
+      "title": "External local runtime trust",
+      "baselineStatus": "conditional",
+      "status": "IMPLEMENTATION_PARTIAL",
+      "implementedChanges": "Rehearsal omits local model construction",
+      "implementationEvidence": [
+        "lib/bootstrap.dart"
+      ],
+      "automatedVerificationEvidence": [
+        "test/companion_api_test.dart",
+        "test/profile_authority_test.dart",
+        "docs/remediation/p0/wp-01/verification-report.md"
+      ],
+      "automatedScope": "Related regression only, no finding-level proof",
+      "automatedStatus": "AUTOMATED_VERIFICATION_PASSED",
+      "remainingRequirements": "Verify artifact exclusion, deterministic assistance and network behavior",
+      "independentValidationStatus": "INDEPENDENT_REVIEW_REQUIRED",
+      "independentlyVerified": false,
+      "closureEligible": false,
+      "residualRisk": "Development still supports optional runtime",
+      "relatedFutureWorkPackages": [
+        "WP-03",
+        "WP-06"
+      ]
+    },
+    {
+      "id": "A11Y-01",
+      "title": "End-to-end access across devices",
+      "baselineStatus": "unverified",
+      "status": "IMPLEMENTATION_PARTIAL",
+      "implementedChanges": "Localized gate, accessible duplicate confirmation and exit, locked Linux probe",
+      "implementationEvidence": [
+        "lib/view/home_page.dart",
+        "lib/bootstrap.dart",
+        "tool/linux_atspi_smoke.py"
+      ],
+      "automatedVerificationEvidence": [
+        "test/profile_authority_test.dart",
+        "test/accessibility_guidelines_test.dart",
+        "docs/remediation/p0/wp-01/verification-report.md"
+      ],
+      "automatedScope": "Related regression only, no finding-level proof",
+      "automatedStatus": "AUTOMATED_VERIFICATION_PASSED",
+      "remainingRequirements": "Witness actual speech, keyboard, switch and screen reader behavior",
+      "independentValidationStatus": "INDEPENDENT_REVIEW_REQUIRED",
+      "independentlyVerified": false,
+      "closureEligible": false,
+      "residualRisk": "Desktop smoke cannot establish accessible physical handoff",
+      "relatedFutureWorkPackages": [
+        "WP-06",
+        "WP-07",
+        "WP-09"
+      ]
+    },
+    {
+      "id": "LEG-01",
+      "title": "Child pilot authorization and DPIA",
+      "baselineStatus": "external",
+      "status": "OPEN",
+      "implementedChanges": "Pilot selector refuses entry",
+      "implementationEvidence": [
+        "lib/model/session_access.dart"
+      ],
+      "automatedVerificationEvidence": [
+        "test/profile_authority_test.dart",
+        "docs/remediation/p0/wp-01/verification-report.md"
+      ],
+      "automatedScope": "Related regression only, no finding-level proof",
+      "automatedStatus": "AUTOMATED_VERIFICATION_PASSED",
+      "remainingRequirements": "Obtain independent legal disposition, DPIA and participation authorization",
+      "independentValidationStatus": "INDEPENDENT_REVIEW_REQUIRED",
+      "independentlyVerified": false,
+      "closureEligible": false,
+      "residualRisk": "Technical approval establishes no legal standing",
+      "relatedFutureWorkPackages": [
+        "WP-06",
+        "WP-08",
+        "WP-09"
+      ]
+    },
+    {
+      "id": "CI-01",
+      "title": "Successful checks are not enforced approvals",
+      "baselineStatus": "verified-gap",
+      "status": "OPEN",
+      "implementedChanges": "No workflow changes. Existing release calls omit mode",
+      "implementationEvidence": [
+        "lib/bootstrap.dart"
+      ],
+      "automatedVerificationEvidence": [
+        "test/profile_authority_test.dart",
+        "docs/remediation/p0/wp-01/verification-report.md"
+      ],
+      "automatedScope": "Related regression only, no finding-level proof",
+      "automatedStatus": "AUTOMATED_VERIFICATION_PASSED",
+      "remainingRequirements": "Enforce approved modes and authenticated testing with required gates",
+      "independentValidationStatus": "INDEPENDENT_REVIEW_REQUIRED",
+      "independentlyVerified": false,
+      "closureEligible": false,
+      "residualRisk": "Build success can coexist with denied startup",
+      "relatedFutureWorkPackages": [
+        "WP-04",
+        "WP-08"
+      ]
+    },
+    {
+      "id": "REL-01",
+      "title": "Approval binding missing for shipped lessons",
+      "baselineStatus": "verified-gap",
+      "status": "OPEN",
+      "implementedChanges": "Manifest API reserved, no promoted content",
+      "implementationEvidence": [
+        "lib/model/session_access.dart"
+      ],
+      "automatedVerificationEvidence": [
+        "test/profile_authority_test.dart",
+        "docs/remediation/p0/wp-01/verification-report.md"
+      ],
+      "automatedScope": "Related regression only, no finding-level proof",
+      "automatedStatus": "AUTOMATED_VERIFICATION_PASSED",
+      "remainingRequirements": "Bind reviewed task set to actual shipped artifact",
+      "independentValidationStatus": "INDEPENDENT_REVIEW_REQUIRED",
+      "independentlyVerified": false,
+      "closureEligible": false,
+      "residualRisk": "Full unreviewed content remains in rehearsal",
+      "relatedFutureWorkPackages": [
+        "WP-03",
+        "WP-08",
+        "WP-09"
+      ]
+    },
+    {
+      "id": "REL-02",
+      "title": "Pilot build identity and signing",
+      "baselineStatus": "verified-gap",
+      "status": "IMPLEMENTATION_PARTIAL",
+      "implementedChanges": "Release default denied without explicit policy",
+      "implementationEvidence": [
+        "lib/bootstrap.dart",
+        "lib/model/session_access.dart"
+      ],
+      "automatedVerificationEvidence": [
+        "test/profile_authority_test.dart",
+        "docs/remediation/p0/wp-01/verification-report.md"
+      ],
+      "automatedScope": "Related regression only, no finding-level proof",
+      "automatedStatus": "AUTOMATED_VERIFICATION_PASSED",
+      "remainingRequirements": "Verify channel, identity, platform, signer and rollback",
+      "independentValidationStatus": "INDEPENDENT_REVIEW_REQUIRED",
+      "independentlyVerified": false,
+      "closureEligible": false,
+      "residualRisk": "A selector cannot establish provenance",
+      "relatedFutureWorkPackages": [
+        "WP-03",
+        "WP-08"
+      ]
+    }
+  ]
+}

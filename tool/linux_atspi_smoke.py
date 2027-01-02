@@ -15,7 +15,7 @@ import tempfile
 import time
 
 
-def private_session(binary):
+def private_session(binary, locked_entry=False):
     if not shutil.which("dbus-run-session") or not shutil.which("gdbus"):
         raise RuntimeError("dbus-run-session and gdbus are required")
     if not os.environ.get("WAYLAND_DISPLAY") and not os.environ.get("DISPLAY"):
@@ -36,10 +36,12 @@ def private_session(binary):
         env.update(GSETTINGS_BACKEND="memory", GTK_USE_PORTAL="0")
         command = ["dbus-run-session", "--", sys.executable, __file__,
                    "--inside-private-session", str(binary)]
+        if locked_entry:
+            command.append("--locked-entry")
         return subprocess.run(command, env=env, check=False).returncode
 
 
-def check_bundle(binary):
+def check_bundle(binary, locked_entry=False):
     try:
         import gi
         gi.require_version("Atspi", "2.0")
@@ -137,6 +139,16 @@ def check_bundle(binary):
             node for node in children(Atspi.get_desktop(0))
             if node.get_process_id() == process.pid
         ))
+        if locked_entry:
+            control("Profilzugang freigeben", buttons, state=Atspi.StateType.ENABLED)
+            for node in tree(application):
+                if node.get_role() in text_fields or any(
+                    label in (node.get_name() or "")
+                    for label in ("Lernprofil anlegen", "Profilkennung", "Mathematik üben")
+                ):
+                    raise RuntimeError("Protected controls exposed before approval")
+            print("AT-SPI found the locked German entry without profile or lesson controls.")
+            return 0
         control("Lernprofil anlegen", buttons)
         if shutil.which("orca"):
             apps = subprocess.run(
@@ -193,6 +205,8 @@ def main():
         default=Path(__file__).resolve().parents[1] / "build/linux/x64/release/bundle/lernraum",
     )
     parser.add_argument("--inside-private-session", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--locked-entry", action="store_true",
+                        help="Check only the German pre-approval surface, without device authentication")
     args = parser.parse_args()
     binary = args.binary.resolve()
     try:
@@ -201,8 +215,8 @@ def main():
         if args.inside_private_session:
             if os.environ.get("GSETTINGS_BACKEND") != "memory":
                 raise RuntimeError("This smoke test requires the private, in-memory settings backend")
-            return check_bundle(binary)
-        return private_session(binary)
+            return check_bundle(binary, args.locked_entry)
+        return private_session(binary, args.locked_entry)
     except (RuntimeError, subprocess.SubprocessError) as error:
         print(error, file=sys.stderr)
         return 1

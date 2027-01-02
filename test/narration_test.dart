@@ -99,13 +99,13 @@ void main() {
     const first = LearnerProfile(id: 'one', name: 'Stern', grade: 1);
     const second = LearnerProfile(id: 'two', name: 'Wolke', grade: 1);
     final vault = ReportVault(root);
-    AppController restore(Checkpoints settings) => AppController(
-      ProfileStore(root),
+    AppController restore(Checkpoints settings) => AppController.synthetic(
+      ProfileStore.synthetic(root),
       vault.childWriter,
       [first, second],
       companionSettings: settings,
     );
-    final app = restore(Checkpoints(root));
+    final app = restore(Checkpoints.synthetic(root));
     addTearDown(app.dispose);
     ProfilePreferences selected() => app.preferencesFor(app.selected!.id);
     expect(selected().focusSteps, isFalse);
@@ -122,7 +122,7 @@ void main() {
     expect(selected().narration, NarrationMode.firstGrade);
     app.select(first);
     expect(selected().focusSteps, isTrue);
-    final stored = Checkpoints(root);
+    final stored = Checkpoints.synthetic(root);
     await stored.load();
     final restarted = restore(stored);
     addTearDown(restarted.dispose);

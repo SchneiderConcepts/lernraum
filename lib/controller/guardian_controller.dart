@@ -1,9 +1,12 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kDebugMode;
+
 import '../infrastructure/report_vault.dart';
 import '../infrastructure/device_approval.dart';
 import '../infrastructure/transfer.dart';
 import '../model/learner_profile.dart';
+import '../model/session_access.dart';
 import '../model/profile_personalization.dart';
 import '../model/learning_observation.dart';
 
@@ -21,7 +24,19 @@ typedef RemoveProfile = Future<void> Function(String, Future<void> Function());
 enum CredentialChange { access, recovery, restore }
 
 final class GuardianController {
-  GuardianController(this._vault, {this.approve = DeviceApproval.request});
+  GuardianController(
+    this._vault, {
+    this.approve = DeviceApproval.request,
+    this._grant,
+  }) {
+    if (!kDebugMode && _grant == null) throw StateError('Grant required');
+    _grant?.requireGuardian();
+  }
+  final ProfileGrant? _grant;
+  void _check() {
+    if (_grant?.guardian == false) throw const VaultAccessException();
+  }
+
   final Future<bool> Function(String) approve;
   final ReportVault _vault;
   GuardianSession? _session;
@@ -32,16 +47,19 @@ final class GuardianController {
 
   Future<bool> isEnrolled() => _vault.isEnrolled();
   Future<String> beginEnrollment(String reason) async {
+    _check();
     final revision = ++_revision;
     if (await isEnrolled() || !await approve(reason) || revision != _revision) {
       throw const VaultAccessException();
     }
+    _check();
     return _vault.generateAccessCode();
   }
 
   String? _restartRecipient;
 
   Future<String> beginNewReport(String reason) async {
+    _check();
     cancelCredentialChange();
     cancelEnrollment();
     final revision = ++_revision;
@@ -53,6 +71,7 @@ final class GuardianController {
         isUnlocked) {
       throw const VaultAccessException();
     }
+    _check();
     _restartRecipient = recipient;
     _prepared = _vault.prepareCode();
     return _prepared!.value;
@@ -71,13 +90,15 @@ final class GuardianController {
     await _vault.startNewReport(
       recipient,
       prepared,
-      permitted: () => !isUnlocked && revision == _revision,
+      permitted: () =>
+          (_grant?.guardian ?? true) && !isUnlocked && revision == _revision,
     );
     if (revision == _revision) cancelEnrollment();
   }
 
-  GuardianSession get _active =>
-      _session ?? (throw const VaultAccessException());
+  GuardianSession get _active => _grant?.guardian == false
+      ? throw const VaultAccessException()
+      : _session ?? (throw const VaultAccessException());
   Future<SealedTransfer> exportProfile(
     LearnerProfile profile, {
     ProfilePersonalization? personalization,
@@ -128,6 +149,7 @@ final class GuardianController {
   Future<bool> hasRecovery() => _vault.hasRecovery();
 
   String prepareCredential(CredentialChange change) {
+    _check();
     if (change != CredentialChange.restore && !isUnlocked) {
       throw const VaultAccessException();
     }
@@ -158,7 +180,8 @@ final class GuardianController {
       throw const VaultAccessException();
     }
     final revision = ++_credentialRevision;
-    bool allowed() => _credentialRevision == revision;
+    bool allowed() =>
+        (_grant?.guardian ?? true) && _credentialRevision == revision;
     switch (change) {
       case CredentialChange.access:
         await _vault.changeAccessCode(
@@ -198,13 +221,18 @@ final class GuardianController {
     }
   }
 
-  Future<void> enroll(String code) => _vault.enroll(code);
-  bool get isUnlocked => _session != null;
+  Future<void> enroll(String code) {
+    _check();
+    return _vault.enroll(code);
+  }
+
+  bool get isUnlocked => (_grant?.guardian ?? true) && _session != null;
 
   Future<void> unlock(String code) async {
+    _check();
     final revision = ++_revision;
     final session = await _vault.unlock(code);
-    if (_revision != revision) {
+    if (_revision != revision || _grant?.guardian == false) {
       session.close();
       throw const VaultAccessException();
     }
@@ -213,6 +241,7 @@ final class GuardianController {
   }
 
   Future<List<LearningObservation>> readFor(String profileId) {
+    _check();
     final session = _session;
     if (session == null) throw const VaultAccessException();
     return session.readFor(profileId);

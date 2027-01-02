@@ -38,9 +38,9 @@ void main() {
         'spelling-notebook',
       );
       addTearDown(() => directory.delete(recursive: true));
-      final store = ProfileStore(directory);
-      final settings = Checkpoints(directory);
-      final app = AppController(store, _Writer(), [
+      final store = ProfileStore.synthetic(directory);
+      final settings = Checkpoints.synthetic(directory);
+      final app = AppController.synthetic(store, _Writer(), [
         _child,
         _other,
       ], companionSettings: settings);
@@ -75,9 +75,9 @@ void main() {
         isNot(contains('Fahrrad')),
       );
 
-      final reloaded = Checkpoints(directory);
+      final reloaded = Checkpoints.synthetic(directory);
       await reloaded.load();
-      final restored = AppController(store, _Writer(), [
+      final restored = AppController.synthetic(store, _Writer(), [
         _child,
         _other,
       ], companionSettings: reloaded);
@@ -96,7 +96,7 @@ void main() {
         restored.spellingNotebookFor(_other.id).entries.single.text,
         'Brücke',
       );
-      final afterRemoval = Checkpoints(directory);
+      final afterRemoval = Checkpoints.synthetic(directory);
       await afterRemoval.load();
       expect(afterRemoval.read(_child.id, 'spellingNotebook'), isNull);
     },
@@ -169,10 +169,13 @@ void main() {
       );
       addTearDown(() => directory.deleteSync(recursive: true));
       final vault = ReportVault(directory);
-      final settings = Checkpoints(directory);
-      final app = AppController(ProfileStore(directory), _Writer(), [
-        _child,
-      ], companionSettings: settings);
+      final settings = Checkpoints.synthetic(directory);
+      final app = AppController.synthetic(
+        ProfileStore.synthetic(directory),
+        _Writer(),
+        [_child],
+        companionSettings: settings,
+      );
       addTearDown(app.dispose);
       await tester.pumpWidget(
         LernraumApp(

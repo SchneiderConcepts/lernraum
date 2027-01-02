@@ -34,9 +34,9 @@ void main() {
     );
     addTearDown(() => directory.delete(recursive: true));
     final vault = ReportVault(directory);
-    final store = ProfileStore(directory);
-    final settings = Checkpoints(directory);
-    final app = AppController(
+    final store = ProfileStore.synthetic(directory);
+    final settings = Checkpoints.synthetic(directory);
+    final app = AppController.synthetic(
       store,
       vault.childWriter,
       [],
@@ -82,9 +82,9 @@ void main() {
     await app.removeProfile(child.id, () async {});
     expect(settings.read(child.id, 'appearance'), isNull);
     expect(settings.read('app', 'appearance'), device.toMap());
-    final restarted = Checkpoints(directory);
+    final restarted = Checkpoints.synthetic(directory);
     await restarted.load();
-    final restored = AppController(
+    final restored = AppController.synthetic(
       store,
       vault.childWriter,
       await store.read(),
@@ -147,11 +147,13 @@ void main() {
       () => Messages.configure(ui: 'de_AT', guardian: 'de_AT', help: 'de_AT'),
     );
     final vault = ReportVault(directory);
-    final settings = Checkpoints(directory);
-    final app = AppController(ProfileStore(directory), vault.childWriter, [
-      _child,
-      _other,
-    ], companionSettings: settings);
+    final settings = Checkpoints.synthetic(directory);
+    final app = AppController.synthetic(
+      ProfileStore.synthetic(directory),
+      vault.childWriter,
+      [_child, _other],
+      companionSettings: settings,
+    );
     addTearDown(app.dispose);
     await tester.pumpWidget(
       LernraumApp(
@@ -252,10 +254,11 @@ void main() {
         () => Messages.configure(ui: 'de_AT', guardian: 'de_AT', help: 'de_AT'),
       );
       final vault = ReportVault(directory);
-      final app = AppController(ProfileStore(directory), vault.childWriter, [
-        _child,
-        _other,
-      ]);
+      final app = AppController.synthetic(
+        ProfileStore.synthetic(directory),
+        vault.childWriter,
+        [_child, _other],
+      );
       addTearDown(app.dispose);
       await app.savePreferences(
         _child.id,

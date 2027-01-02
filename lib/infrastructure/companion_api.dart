@@ -5,19 +5,32 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 
+import '../model/session_access.dart';
 import '../services/learning_companion.dart';
 import 'checkpoints.dart';
 
 final class CompanionApi extends ChangeNotifier {
-  CompanionApi(this.store) {
-    final stored = store.read('app', 'api');
+  CompanionApi(this._store) {
+    final stored = _store.read('app', 'api');
     _settings = _validatedConfiguration(stored) ?? const {};
     _needsApproval =
         _settings.isNotEmpty &&
         (stored?['enabled'] == true || stored?['policy'] != policyVersion);
   }
 
-  final Checkpoints store;
+  Checkpoints _store;
+  ProfileGrant? _learner;
+  void bindLearner(Checkpoints settings, ProfileGrant grant) {
+    if (!grant.valid ||
+        grant.guardian ||
+        !settings.boundTo(grant) ||
+        _learner != null) {
+      throw StateError('Invalid scope');
+    }
+    _learner = grant;
+    _store = settings;
+  }
+
   // Bump when the fixed prompt, accepted output, network rules or budget change.
   static const policyVersion = 'local-strategy-v2';
   static const _systemPrompt =
@@ -68,7 +81,7 @@ final class CompanionApi extends ChangeNotifier {
   }
 
   Map<String, dynamic>? _validatedUsage() {
-    final stored = store.read('app', 'apiUsage');
+    final stored = _store.read('app', 'apiUsage');
     if (stored == null) return const {};
     final day = stored['day'];
     if (day is! String ||
@@ -118,11 +131,13 @@ final class CompanionApi extends ChangeNotifier {
     required bool enabled,
     String key = '',
   }) async {
-    if (_saving || _disposed) throw StateError('Configuration unavailable');
+    if (_learner != null || _saving || _disposed) {
+      throw StateError('Configuration unavailable');
+    }
     _saving = true;
     _invalidateApproval();
     try {
-      await store.save('app', 'api', {
+      await _store.save('app', 'api', {
         ...candidate,
         'enabled': enabled,
         'policy': policyVersion,
@@ -149,14 +164,20 @@ final class CompanionApi extends ChangeNotifier {
   }
 
   Future<Strategy?> suggest(HelpGoal goal) async {
-    if (!_enabled || _activeClient != null || _saving || _disposed) return null;
+    if (_learner?.valid == false ||
+        !_enabled ||
+        _activeClient != null ||
+        _saving ||
+        _disposed) {
+      return null;
+    }
     final config = _settings;
     final approvedRecord = {
       ...config,
       'enabled': true,
       'policy': policyVersion,
     };
-    if (!mapEquals(store.read('app', 'api'), approvedRecord)) {
+    if (!mapEquals(_store.read('app', 'api'), approvedRecord)) {
       _invalidateApproval();
       _needsApproval = true;
       notifyListeners();
@@ -201,7 +222,7 @@ final class CompanionApi extends ChangeNotifier {
       () => client.close(force: true),
     );
     try {
-      await store.save('app', 'apiUsage', {
+      await _store.save('app', 'apiUsage', {
         'day': current['day'] ?? _today,
         'requests': requests,
         'tokens': tokens,
@@ -221,10 +242,12 @@ final class CompanionApi extends ChangeNotifier {
       request.headers.set(HttpHeaders.acceptHeader, ContentType.json.mimeType);
       request.headers.set(HttpHeaders.acceptEncodingHeader, 'identity');
       if (revision != _revision ||
-          !mapEquals(store.read('app', 'api'), approvedRecord))
+          !mapEquals(_store.read('app', 'api'), approvedRecord)) {
         return null;
-      if (key.isNotEmpty)
+      }
+      if (key.isNotEmpty) {
         request.headers.set(HttpHeaders.authorizationHeader, 'Bearer $key');
+      }
       request.add(body);
       final response = await request.close().timeout(
         const Duration(seconds: 8),
@@ -240,8 +263,9 @@ final class CompanionApi extends ChangeNotifier {
         buffer.add(chunk);
       }
       if (revision != _revision ||
-          !mapEquals(store.read('app', 'api'), approvedRecord))
+          !mapEquals(_store.read('app', 'api'), approvedRecord)) {
         return null;
+      }
       return _parseStrategy(buffer.takeBytes());
     } catch (_) {
       return null;

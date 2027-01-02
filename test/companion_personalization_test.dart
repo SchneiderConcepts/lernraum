@@ -29,16 +29,15 @@ void main() {
   late Directory root;
   late Checkpoints settings;
 
-  AppController createController(Checkpoints settings) => AppController(
-    ProfileStore(root),
-    _Writer(),
-    [first, second],
-    companionSettings: settings,
-  );
+  AppController createController(Checkpoints settings) =>
+      AppController.synthetic(ProfileStore.synthetic(root), _Writer(), [
+        first,
+        second,
+      ], companionSettings: settings);
 
   setUp(() async {
     root = await Directory.systemTemp.createTemp('lernraum-companion-');
-    settings = Checkpoints(root);
+    settings = Checkpoints.synthetic(root);
   });
 
   tearDown(() => root.delete(recursive: true));
@@ -56,14 +55,14 @@ void main() {
         const CompanionIdentity(CompanionAnimal.turtle, CompanionName.purzel),
       ),
     ]);
-    final reloaded = Checkpoints(root);
+    final reloaded = Checkpoints.synthetic(root);
     await reloaded.load();
     final restored = createController(reloaded);
     expect(restored.companionFor(first.id)?.animal, CompanionAnimal.fox);
     expect(restored.companionFor(second.id)?.name, CompanionName.purzel);
 
     await restored.saveCompanion(first.id, null);
-    final afterReset = Checkpoints(root);
+    final afterReset = Checkpoints.synthetic(root);
     await afterReset.load();
     expect(createController(afterReset).companionFor(first.id), isNull);
     expect(

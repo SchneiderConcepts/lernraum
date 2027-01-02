@@ -32,6 +32,8 @@ import 'workshops.dart';
 import 'workshop_strings.dart';
 import 'world_text.dart';
 
+part 'profile_dialog.dart';
+
 enum _DisplayAction {
   system(ThemeMode.system),
   light(ThemeMode.light),
@@ -118,6 +120,12 @@ class HomePage extends StatelessWidget {
               backgroundColor: surface.withValues(alpha: forest ? .78 : 1),
               title: Text(AppText.name),
               actions: [
+                if (controller.exitSession != null)
+                  IconButton(
+                    tooltip: Messages.text('Session_exit'),
+                    onPressed: controller.exitSession,
+                    icon: const Icon(Icons.logout),
+                  ),
                 if (profile != null && sessions != null)
                   if (MediaQuery.textScalerOf(context).scale(16) > 26)
                     IconButton(
@@ -229,7 +237,66 @@ class HomePage extends StatelessWidget {
             children: [
               if (profile != null) _toolbar(context, profile, spacious),
               Expanded(
-                child: profile == null
+                child: controller.rosterOnly
+                    ? ListView(
+                        padding: const EdgeInsets.all(16),
+                        children: [
+                          Text(Messages.text('Session_choose')),
+                          for (final p in controller.profiles)
+                            ListTile(
+                              title: Text(
+                                _profileLabel(p, controller.profiles),
+                              ),
+                              subtitle: Text(
+                                Messages.text(
+                                  'Session_id',
+                                  values: {'id': p.id},
+                                ),
+                              ),
+                              onTap: () async {
+                                final confirmed = await showDialog<bool>(
+                                  context: context,
+                                  builder: (ctx) => AlertDialog(
+                                    scrollable: true,
+                                    title: Text(
+                                      _profileLabel(p, controller.profiles),
+                                    ),
+                                    content: Text(
+                                      Messages.text(
+                                        'Session_id',
+                                        values: {'id': p.id},
+                                      ),
+                                    ),
+                                    actions: [
+                                      TextButton(
+                                        onPressed: () => Navigator.pop(ctx),
+                                        child: Text(AppText.cancel),
+                                      ),
+                                      FilledButton(
+                                        onPressed: () =>
+                                            Navigator.pop(ctx, true),
+                                        child: Text(
+                                          Messages.text('Session_start'),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                                if (context.mounted &&
+                                    confirmed == true &&
+                                    controller.rosterOnly) {
+                                  controller.select(p);
+                                }
+                              },
+                            ),
+                          OutlinedButton.icon(
+                            onPressed: () => _addProfile(context),
+                            icon: const Icon(Icons.person_add_alt),
+                            label: Text(AppText.addProfile),
+                          ),
+                        ],
+                      )
+                    : profile == null
                     ? Center(
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
@@ -336,7 +403,7 @@ class HomePage extends StatelessWidget {
           _listen(context),
           IconButton(
             tooltip: Messages.text('Story_switch'),
-            onPressed: () => _profiles(context),
+            onPressed: controller.exitSession ?? () => _profiles(context),
             icon: const Icon(Icons.group_outlined),
           ),
           if (enabled && !world.quiet)
@@ -856,102 +923,4 @@ class HomePage extends StatelessWidget {
       matches.length > 1 ? matches.indexOf(profile) + 1 : null,
     );
   }
-}
-
-class _ProfileDialog extends StatefulWidget {
-  const _ProfileDialog(this.controller);
-  final AppController controller;
-
-  @override
-  State<_ProfileDialog> createState() => _ProfileDialogState();
-}
-
-class _ProfileDialogState extends State<_ProfileDialog> {
-  final _name = TextEditingController();
-  int _grade = 1;
-  bool _focus = true;
-  bool _saving = false;
-  String? _error;
-
-  @override
-  void dispose() {
-    _name.dispose();
-    super.dispose();
-  }
-
-  Future<void> _save() async {
-    if (_saving || _name.text.trim().isEmpty) return;
-    setState(() {
-      _saving = true;
-      _error = null;
-    });
-    try {
-      await widget.controller.createProfile(_name.text, _grade, null, _focus);
-      if (mounted) Navigator.of(context).pop();
-    } on Exception {
-      if (mounted) {
-        setState(() {
-          _error = AppText.saveError;
-          _saving = false;
-        });
-      }
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => AlertDialog(
-    title: Text(AppText.addProfile),
-    content: SingleChildScrollView(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          TextField(
-            controller: _name,
-            autofocus: true,
-            enabled: !_saving,
-            maxLength: 32,
-            decoration: InputDecoration(
-              labelText: AppText.profileName,
-              errorText: _error,
-            ),
-            onChanged: (_) => setState(() {}),
-          ),
-          DropdownMenu<int>(
-            initialSelection: _grade,
-            label: Text(AppText.grade),
-            enabled: !_saving,
-            dropdownMenuEntries: [
-              for (final grade in const [1, 2, 3, 4])
-                DropdownMenuEntry(
-                  value: grade,
-                  label: AppText.gradeNumber(grade),
-                ),
-            ],
-            onSelected: (value) => _grade = value ?? _grade,
-          ),
-          CheckboxListTile(
-            contentPadding: EdgeInsets.zero,
-            controlAffinity: ListTileControlAffinity.leading,
-            value: _focus,
-            title: Text(Messages.text('FocusSteps_title')),
-            subtitle: Text(Messages.text('Day_recommended')),
-            onChanged: _saving
-                ? null
-                : (value) => setState(() => _focus = value ?? true),
-          ),
-        ],
-      ),
-    ),
-    actions: [
-      TextButton(
-        onPressed: _saving ? null : () => Navigator.pop(context),
-        child: Text(AppText.cancel),
-      ),
-      FilledButton(
-        onPressed: _saving || _name.text.trim().isEmpty ? null : _save,
-        child: Text(AppText.save),
-      ),
-    ],
-  );
 }

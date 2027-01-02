@@ -1,11 +1,14 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:path_provider/path_provider.dart';
 
+import 'infrastructure/device_approval.dart';
+import 'model/session_access.dart';
 import 'controller/curriculum_controller.dart';
 import 'controller/learning_session_controller.dart';
 import 'model/curriculum.dart';
@@ -47,96 +50,7 @@ import 'view/text_display_page.dart';
 import 'view/workshops.dart';
 import 'view/world_text.dart';
 
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  try {
-    final directory = await getApplicationSupportDirectory();
-    final store = ProfileStore(directory);
-    final vault = ReportVault(
-      Directory.fromUri(directory.uri.resolve('report/')),
-    );
-    final data = jsonDecode(
-      await rootBundle.loadString('assets/workshops.json'),
-    ) as Map<String, dynamic>;
-    final profiles = await store.read();
-    final rounds = jsonDecode(
-      await rootBundle.loadString('assets/rounds.json'),
-    ) as Map<String, dynamic>;
-    final curriculum = {
-      for (final subject in CurriculumSubject.values)
-        subject: CurriculumCatalog.fromList(
-          subject,
-          jsonDecode(
-            await rootBundle.loadString(
-              'assets/curriculum/${subject.name}.json',
-            ),
-          ) as List,
-          practice: jsonDecode(
-            await rootBundle.loadString('assets/practice/${subject.name}.json'),
-          ) as Map<String, dynamic>,
-        ),
-    };
-    final paths = <String, LearningPath>{
-      for (final entry in curriculum.entries)
-        ...LearningPath.load(
-          entry.value,
-          jsonDecode(
-            await rootBundle.loadString('assets/paths/${entry.key.name}.json'),
-          ) as Map<String, dynamic>,
-        ),
-    };
-    final links = PathLinks.fromMap(
-      paths,
-      jsonDecode(await rootBundle.loadString('assets/paths/links.json'))
-          as Map<String, dynamic>,
-      bridges: jsonDecode(
-        await rootBundle.loadString('assets/paths/bridges.json'),
-      ) as Map<String, dynamic>,
-    );
-    final drafts = Checkpoints(directory);
-    await drafts.load();
-    final settings = Checkpoints(
-      Directory.fromUri(directory.uri.resolve('settings/')),
-    );
-    await settings.load();
-    await loadOfflineHelp();
-    runApp(
-      LernraumApp(
-        settings: settings,
-        api: CompanionApi(settings),
-        controller: AppController(
-          store,
-          vault.childWriter,
-          profiles,
-          checkpoints: drafts,
-          companionSettings: settings,
-          enrolled: await vault.isEnrolled(),
-          rules: ProgressRules.fromMap(data['rules'] as Map),
-        ),
-        rounds: rounds,
-        curriculum: curriculum,
-        paths: paths,
-        links: links,
-        guardian: () => GuardianController(vault),
-        workshopData: data,
-      ),
-    );
-  } on Exception {
-    runApp(
-      MaterialApp(
-        title: AppText.name,
-        home: Scaffold(body: Center(child: Text(AppText.loadError))),
-      ),
-    );
-  } on TypeError {
-    runApp(
-      MaterialApp(
-        title: AppText.name,
-        home: Scaffold(body: Center(child: Text(AppText.loadError))),
-      ),
-    );
-  }
-}
+part 'bootstrap.dart';
 
 class LernraumApp extends StatefulWidget {
   const LernraumApp({
@@ -145,6 +59,7 @@ class LernraumApp extends StatefulWidget {
     required this.workshopData,
     required this.rounds,
     this.settings,
+    this.intent,
     this.api,
     this.curriculum = const {},
     this.paths = const {},
@@ -161,6 +76,7 @@ class LernraumApp extends StatefulWidget {
   final Map<String, dynamic> workshopData;
   final Checkpoints? settings;
   final CompanionApi? api;
+  final (String?, String?)? intent;
 
   @override
   State<LernraumApp> createState() => _LernraumAppState();
@@ -185,6 +101,21 @@ class _LernraumAppState extends State<LernraumApp> with WidgetsBindingObserver {
     _updateLearningProfiles();
     final binding = WidgetsBinding.instance;
     binding.addObserver(this);
+    if (widget.intent case final intent?) {
+      binding.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final profile = controller.selected;
+        if (profile == null) return;
+        final route = _home.currentContext;
+        if (route == null) return;
+        if (intent.$1 case final subject?) {
+          _openCurriculum(route, profile, subject);
+        }
+        if (intent.$2 case final competency?) {
+          _practice(route, profile, competency);
+        }
+      });
+    }
     final lifecycle = binding.lifecycleState;
     if (lifecycle != null) didChangeAppLifecycleState(lifecycle);
   }
@@ -827,7 +758,25 @@ class _LernraumAppState extends State<LernraumApp> with WidgetsBindingObserver {
       task['id'] as String: task['title'] as String,
   };
 
+  final _home = GlobalKey();
+  void _practice(
+    BuildContext context,
+    LearnerProfile profile,
+    String competency,
+  ) {
+    if (_pathFor(competency) case final path?) {
+      _openFocusedGoal(context, profile, path.goal);
+      return;
+    }
+    final choice = _practiceChoice(profile, competency);
+    if (choice != null) _openPractice(context, profile, choice);
+  }
+
   void _openGuardian(BuildContext context) {
+    if (!controller.canManage) {
+      controller.exitSession?.call();
+      return;
+    }
     final accessController = widget.guardian();
     final preferences = controller.preferencesFor(controller.selected?.id);
     Navigator.of(context).push(
@@ -842,6 +791,7 @@ class _LernraumAppState extends State<LernraumApp> with WidgetsBindingObserver {
                 : CompanionSettings(api: widget.api!),
             profiles: controller.profiles,
             initialProfile: controller.selected,
+            requireSelection: controller.rosterOnly,
             competencies: _competencyLabels(),
             labels: _taskLabels(),
             create: controller.createProfile,
@@ -871,6 +821,10 @@ class _LernraumAppState extends State<LernraumApp> with WidgetsBindingObserver {
                 .map((item) => item.name)
                 .toList(),
             onCurriculum: (profile, subject) {
+              if (controller.rosterOnly) {
+                controller.select(profile, subject: subject);
+                return;
+              }
               controller.select(profile);
               _openCurriculum(context, profile, subject);
             },
@@ -879,16 +833,12 @@ class _LernraumAppState extends State<LernraumApp> with WidgetsBindingObserver {
                 _pathFor(competency) != null ||
                 _practiceChoice(profile, competency) != null,
             onPractice: (profile, competency) {
-              if (_pathFor(competency) case final path?) {
-                controller.select(profile);
-                _openFocusedGoal(context, profile, path.goal);
+              if (controller.rosterOnly) {
+                controller.select(profile, competency: competency);
                 return;
               }
-              final choice = _practiceChoice(profile, competency);
-              if (choice != null) {
-                controller.select(profile);
-                _openPractice(context, profile, choice);
-              }
+              controller.select(profile);
+              _practice(context, profile, competency);
             },
           ),
         ),
@@ -942,6 +892,7 @@ class _LernraumAppState extends State<LernraumApp> with WidgetsBindingObserver {
         navigatorObservers: [_learningObserver],
         builder: (context, child) => _buildApp(context, child, preferences),
         home: Builder(
+          key: _home,
           builder: (context) => HomePage(
             controller: controller,
             themeMode: ThemeMode.values.byName(preferences.theme.name),

@@ -34,7 +34,7 @@ void main() {
       );
       await request.response.close();
     });
-    final api = CompanionApi(Checkpoints(root));
+    final api = CompanionApi(Checkpoints.synthetic(root));
     addTearDown(api.dispose);
     final limits = {
       'port': server.port,
@@ -65,7 +65,7 @@ void main() {
       'content': 'amount',
     });
     expect(api.usage['tokens'], 1056);
-    final reopened = Checkpoints(root);
+    final reopened = Checkpoints.synthetic(root);
     await reopened.load();
     final restored = CompanionApi(reopened);
     addTearDown(restored.dispose);
@@ -85,7 +85,7 @@ void main() {
     addTearDown(() => root.delete(recursive: true));
     final obstruction = await File('${root.path}/blocked')
         .writeAsString('fixture');
-    final store = Checkpoints(Directory(obstruction.path));
+    final store = Checkpoints.synthetic(Directory(obstruction.path));
     final api = CompanionApi(store);
     addTearDown(api.dispose);
     final limits = {
@@ -111,7 +111,7 @@ void main() {
       addTearDown(() => root.delete(recursive: true));
       final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       addTearDown(() => server.close(force: true));
-      final api = CompanionApi(Checkpoints(root));
+      final api = CompanionApi(Checkpoints.synthetic(root));
       addTearDown(api.dispose);
       final replies = [
         '{',
@@ -152,7 +152,7 @@ void main() {
       );
       addTearDown(() => source.close(force: true));
       addTearDown(() => destination.close(force: true));
-      final api = CompanionApi(Checkpoints(root));
+      final api = CompanionApi(Checkpoints.synthetic(root));
       addTearDown(api.dispose);
       var redirected = false;
       destination.listen((request) async {
@@ -178,7 +178,7 @@ void main() {
   test('Configuration tampering and malformed budget fail closed', () async {
     final root = await Directory.systemTemp.createTemp();
     addTearDown(() => root.delete(recursive: true));
-    final store = Checkpoints(root);
+    final store = Checkpoints.synthetic(root);
     final api = CompanionApi(store);
     addTearDown(api.dispose);
     await _configure(api, 11434);
@@ -216,7 +216,7 @@ void main() {
       final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       final port = server.port;
       await server.close(force: true);
-      final api = CompanionApi(Checkpoints(root));
+      final api = CompanionApi(Checkpoints.synthetic(root));
       addTearDown(api.dispose);
       await _configure(api, port);
       expect(await api.suggest(HelpGoal.amount), isNull);

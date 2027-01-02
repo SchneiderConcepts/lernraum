@@ -91,10 +91,10 @@ void main() {
       bool enrolled = true,
       String version = '1',
     }) async {
-      final settings = Checkpoints(root);
+      final settings = Checkpoints.synthetic(root);
       await settings.load();
-      final app = AppController(
-        ProfileStore(root),
+      final app = AppController.synthetic(
+        ProfileStore.synthetic(root),
         _Writer(),
         [first, second],
         companionSettings: settings,
@@ -295,10 +295,12 @@ void main() {
       final root = Directory.systemTemp.createTempSync('practice-story-theme-');
       addTearDown(() => root.deleteSync(recursive: true));
       final vault = ReportVault(root);
-      final controller = AppController(ProfileStore(root), vault.childWriter, [
-        first,
-        second,
-      ], companionSettings: Checkpoints(root));
+      final controller = AppController.synthetic(
+        ProfileStore.synthetic(root),
+        vault.childWriter,
+        [first, second],
+        companionSettings: Checkpoints.synthetic(root),
+      );
       addTearDown(controller.dispose);
       await tester.runAsync(
         () => controller.designWorld(
@@ -354,10 +356,11 @@ void main() {
       addTearDown(() => root.deleteSync(recursive: true));
       final vault = ReportVault(root);
       final gate = GuardianController(vault, approve: (_) async => true);
-      final controller = AppController(ProfileStore(root), vault.childWriter, [
-        first,
-        second,
-      ]);
+      final controller = AppController.synthetic(
+        ProfileStore.synthetic(root),
+        vault.childWriter,
+        [first, second],
+      );
       addTearDown(controller.dispose);
 
       controller.seedRouting(first.id, [

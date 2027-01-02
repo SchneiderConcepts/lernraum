@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:cryptography/cryptography.dart';
 
+import '../model/session_access.dart';
 import '../model/learning_observation.dart';
 import '../services/observation_writer.dart';
 import 'vault_cryptography.dart';
@@ -32,8 +34,11 @@ final class ReportVault {
   GuardianSession? _session;
   String? _pendingCode;
 
-  ObservationWriter get childWriter =>
-      _EncryptedObservationWriter(_files, _crypto);
+  ObservationWriter writerFor(ProfileGrant grant) =>
+      _EncryptedObservationWriter(_files, _crypto, grant);
+  ObservationWriter get childWriter => !kDebugMode
+      ? throw StateError("Grant required")
+      : _EncryptedObservationWriter(_files, _crypto);
 
   Future<bool> isEnrolled() => _files.enrollment.exists();
 
@@ -372,12 +377,20 @@ final class GuardianSession {
 }
 
 final class _EncryptedObservationWriter implements ObservationWriter {
-  _EncryptedObservationWriter(this._files, this._crypto);
+  _EncryptedObservationWriter(this._files, this._crypto, [this._grant]);
+  final ProfileGrant? _grant;
   final _ReportFiles _files;
   final VaultCryptography _crypto;
 
   @override
   Future<void> record(String profileId, LearningObservation observation) async {
+    void validate() {
+      if (_grant == null) return;
+      _grant.requireProfile(profileId);
+      if (_grant.guardian) throw StateError('Learner required');
+    }
+
+    validate();
     if (!const {
       'guided',
       'practice',
@@ -386,14 +399,17 @@ final class _EncryptedObservationWriter implements ObservationWriter {
       return;
     }
     if (!await _files.enrollment.exists()) return;
+    validate();
     // Read the active recipient and append under the same lock as rotation.
     await _files.exclusiveJournal(() async {
+      validate();
       final enrollment = await _files.readEnrollment();
       if (enrollment == null) return;
       final envelope = await _crypto.seal({
         'profile': profileId,
         'event': observation.toJson(),
       }, _crypto.recipient(enrollment));
+      validate();
       await _files.append(_ReportFiles.generationOf(enrollment), envelope);
     });
   }

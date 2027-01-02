@@ -124,6 +124,11 @@ class _VoicePreviewState extends State<VoicePreview> {
 }
 
 class ReadAloud extends StatefulWidget {
+  static Future<void> stopSession() async {
+    _ReadAloudState._generation++;
+    await _ReadAloudState._owner?._cancelSpeech();
+  }
+
   const ReadAloud(
     this.passage, {
     super.key,

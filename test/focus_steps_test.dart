@@ -207,11 +207,13 @@ void main() {
     final root = Directory.systemTemp.createTempSync('focus-');
     addTearDown(() => root.deleteSync(recursive: true));
     const other = LearnerProfile(id: 'other', name: 'See', grade: 2);
-    final settings = Checkpoints(root);
-    final app = AppController(ProfileStore(root), _Writer(), [
-      _profile,
-      other,
-    ], companionSettings: settings);
+    final settings = Checkpoints.synthetic(root);
+    final app = AppController.synthetic(
+      ProfileStore.synthetic(root),
+      _Writer(),
+      [_profile, other],
+      companionSettings: settings,
+    );
     addTearDown(app.dispose);
     await t.runAsync(() => app.savePreferences(_profile.id, _preferences));
     await t.pumpWidget(

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../infrastructure/profile_store.dart';
+import '../model/session_access.dart';
 import '../infrastructure/checkpoints.dart';
 import '../model/companion_identity.dart';
 import '../model/learning_progress.dart';
@@ -16,7 +17,7 @@ import '../model/spelling_notebook.dart';
 import '../services/observation_writer.dart';
 
 final class AppController extends ChangeNotifier {
-  AppController(
+  AppController.synthetic(
     this._store,
     this._writer,
     List<LearnerProfile> profiles, {
@@ -25,20 +26,73 @@ final class AppController extends ChangeNotifier {
     this._companionSettings,
     this.enrolled = false,
   }) : _profiles = List.unmodifiable(profiles),
-       _selected = profiles.firstOrNull;
+       _selected = profiles.firstOrNull,
+       _grant = null,
+       _handoff = null,
+       exitSession = null {
+    if (!kDebugMode) throw StateError('Test fixture unavailable');
+  }
+
+  AppController.authorized(
+    this._store,
+    this._writer,
+    List<LearnerProfile> profiles,
+    ProfileGrant grant, {
+    required this.rules,
+    required this.checkpoints,
+    required Checkpoints companionSettings,
+    required this.enrolled,
+    required this.exitSession,
+    required this._handoff,
+  }) : _grant = grant,
+       _companionSettings = companionSettings,
+       _profiles = List.unmodifiable(profiles),
+       _selected = grant.guardian ? null : profiles.single {
+    if (_handoff == null ||
+        exitSession == null ||
+        !grant.valid ||
+        !_store.boundTo(grant) ||
+        checkpoints?.boundTo(grant) != true ||
+        !companionSettings.boundTo(grant) ||
+        profiles.any((p) => !grant.allows(p.id))) {
+      throw StateError('Invalid scope');
+    }
+  }
+  final ProfileGrant? _grant;
+  final VoidCallback? exitSession;
+  final void Function(LearnerProfile, String?, String?)? _handoff;
+  bool get _live => _grant?.valid ?? true;
+  bool get canManage => _grant?.guardian ?? true;
+  bool canLearn(String id) =>
+      _grant == null || (_grant.valid && _grant.profileId == id);
+  bool get rosterOnly => _grant?.guardian ?? false;
+  void _admin() => _grant?.requireGuardian();
+  Future<void> drain() async {
+    await _profileTail;
+    await _tail;
+    await checkpoints?.flushed;
+    await _preferenceStore?.flushed;
+  }
+
+  @override
+  void notifyListeners() {
+    if (_live) super.notifyListeners();
+  }
 
   final ProfileStore _store;
   final ObservationWriter _writer;
 
   List<LearnerProfile> _profiles;
   LearnerProfile? _selected;
-  List<LearnerProfile> get profiles => _profiles;
-  LearnerProfile? get selected => _selected;
+  List<LearnerProfile> get profiles => _live ? _profiles : const [];
+  LearnerProfile? get selected => _live ? _selected : null;
   final _removals = <String>{};
   Future<void> _profileTail = Future.value();
 
   bool _isAvailable(String id) =>
-      !_removals.contains(id) && _profiles.any((profile) => profile.id == id);
+      _live &&
+      !_removals.contains(id) &&
+      _profiles.any((profile) => profile.id == id);
 
   final Checkpoints? _companionSettings;
   bool get canPersonalizeCompanion => _companionSettings != null;
@@ -59,6 +113,9 @@ final class AppController extends ChangeNotifier {
   }
 
   ProfilePreferences preferencesFor(String? profileId) {
+    if (!_live || (profileId != null && !(_grant?.allows(profileId) ?? true))) {
+      return ProfilePreferences.defaultValues;
+    }
     ProfilePreferences? read(String key) {
       final stored = _preferenceStore?.read(key, _appearance);
       return _pendingPreferences[key] ??
@@ -74,6 +131,7 @@ final class AppController extends ChangeNotifier {
     String? profileId,
     ProfilePreferences value,
   ) async {
+    if (profileId == null) _admin();
     if (profileId != null && !_isAvailable(profileId)) return;
     final key = profileId ?? _deviceSettings;
     final store = _preferenceStore;
@@ -167,6 +225,7 @@ final class AppController extends ChangeNotifier {
     String profileId,
     ProfilePersonalization value,
   ) async {
+    _admin();
     final settings = _preferenceStore;
     if (settings == null) throw StateError('Profile settings unavailable');
     await settings.saveProfileSettings(profileId, value.toMap());
@@ -280,7 +339,14 @@ final class AppController extends ChangeNotifier {
         notifyListeners();
       });
 
-  void select(LearnerProfile profile) {
+  void select(LearnerProfile profile, {String? subject, String? competency}) {
+    _admin();
+    if (_handoff != null) {
+      if (_isAvailable(profile.id) && _profiles.contains(profile)) {
+        _handoff(profile, subject, competency);
+      }
+      return;
+    }
     if (_selected == profile || !_profiles.contains(profile)) return;
     _selected = profile;
     notifyListeners();
@@ -292,6 +358,7 @@ final class AppController extends ChangeNotifier {
     Future<void> Function(String)? prepare,
     bool? focusSteps,
   ]) => _changeProfiles(() async {
+    _admin();
     final trimmed = name.trim();
     if (trimmed.isEmpty || trimmed.length > 32 || grade < 1 || grade > 4) {
       throw const FormatException('Invalid learning profile');
@@ -300,8 +367,9 @@ final class AppController extends ChangeNotifier {
     final updated = [..._profiles, profile];
     try {
       final preferences = preferencesFor(null).copyWith(focusSteps: focusSteps);
-      if (_preferenceStore == null)
+      if (_preferenceStore == null) {
         _pendingPreferences[profile.id] = preferences;
+      }
       await _preferenceStore?.save(
         profile.id,
         _appearance,
@@ -315,12 +383,13 @@ final class AppController extends ChangeNotifier {
       rethrow;
     }
     _profiles = List.unmodifiable(updated);
-    _selected = profile;
+    if (_grant == null) _selected = profile;
     notifyListeners();
   });
 
   Future<void> changeGrade(String id, int grade, bool Function() permitted) =>
       _changeProfiles(() async {
+        _admin();
         if (!_isAvailable(id) || !permitted()) {
           throw StateError('Profile unavailable');
         }
@@ -340,6 +409,7 @@ final class AppController extends ChangeNotifier {
     Future<void> Function() removeReport,
   ) async {
     if (!_isAvailable(id)) throw StateError('Profile unavailable');
+    _admin();
     _removals.add(id);
     try {
       await _changeProfiles(() async {
@@ -356,7 +426,7 @@ final class AppController extends ChangeNotifier {
         final updated = _profiles.where((profile) => profile.id != id).toList();
         await _store.save(updated);
         _profiles = List.unmodifiable(updated);
-        if (_selected?.id == id) _selected = _profiles.firstOrNull;
+        if (_selected?.id == id) _selected = null;
       });
     } finally {
       _removals.remove(id);
@@ -365,7 +435,10 @@ final class AppController extends ChangeNotifier {
   }
 
   Future<void> _changeProfiles(Future<void> Function() action) {
-    final write = _profileTail.then((_) => action());
+    final write = _profileTail.then((_) {
+      if (!_live) throw StateError('Expired');
+      return action();
+    });
     _profileTail = write.catchError((Object _) {});
     return write;
   }
@@ -378,6 +451,7 @@ final class AppController extends ChangeNotifier {
   static const _planArea = 'practicePlan';
 
   FoundationRouting routing(String id) {
+    _grant?.requireProfile(id);
     if (!_routing.containsKey(id)) {
       final foundation = _routing[id] = FoundationRouting(rules);
       final practice = _practiceRouting[id] = PracticeRouting(rules);
@@ -417,7 +491,7 @@ final class AppController extends ChangeNotifier {
   final _practiceRouting = <String, PracticeRouting>{};
 
   PracticePrompt? suggestPractice(String id, Iterable<String> available) {
-    if (!_isAvailable(id)) return null;
+    if (!canLearn(id) || !_isAvailable(id)) return null;
     routing(id);
     return _practiceRouting[id]!.suggest(available);
   }
@@ -428,6 +502,7 @@ final class AppController extends ChangeNotifier {
     Iterable<String> Function(LearningObservation)? variants,
   }) async {
     if (!_isAvailable(id)) return;
+    _admin();
     _routing[id] = FoundationRouting(rules)..seed(events);
     _practiceRouting[id] = PracticeRouting(rules);
     for (final event in events) {
@@ -449,6 +524,7 @@ final class AppController extends ChangeNotifier {
   final _roundDrafts = <(String, String), Map<String, dynamic>>{};
 
   String? lastLesson(LearnerProfile p) {
+    if (!_live) return null;
     final key = (p.id, p.grade);
     if (_lastLessons.containsKey(key)) return _lastLessons[key];
     final area = checkpoints?.read(p.id, p.draftArea('lastLesson'))?['area'];
@@ -467,9 +543,10 @@ final class AppController extends ChangeNotifier {
   }
 
   // Unsubmitted answers only live in memory, separate from persisted checkpoints.
-  Map<String, dynamic>? roundDraft(LearnerProfile p, String area) =>
-      _roundDrafts[(p.id, p.draftArea(area))] ??
-      checkpoints?.read(p.id, p.draftArea(area));
+  Map<String, dynamic>? roundDraft(LearnerProfile p, String area) => !_live
+      ? null
+      : _roundDrafts[(p.id, p.draftArea(area))] ??
+            checkpoints?.read(p.id, p.draftArea(area));
 
   void rememberRound(
     LearnerProfile p,
@@ -488,7 +565,7 @@ final class AppController extends ChangeNotifier {
   }
 
   void saveDraft(String id, String area, Map<String, dynamic>? data) {
-    if (!_isAvailable(id)) return;
+    if (!canLearn(id) || !_isAvailable(id)) return;
     checkpoints?.save(id, area, data).catchError((Object _) {
       draftFailed = true;
       notifyListeners();
@@ -543,8 +620,9 @@ final class AppController extends ChangeNotifier {
 
   final _recentAttempts = <String, Set<(String, String)>>{};
   Future<void> _advanceDino(String id, [int? index]) async {
-    if (!_isAvailable(id) || _companionSettings == null || worldFor(id).quiet)
+    if (!_isAvailable(id) || _companionSettings == null || worldFor(id).quiet) {
       return;
+    }
     final paths = _adventures(id);
     final scene = worldFor(id).scene;
     final old = paths.inWorld(scene);
@@ -576,14 +654,16 @@ final class AppController extends ChangeNotifier {
     Iterable<String> practiceVariants = const [],
     void Function(Discovery)? onDiscovery,
   }) {
-    if (!_isAvailable(profileId)) return Future.value();
+    if (!canLearn(profileId) || !_isAvailable(profileId)) return Future.value();
     final dated = LearningObservation.fromJson({
       ...event.toJson(),
       'day': event.day ?? LearningObservation.today(),
       'rules': rules.version,
     });
     final write = _tail.then((_) async {
+      if (!_live) return;
       await _writer.record(profileId, dated);
+      if (!_live) return;
       if (dated.answered &&
           dated.correct &&
           dated.mode != 'exploration' &&
@@ -599,6 +679,7 @@ final class AppController extends ChangeNotifier {
           }
         }
       }
+      if (!_live) return;
       routing(profileId).observe(dated);
       _practiceRouting[profileId]!.observe(dated, variants: practiceVariants);
       if (dated.answered && dated.mode != 'exploration') {

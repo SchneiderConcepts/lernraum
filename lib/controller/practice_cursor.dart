@@ -9,6 +9,7 @@ class PracticeCursor {
   final _entries = <String, Map<String, dynamic>>{};
   Map<String, dynamic> load(String key) {
     final p = profile;
+    if (p != null && app?.canLearn(p.id) == false) return const {};
     return _entries[key] ??
         (p == null
             ? null
@@ -22,8 +23,9 @@ class PracticeCursor {
   }
 
   void save(String key, Map<String, dynamic> entry) {
-    _entries[key] = entry;
     final p = profile;
+    if (p != null && app?.canLearn(p.id) == false) return;
+    _entries[key] = entry;
     if (p != null) {
       app?.saveDraft(p.id, p.draftArea('practice-$key'), entry);
     }

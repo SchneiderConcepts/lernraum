@@ -49,9 +49,12 @@ void main() {
           final root = Directory.systemTemp.createTempSync('home-sizes-');
           addTearDown(() => root.deleteSync(recursive: true));
           const p = LearnerProfile(id: 'demo', name: 'Melodie', grade: 1);
-          final app = AppController(ProfileStore(root), _Writer(), [
-            p,
-          ], companionSettings: Checkpoints(root));
+          final app = AppController.synthetic(
+            ProfileStore.synthetic(root),
+            _Writer(),
+            [p],
+            companionSettings: Checkpoints.synthetic(root),
+          );
           addTearDown(app.dispose);
           for (final size in [100, 150]) {
             await t.runAsync(
@@ -167,9 +170,12 @@ void main() {
       final root = Directory.systemTemp.createTempSync('music-subjects-');
       addTearDown(() => root.deleteSync(recursive: true));
       const p = LearnerProfile(id: 'demo', name: 'Melodie', grade: 2);
-      final app = AppController(ProfileStore(root), _Writer(), [
-        p,
-      ], companionSettings: Checkpoints(root));
+      final app = AppController.synthetic(
+        ProfileStore.synthetic(root),
+        _Writer(),
+        [p],
+        companionSettings: Checkpoints.synthetic(root),
+      );
       addTearDown(app.dispose);
       await t.runAsync(
         () => app.designWorld(
@@ -247,7 +253,11 @@ void main() {
       addTearDown(() => root.deleteSync(recursive: true));
       final p = LearnerProfile(id: 'demo$i', name: name, grade: 1);
       final writer = _Writer();
-      final app = AppController(ProfileStore(root), writer, [p]);
+      final app = AppController.synthetic(
+        ProfileStore.synthetic(root),
+        writer,
+        [p],
+      );
       addTearDown(app.dispose);
       await t.runAsync(
         () => app.savePreferences(
@@ -365,9 +375,12 @@ void main() {
       final root = Directory.systemTemp.createTempSync('math-trail-');
       addTearDown(() => root.deleteSync(recursive: true));
       const p = LearnerProfile(id: 'demo', name: 'See', grade: 1);
-      final app = AppController(ProfileStore(root), _Writer(), [
-        p,
-      ], companionSettings: Checkpoints(root));
+      final app = AppController.synthetic(
+        ProfileStore.synthetic(root),
+        _Writer(),
+        [p],
+        companionSettings: Checkpoints.synthetic(root),
+      );
       addTearDown(app.dispose);
       await t.runAsync(
         () => app.savePreferences(
@@ -425,17 +438,19 @@ void main() {
       final dir = await Directory.systemTemp.createTemp('rehearsal-restart-');
       addTearDown(() => dir.delete(recursive: true));
       const p = LearnerProfile(id: 'demo', name: 'Moos', grade: 1);
-      final store = ProfileStore(dir);
+      final store = ProfileStore.synthetic(dir);
       await store.save([p]);
-      final drafts = Checkpoints(dir);
-      final app = AppController(store, _Writer(), [p], checkpoints: drafts);
+      final drafts = Checkpoints.synthetic(dir);
+      final app = AppController.synthetic(store, _Writer(), [
+        p,
+      ], checkpoints: drafts);
       app.rememberRound(p, 'math', {'pendingNumber': '7'});
       await drafts.save(p.id, 'math', {'attemptId': 'one'});
       expect(app.roundDraft(p, 'math')?['pendingNumber'], '7');
       app.dispose();
-      final reloaded = Checkpoints(dir);
+      final reloaded = Checkpoints.synthetic(dir);
       await reloaded.load();
-      final after = AppController(
+      final after = AppController.synthetic(
         store,
         _Writer(),
         await store.read(),
@@ -547,7 +562,11 @@ void main() {
       addTearDown(() => root.deleteSync(recursive: true));
       const p = LearnerProfile(id: 'moon', name: 'Mond', grade: 1);
       final writer = _Writer();
-      final app = AppController(ProfileStore(root), writer, [p]);
+      final app = AppController.synthetic(
+        ProfileStore.synthetic(root),
+        writer,
+        [p],
+      );
       addTearDown(app.dispose);
       await app.savePreferences(
         p.id,

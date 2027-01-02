@@ -63,12 +63,14 @@ void main() {
       final root = Directory.systemTemp.createTempSync('text-preferences');
       addTearDown(() => root.deleteSync(recursive: true));
       final vault = ReportVault(root);
-      final controller = AppController(ProfileStore(root), vault.childWriter, [
-        const LearnerProfile(id: 'demo', name: 'Wolke', grade: 1),
-      ]);
+      final controller = AppController.synthetic(
+        ProfileStore.synthetic(root),
+        vault.childWriter,
+        [const LearnerProfile(id: 'demo', name: 'Wolke', grade: 1)],
+      );
       addTearDown(controller.dispose);
 
-      final settings = Checkpoints(root);
+      final settings = Checkpoints.synthetic(root);
       await tester.runAsync(
         () => settings.save('app', 'appearance', {'theme': 'dark'}),
       );
@@ -120,7 +122,7 @@ void main() {
       expect(tester.takeException(), isNull);
 
       final restored = (await tester.runAsync(() async {
-        final store = Checkpoints(root);
+        final store = Checkpoints.synthetic(root);
         await store.load();
         return store;
       }))!;

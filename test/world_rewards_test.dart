@@ -30,11 +30,13 @@ void main() {
   test('Encrypted transfer preserves adventure, purchases and balance without credit identifiers', () async {
     final root = await Directory.systemTemp.createTemp('adventure-transfer');
     addTearDown(() => root.delete(recursive: true));
-    final settings = Checkpoints(root);
-    final app = AppController(ProfileStore(root), _NoReport(), [
-      _first,
-      _second,
-    ], companionSettings: settings);
+    final settings = Checkpoints.synthetic(root);
+    final app = AppController.synthetic(
+      ProfileStore.synthetic(root),
+      _NoReport(),
+      [_first, _second],
+      companionSettings: settings,
+    );
     addTearDown(app.dispose);
     await app.finishDino(_first.id, 3);
     for (var n = 0; n < 5; n++) {
@@ -88,13 +90,13 @@ void main() {
     () async {
       final directory = await Directory.systemTemp.createTemp('world-rewards');
       addTearDown(() => directory.delete(recursive: true));
-      AppController appWith(Checkpoints settings) => AppController(
-        ProfileStore(directory),
+      AppController appWith(Checkpoints settings) => AppController.synthetic(
+        ProfileStore.synthetic(directory),
         _NoReport(),
         [_first, _second],
         companionSettings: settings,
       );
-      final app = appWith(Checkpoints(directory));
+      final app = appWith(Checkpoints.synthetic(directory));
       addTearDown(app.dispose);
       await Future.wait([
         app.creditLearningUnit(_first.id, 'demo-unit'),
@@ -107,7 +109,7 @@ void main() {
       expect(app.rewardsFor(_first.id).owned, isEmpty);
       await app.selectWorldReward(_first.id, WorldReward.camera);
       await app.selectWorldReward(_first.id, WorldReward.camera);
-      final settings = Checkpoints(directory);
+      final settings = Checkpoints.synthetic(directory);
       await settings.load();
       final restarted = appWith(settings);
       addTearDown(restarted.dispose);

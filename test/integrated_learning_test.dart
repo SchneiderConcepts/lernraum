@@ -156,9 +156,9 @@ void main() {
       ..selectMode(WorkshopMode.practice)
       ..guidance(1)
       ..draftAnswer = '13';
-    await Checkpoints(root).save('a', 'number', w.checkpoint);
+    await Checkpoints.synthetic(root).save('a', 'number', w.checkpoint);
     w.dispose();
-    final restored = Checkpoints(root);
+    final restored = Checkpoints.synthetic(root);
     await restored.load();
     expect(restored.read('b', 'number'), isNull);
     final next = create(restored.read('a', 'number'));
@@ -181,9 +181,11 @@ void main() {
       final root = Directory.systemTemp.createTempSync('offline-menu');
       addTearDown(() => root.deleteSync(recursive: true));
       final vault = ReportVault(root);
-      final controller = AppController(ProfileStore(root), vault.childWriter, [
-        profile,
-      ]);
+      final controller = AppController.synthetic(
+        ProfileStore.synthetic(root),
+        vault.childWriter,
+        [profile],
+      );
       await tester.pumpWidget(
         LernraumApp(
           controller: controller,
@@ -215,9 +217,11 @@ void main() {
     final root = Directory.systemTemp.createTempSync('theme-preference');
     addTearDown(() => root.deleteSync(recursive: true));
     final vault = ReportVault(root);
-    final controller = AppController(ProfileStore(root), vault.childWriter, [
-      profile,
-    ]);
+    final controller = AppController.synthetic(
+      ProfileStore.synthetic(root),
+      vault.childWriter,
+      [profile],
+    );
     addTearDown(controller.dispose);
     Widget app([Checkpoints? settings]) => LernraumApp(
       controller: controller,
@@ -235,7 +239,7 @@ void main() {
         Theme.of(tester.element(find.text('Was möchtest du ausprobieren?')))
             .brightness;
     expect(brightness(), Brightness.dark);
-    final restored = Checkpoints(root);
+    final restored = Checkpoints.synthetic(root);
     File('${root.path}/workspace.json').writeAsStringSync(
       jsonEncode({
         'version': 1,

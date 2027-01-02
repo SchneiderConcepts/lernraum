@@ -87,11 +87,13 @@ void main() {
         'learning-world-',
       );
       addTearDown(() => directory.delete(recursive: true));
-      final settings = Checkpoints(directory);
-      final app = AppController(ProfileStore(directory), _LocalOnly(), [
-        _first,
-        _second,
-      ], companionSettings: settings);
+      final settings = Checkpoints.synthetic(directory);
+      final app = AppController.synthetic(
+        ProfileStore.synthetic(directory),
+        _LocalOnly(),
+        [_first, _second],
+        companionSettings: settings,
+      );
       await Future.wait([
         app.designWorld(
           _first.id,
@@ -104,12 +106,14 @@ void main() {
         app.rememberDiscovery(_second.id, Discovery.reading),
       ]);
 
-      final reopened = Checkpoints(directory);
+      final reopened = Checkpoints.synthetic(directory);
       await reopened.load();
-      final restored = AppController(ProfileStore(directory), _LocalOnly(), [
-        _first,
-        _second,
-      ], companionSettings: reopened);
+      final restored = AppController.synthetic(
+        ProfileStore.synthetic(directory),
+        _LocalOnly(),
+        [_first, _second],
+        companionSettings: reopened,
+      );
       expect(restored.worldFor(_first.id).toMap(), {
         'decoration': 'lantern',
         'interest': 'music',

@@ -19,8 +19,8 @@ void main() {
     addTearDown(() => directory.deleteSync(recursive: true));
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     final vault = ReportVault(directory);
-    final controller = AppController(
-      ProfileStore(directory),
+    final controller = AppController.synthetic(
+      ProfileStore.synthetic(directory),
       vault.childWriter,
       [],
     );

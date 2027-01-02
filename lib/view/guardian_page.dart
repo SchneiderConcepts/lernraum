@@ -34,6 +34,7 @@ class GuardianPage extends StatefulWidget {
     this.personalization,
     this.restorePersonalization,
     this.initialProfile,
+    this.requireSelection = false,
     this.settings,
     this.crossingTasks = const {},
     this.practiceTopics,
@@ -58,6 +59,7 @@ class GuardianPage extends StatefulWidget {
   final ProgressRules rules;
   final Map<String, String> labels;
   final List<LearnerProfile> profiles;
+  final bool requireSelection;
   final Map<String, String> competencies;
   final LearnerProfile? initialProfile;
   final Widget? settings;
@@ -132,7 +134,9 @@ class _GuardianPageState extends State<GuardianPage> {
     _available = widget.controller.isEnrolled();
     _recoveryAvailable = _checkRecovery();
     _profiles = widget.profiles;
-    _profile = widget.initialProfile ?? _profiles.firstOrNull;
+    _profile =
+        widget.initialProfile ??
+        (widget.requireSelection ? null : _profiles.firstOrNull);
     _lifecycle = AppLifecycleListener(
       onInactive: _inactive,
       onResume: _resume,
@@ -211,11 +215,9 @@ class _GuardianPageState extends State<GuardianPage> {
       _profiles = remaining;
       if (_profile?.id == id) {
         _pendingGrade = null;
-        _profile = remaining.firstOrNull;
-        final next = _profile;
-        _report = next != null && widget.controller.isUnlocked
-            ? _read(next.id)
-            : null;
+        _profile = null;
+        _archiveOpen = false;
+        _report = null;
       }
       if (widget.controller.isUnlocked) _notice = MaintenanceText.profileDone;
     });
@@ -553,7 +555,7 @@ class _GuardianPageState extends State<GuardianPage> {
         label: Text(AppText.lock),
       ),
       const SizedBox(height: 16),
-      if (_profile == null)
+      if (_profiles.isEmpty)
         Text(AppText.noProfile)
       else ...[
         DropdownMenu<LearnerProfile>(
@@ -576,6 +578,8 @@ class _GuardianPageState extends State<GuardianPage> {
           },
         ),
         const SizedBox(height: 16),
+      ],
+      if (_profile != null) ...[
         if (!_archiveOpen && widget.changeGrade != null) ...[
           Wrap(
             spacing: 12,

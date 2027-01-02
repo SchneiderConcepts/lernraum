@@ -30,11 +30,11 @@ void main() {
   ];
   setUp(() {
     dir = Directory.systemTemp.createTempSync('dino-path');
-    app = AppController(
-      ProfileStore(dir),
+    app = AppController.synthetic(
+      ProfileStore.synthetic(dir),
       _Writer(),
       profiles,
-      companionSettings: Checkpoints(dir),
+      companionSettings: Checkpoints.synthetic(dir),
     );
   });
   tearDown(() {
@@ -62,7 +62,7 @@ void main() {
         expect(app.dinoFor('a').stage, ((i + 2) ~/ 3).clamp(0, 5));
       }
       expect(app.dinoFor('b').steps, 0);
-      final saved = Checkpoints(dir);
+      final saved = Checkpoints.synthetic(dir);
       await saved.load();
       expect(Dino.read(saved.read('a', 'dino')).done, 32767);
     },
@@ -87,10 +87,10 @@ void main() {
     await app.finishDino('a', 3);
     await change('music');
     expect(app.dinoFor('a').done, 32767);
-    final settings = Checkpoints(dir);
+    final settings = Checkpoints.synthetic(dir);
     await settings.load();
-    final restored = AppController(
-      ProfileStore(dir),
+    final restored = AppController.synthetic(
+      ProfileStore.synthetic(dir),
       _Writer(),
       profiles,
       companionSettings: settings,

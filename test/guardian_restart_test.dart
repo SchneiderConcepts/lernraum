@@ -48,7 +48,7 @@ void main() {
     credentials = File('${reports.path}/guardian.json');
     oldJournal = File('${reports.path}/observations.jsonl');
     profiles = File('${root.path}/profiles.json');
-    final store = ProfileStore(root);
+    final store = ProfileStore.synthetic(root);
     final profile = store.create('Wolke', 2);
     profileId = profile.id;
     await store.save([profile]);
@@ -108,7 +108,7 @@ void main() {
         final code = await guardian.beginNewReport('Check');
         await guardian.saveNewReport(code);
         await guardian.unlock(code);
-        return ProfileStore(root).read();
+        return ProfileStore.synthetic(root).read();
       });
       Future<void> waitFor(String label) async {
         for (var i = 0; i < 120 && find.text(label).evaluate().isEmpty; i++) {
@@ -281,7 +281,9 @@ void main() {
         return true;
       },
     );
-    final profiles = await tester.runAsync(() => ProfileStore(root).read());
+    final profiles = await tester.runAsync(
+      () => ProfileStore.synthetic(root).read(),
+    );
     Future<void> waitFor(String label) async {
       for (var i = 0; i < 80 && find.text(label).evaluate().isEmpty; i++) {
         await tester.runAsync(

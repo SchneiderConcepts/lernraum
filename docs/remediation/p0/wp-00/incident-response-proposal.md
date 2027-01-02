@@ -1,0 +1,24 @@
+# WP-00 · Two-person incident response
+
+**HOLD · SEC-03, SEC-04, LEG-01/02, CI-01/02, REL-02.** Proposed procedure only. No incident asserted or exercise conducted.
+
+## Prepare before operation
+
+Maintainers approve a primary duty coordinator for intake, containment and escalation and a backup who acknowledges handoff, takes over on absence and verifies remediation. Keep a private roster with coverage, secure fallback, authorized controller and institutional contacts, counsel, release custodian and independent support. Test both routes before sessions. If neither operator is reachable, suspend sessions. Operational duties do not establish legal roles.
+
+README.md line 13 directs confidential security reports to the contact form and excludes personal child details. Request only a neutral summary and safe return channel. Establish a verified confidential handoff before details. No public issues, screenshots, child records, keys or reproduction details. Verify website/mail handling under SEC-04 before using it for pilot intake. Provide a separately verified private channel to supervisors in advance.
+
+`.github/workflows/ci.yml` defines scheduled and change checks including OSV on pubspec.lock, redacted Gitleaks and Dart SBOM. `prototype.yml` includes npm audit, Gitleaks and npm SBOM. Follow prototype/docs/entwicklung-und-qualitaet.md for private advisory tracking. Review failed, missing and stale runs as well as alerts. Reconcile native dependencies and installed versions separately. A configured job supplies no evidence of current results.
+
+## Runbook
+
+1. **Receive and classify.** Log private ID, UTC receipt and awareness times, source, affected version/digest and confidence. Distinguish exposure, loss or corruption of data, product vulnerability, compromised distribution and harmful learning behavior. Treat suspected child exposure, unsafe content, exposed credentials or suspect binaries as urgent. Pause impacted use and escalate immediately while facts are incomplete. For an advisory without observed impact assign applicability review, mitigation owner and next check. Record rationale and expiry for exceptions.
+2. **Contain.** Stop sessions and promotion, isolate affected installations, secure devices and suspend affected transfer or contact channels. Coordinate credential revocation or rollback with authorized custodians. Preserve evidence before destructive steps where safe. Do not copy learner files into tickets or install a version that revives withdrawn data.
+3. **Preserve minimally.** Keep sanitized timeline, artifact hashes, scanner IDs, configuration and access history in restricted storage. Record collector role, source, time, integrity check, access and disposition. Obtain authority for any necessary sensitive evidence, minimize it and set review/deletion triggers. Reproduce only with fictional fixtures.
+4. **Escalate.** Promptly involve the designated controller, privacy contact, counsel and institution as applicable. Evaluate confidentiality, integrity, availability, child impact, affected extent and mitigations. Determine processor escalation, authority and affected-person communication separately from product, channel and school obligations. Use the [authority references](external-review-checklists.md#authority-references-checked-2027-01-02). Establish applicable clocks immediately with accountable owners. Do not wait for full technical diagnosis.
+5. **Record each decision privately.** Capture facts and unknowns, legal role, applicable rule and trigger time, risk analysis, recipient, notify/defer/no-notification rationale, accountable decision, calculated deadline if applicable, dispatch evidence, reasons for delay, accessible family wording, follow-up owner and reassessment time. Preserve dated decisions even when no message is required.
+6. **Verify and recover.** Reproduce with markers, review fix, rerun affected regression, device and scanner checks. Backup verifies clean artifact, signer, rollback and containment. Obtain independent specialist retest and renewed affected gate decisions before resuming. Record residual risk, lessons, actions, evidence disposal and reporter follow-up through approved channels.
+
+## Acceptance rehearsal
+
+Use an isolated fictional rehearsal sandbox. Simulate a sibling marker reappearing after restore while the primary is unavailable. Inject a missing scan and a mismatched candidate digest. Backup must take ownership, stop distribution, preserve minimal evidence, reach simulated controller and counsel, record separate dated notification decisions and reject the wrong artifact. Swap roles for retest and verify clean restore and rollback. Use mock destinations only. Require counsel review of timeline, trigger analysis and remaining gaps. Failed routing, public data, missing decisions or unverified recovery keep the gate blocked.

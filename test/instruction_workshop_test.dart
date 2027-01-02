@@ -29,11 +29,13 @@ void main() {
     final directory = Directory.systemTemp.createTempSync('instruction-draft');
     addTearDown(() => directory.deleteSync(recursive: true));
     final vault = ReportVault(directory);
-    final drafts = Checkpoints(directory);
-    final app = AppController(ProfileStore(directory), vault.childWriter, [
-      child,
-      other,
-    ], checkpoints: drafts);
+    final drafts = Checkpoints.synthetic(directory);
+    final app = AppController.synthetic(
+      ProfileStore.synthetic(directory),
+      vault.childWriter,
+      [child, other],
+      checkpoints: drafts,
+    );
     await tester.pumpWidget(
       LernraumApp(
         controller: app,

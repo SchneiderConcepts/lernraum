@@ -1,0 +1,571 @@
+{
+  "schemaVersion": 1,
+  "audit": {
+    "date": "2027-01-02",
+    "branch": "codex/lernwelten-faecherpfad",
+    "commit": "05d0dfba736e639733e5415b7199e5aef865ce74",
+    "version": "0.9.4+17"
+  },
+  "findings": [
+    {
+      "id": "ARCH-01",
+      "title": "Layer exceptions need a narrow contract",
+      "domain": "A",
+      "severity": "LOW",
+      "priority": "P2",
+      "status": "partial",
+      "evidence": [
+        "tool/check_native_boundaries.py:14-72",
+        "lib/main.dart:50-125"
+      ],
+      "tests": [
+        "test/integrated_learning_test.dart"
+      ],
+      "documentation": "docs/konzept-und-entscheidungen.md",
+      "description": "Three allowed view adapters couple presentation to speech and model infrastructure",
+      "impact": "A future change could expand UI authority",
+      "mitigations": "Import checks and child writer separation",
+      "remediation": "Document permitted operations and test forbidden imports and capabilities",
+      "owner": "Flutter maintainer",
+      "dependencies": "Adapter inventory",
+      "effort": "S",
+      "acceptanceCriteria": "Negative fixtures fail the check and child routes cannot read reports",
+      "independentValidation": "Peer architecture review",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "PRIV-01",
+      "title": "Shared-device profile privacy",
+      "domain": "B",
+      "severity": "HIGH",
+      "priority": "P0",
+      "status": "partial",
+      "evidence": [
+        "lib/infrastructure/profile_store.dart:7-43",
+        "lib/controller/app_controller.dart:100-148",
+        "lib/infrastructure/checkpoints.dart:9-69"
+      ],
+      "tests": [
+        "test/spelling_notebook_test.dart"
+      ],
+      "documentation": "docs/konzept-und-entscheidungen.md",
+      "description": "Selectable profiles and readable local settings include authored notebook material and learning state",
+      "impact": "Other users of the same workspace may see or alter sensitive context",
+      "mitigations": "Random IDs, scoped reads and separate encrypted report",
+      "remediation": "Define supervised single-user scope or isolate users and minimize saved text",
+      "owner": "App and privacy leads",
+      "dependencies": "Pilot device model",
+      "effort": "M",
+      "acceptanceCriteria": "Two-profile tests cover switch, restart, duplicate names and separate OS accounts with no unauthorized access under declared policy",
+      "independentValidation": "Independent shared-device test",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "PRIV-02",
+      "title": "Erasure stops at current data",
+      "domain": "B",
+      "severity": "HIGH",
+      "priority": "P0",
+      "status": "partial",
+      "evidence": [
+        "lib/controller/guardian_controller.dart:85-104",
+        "lib/controller/app_controller.dart:338-360",
+        "lib/infrastructure/report_vault.dart:289-349"
+      ],
+      "tests": [
+        "test/profile_removal_test.dart",
+        "test/guardian_restart_test.dart"
+      ],
+      "documentation": "docs/erprobung/README.md",
+      "description": "Profile removal clears active stores while earlier encrypted generations have separate lifetimes",
+      "impact": "Historical records may outlive withdrawal or device reassignment",
+      "mitigations": "Session checks, scoped cleanup and retry tests",
+      "remediation": "Define lawful retention and add an archive disposal procedure covering copies and failures",
+      "owner": "Storage lead",
+      "dependencies": "Retention decision",
+      "effort": "M",
+      "acceptanceCriteria": "A synthetic record is traced through reset, removal, failure, restart and restore with documented disposal or justified exceptions",
+      "independentValidation": "Privacy reviewer witnesses erasure",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "PRIV-03",
+      "title": "Device backup and clipboard boundaries",
+      "domain": "B",
+      "severity": "HIGH",
+      "priority": "P0",
+      "status": "unverified",
+      "evidence": [
+        "android/app/src/main/res/xml/backup_rules.xml",
+        "ios/Runner/AppDelegate.swift:14-25",
+        "lib/view/guardian_credentials.dart:118-136",
+        "lib/view/profile_maintenance.dart:134"
+      ],
+      "tests": [
+        "test/sol_guardian_transfer_test.dart"
+      ],
+      "documentation": "docs/konzept-und-entscheidungen.md",
+      "description": "Platform controls vary and deliberate copying crosses the app boundary",
+      "impact": "Cloud or shared histories may retain credentials and data",
+      "mitigations": "Mobile exclusions and sealed transfers",
+      "remediation": "Check backups, migration, clipboard history, snapshots and desktop sync on target devices and restrict unsupported paths",
+      "owner": "Platform QA",
+      "dependencies": "Device matrix",
+      "effort": "M",
+      "acceptanceCriteria": "Synthetic markers absent from disallowed restores and sync targets and copy warnings tested",
+      "independentValidation": "Independent privacy QA",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "PRIV-04",
+      "title": "Native network and diagnostic evidence",
+      "domain": "B",
+      "severity": "MEDIUM",
+      "priority": "P0",
+      "status": "unverified",
+      "evidence": [
+        "lib/infrastructure/local_speech.dart:10-159",
+        "lib/infrastructure/companion_api.dart:180-256",
+        "android/app/src/main/AndroidManifest.xml:1-12"
+      ],
+      "tests": [
+        "test/local_speech_test.dart",
+        "test/companion_api_test.dart"
+      ],
+      "documentation": "docs/audio-offline.md",
+      "description": "OS speech, platform services and logging escape Dart-only inspection",
+      "impact": "Unintended third-party receipt or offline failure",
+      "mitigations": "Local assets, Android voice filtering, limited loopback client",
+      "remediation": "Observe release traffic and logs offline and online across the full pilot route",
+      "owner": "Platform QA",
+      "dependencies": "Synthetic build and device list",
+      "effort": "M",
+      "acceptanceCriteria": "Record destinations and log categories with no unexplained egress or sensitive diagnostics, including denied services",
+      "independentValidation": "Independent network reviewer",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "SEC-01",
+      "title": "Guardian and storage assurance",
+      "domain": "C/D",
+      "severity": "HIGH",
+      "priority": "P0",
+      "status": "unverified",
+      "evidence": [
+        "lib/infrastructure/device_approval.dart:5-30",
+        "lib/infrastructure/vault_cryptography.dart:7-32",
+        "lib/view/guardian_page.dart:91-156"
+      ],
+      "tests": [
+        "test/guardian_lifecycle_test.dart",
+        "test/guardian_recovery_test.dart",
+        "test/report_security_test.dart"
+      ],
+      "documentation": "docs/konzept-und-entscheidungen.md",
+      "description": "OS approval depends on who controls the device and platform behavior",
+      "impact": "An improperly provisioned device could expose reports or prevent recovery",
+      "mitigations": "Generated credentials, encrypted events, session lock and recovery controls",
+      "remediation": "Validate enrollment, loss, reauthentication, lifecycle and storage with an independent assessor",
+      "owner": "Security lead",
+      "dependencies": "Threat scope and test devices",
+      "effort": "L",
+      "acceptanceCriteria": "Document adult-only setup, fail-closed transitions, recovery, tamper handling and residual limitations on each pilot platform",
+      "independentValidation": "Mobile and desktop security specialist",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "SEC-02",
+      "title": "Imported observation semantics",
+      "domain": "C/D",
+      "severity": "MEDIUM",
+      "priority": "P1",
+      "status": "partial",
+      "evidence": [
+        "lib/infrastructure/transfer.dart:54-101",
+        "lib/model/learning_observation.dart:49-66"
+      ],
+      "tests": [
+        "test/sol_guardian_transfer_test.dart"
+      ],
+      "documentation": "docs/konzept-und-entscheidungen.md",
+      "description": "Envelope and type checks provide limited assurance about meaningful event values and origins",
+      "impact": "Invalid history could bias recommendations",
+      "mitigations": "Size cap, authenticated encryption, version checks and fresh destination",
+      "remediation": "Define accepted vocabularies, compatible legacy rules and rejection or quarantine behavior",
+      "owner": "Storage maintainer",
+      "dependencies": "Schema and migration policy",
+      "effort": "M",
+      "acceptanceCriteria": "Synthetic inconsistent histories leave current records intact and valid legacy exports round-trip",
+      "independentValidation": "Independent data integrity review",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "SEC-03",
+      "title": "Incident response ownership",
+      "domain": "C/D",
+      "severity": "MEDIUM",
+      "priority": "P0",
+      "status": "partial",
+      "evidence": [
+        "README.md:9-13",
+        ".github/workflows/ci.yml:145-182"
+      ],
+      "tests": [],
+      "documentation": "README.md",
+      "description": "Confidential contact exists without an evidenced triage and notification drill",
+      "impact": "Delayed containment or missed reporting",
+      "mitigations": "Contact guidance and recurring scans",
+      "remediation": "Assign primary and backup, secure intake and legal escalation with deadlines",
+      "owner": "Maintainer and privacy lead",
+      "dependencies": "Controller and distribution roles",
+      "effort": "S",
+      "acceptanceCriteria": "A fictional incident reaches accountable owners and produces a dated decision without public personal data",
+      "independentValidation": "Counsel reviews exercise",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "SEC-04",
+      "title": "Website processing assurance",
+      "domain": "C/D",
+      "severity": "MEDIUM",
+      "priority": "P1",
+      "status": "unverified",
+      "evidence": [
+        "https://lernraum.schneider-concepts.at/buch.js",
+        "https://lernraum.schneider-concepts.at/datenschutz.html"
+      ],
+      "tests": [],
+      "documentation": "README.md",
+      "description": "Front-end and notice cannot prove server handling or retention",
+      "impact": "Contact and connection data could be retained beyond expectations",
+      "mitigations": "Explicit submission, local idea download and published notice",
+      "remediation": "Review processor terms, logs, deletion, TLS, headers and form controls in authorized staging",
+      "owner": "Site operator",
+      "dependencies": "Hosting evidence",
+      "effort": "S",
+      "acceptanceCriteria": "Compare sanitized configuration and synthetic lifecycle to each published promise and close deviations",
+      "independentValidation": "Web security and privacy reviewer",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "AI-01",
+      "title": "External local runtime trust",
+      "domain": "E",
+      "severity": "MEDIUM",
+      "priority": "P0",
+      "status": "conditional",
+      "evidence": [
+        "lib/infrastructure/companion_api.dart:11-47",
+        "lib/infrastructure/companion_api.dart:179-269",
+        "lib/view/companion_panel.dart:100-116"
+      ],
+      "tests": [
+        "test/companion_api_test.dart"
+      ],
+      "documentation": "docs/ki-sicherheit-0.4.md",
+      "description": "The app constrains responses but cannot establish model identity, onward transfers or retention",
+      "impact": "Inappropriate strategies or metadata exposure if enabled",
+      "mitigations": "Default off, fixed goal, strategy allowlist, local fallback",
+      "remediation": "Keep off for pilots or validate a named local stack and approved strategy mapping",
+      "owner": "AI and privacy leads",
+      "dependencies": "Runtime inventory",
+      "effort": "M",
+      "acceptanceCriteria": "Verify disabled state after restart or record runtime digest, policy, no forwarding, deletion, negative tests and teacher approval",
+      "independentValidation": "AI safety and teaching review",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "PED-01",
+      "title": "Curriculum review remains pending",
+      "domain": "F",
+      "severity": "HIGH",
+      "priority": "P0",
+      "status": "external",
+      "evidence": [
+        "tool/curriculum_baseline.json:1-42",
+        "tool/check_curriculum.py:128-155"
+      ],
+      "tests": [
+        "test/curriculum_content_test.dart",
+        "test/knowledge_coverage_test.dart"
+      ],
+      "documentation": "docs/lehrplan-einzelziele.md",
+      "description": "Revision one is allowed pending despite stable official sources",
+      "impact": "Scope or difficulty could be mistaken for curricular mastery",
+      "mitigations": "Source hashes, objectives and change monitoring",
+      "remediation": "Review intended grade, objective, prerequisites and omissions per pilot task",
+      "owner": "Austrian primary subject leads",
+      "dependencies": "Frozen pilot subset",
+      "effort": "M",
+      "acceptanceCriteria": "Dated independent mapping and exceptions cover every in-scope grade and subject against the effective annex",
+      "independentValidation": "Austrian curriculum specialists",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "PED-02",
+      "title": "Content and generator correctness",
+      "domain": "F",
+      "severity": "HIGH",
+      "priority": "P0",
+      "status": "external",
+      "evidence": [
+        "tool/check_learning_release.py:21-79",
+        "lib/model/curriculum.dart:113-125",
+        "lib/model/discovery_tasks.dart",
+        "test/sol_catalog_test.dart"
+      ],
+      "tests": [
+        "test/math_topic_round_test.dart",
+        "test/sol_catalog_test.dart",
+        "test/number_discovery_test.dart"
+      ],
+      "documentation": "docs/fachpruefung.md",
+      "description": "Structural and fixture checks do not establish all answers, acceptable variants or accessibility of prompts",
+      "impact": "Wrong correction or exclusion of valid reasoning",
+      "mitigations": "Blind export, examples, deterministic checks and self-review",
+      "remediation": "Solve independently and reconcile keys, visuals, German variants, generator limits and open rubrics",
+      "owner": "Math and German editors",
+      "dependencies": "Scoped inventory",
+      "effort": "L",
+      "acceptanceCriteria": "All pilot items and generator families have resolved discrepancies, reproducible boundary tests and recorded review evidence",
+      "independentValidation": "Independent teachers and language editor",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "PED-03",
+      "title": "Interpretation of progress and rewards",
+      "domain": "F",
+      "severity": "HIGH",
+      "priority": "P0",
+      "status": "external",
+      "evidence": [
+        "lib/model/learning_progress.dart:15-64",
+        "lib/controller/app_controller.dart:378-406",
+        "lib/model/report_overview.dart",
+        "docs/erprobung/README.md:31-47"
+      ],
+      "tests": [
+        "test/mastery_test.dart",
+        "test/report_overview_test.dart",
+        "test/learning_session_test.dart"
+      ],
+      "documentation": "docs/evaluation.md",
+      "description": "Operational thresholds, reading supports and engagement indicators lack independent validation for the intended children",
+      "impact": "Adults could overinterpret observations or children experience pressure",
+      "mitigations": "Separate assisted practice, breaks and transfer, non-diagnostic framing",
+      "remediation": "Review trajectories, reports, motivating feedback and stopping rules with inclusion specialists",
+      "owner": "Pedagogy lead",
+      "dependencies": "Proposed tasks and adult walkthrough",
+      "effort": "M",
+      "acceptanceCriteria": "Resolve assisted, repeated, isolated-error and delayed-transfer cases, test report comprehension and record accommodations and opt-out",
+      "independentValidation": "Special education and educational psychology",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "A11Y-01",
+      "title": "End-to-end access across devices",
+      "domain": "G",
+      "severity": "HIGH",
+      "priority": "P0",
+      "status": "unverified",
+      "evidence": [
+        "test/accessibility_guidelines_test.dart:103-393",
+        "tool/linux_atspi_smoke.py:129-159",
+        "docs/barrierefreiheit.md:3-25"
+      ],
+      "tests": [
+        "test/accessibility_guidelines_test.dart",
+        "test/text_display_test.dart"
+      ],
+      "documentation": "docs/barrierefreiheit.md",
+      "description": "Widget and Linux smoke checks omit full assistive use on target hardware",
+      "impact": "A child or guardian may lose access to a critical action",
+      "mitigations": "Contrast, scalable text, voice, step mode and keyboard alternatives",
+      "remediation": "Run selected routes with real assistive technology and equivalent alternatives",
+      "owner": "Accessibility lead",
+      "dependencies": "Pilot devices and content",
+      "effort": "L",
+      "acceptanceCriteria": "All critical tasks including pause, error recovery and protected entry completed independently with results by criterion and no blocking barriers",
+      "independentValidation": "Disabled testers and AT specialist",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "LEG-01",
+      "title": "Child pilot authorization and DPIA",
+      "domain": "H",
+      "severity": "HIGH",
+      "priority": "P0",
+      "status": "external",
+      "evidence": [
+        "docs/erprobung/README.md:31-43",
+        "docs/evaluation.md"
+      ],
+      "tests": [],
+      "documentation": "docs/erprobung/README.md",
+      "description": "Pilot plan marks approvals open and keeps evidence outside the repository",
+      "impact": "Unclear rights, lawful basis or safeguards for vulnerable participants",
+      "mitigations": "Coded forms, voluntary assent and data limits",
+      "remediation": "Determine controller roles, DPIA, notices, rights, school and ethics decisions before enrollment",
+      "owner": "Study lead and DPO",
+      "dependencies": "Actual purpose, scope and flows",
+      "effort": "M",
+      "acceptanceCriteria": "Private dated decisions, applicable DPIA and approvals, accessible notices and tested withdrawal process exist for this pilot",
+      "independentValidation": "Austrian privacy counsel and ethics lead",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "LEG-02",
+      "title": "Distribution classification and rights",
+      "domain": "H",
+      "severity": "MEDIUM",
+      "priority": "P1",
+      "status": "external",
+      "evidence": [
+        "LICENSE.md:1-19",
+        "docs/lizenzpruefung.md:7-21",
+        "docs/lizenzinventar.csv"
+      ],
+      "tests": [],
+      "documentation": "docs/lizenzpruefung.md",
+      "description": "Channel-specific obligations and final asset and binary rights remain unsettled",
+      "impact": "Misleading distribution or missing notices",
+      "mitigations": "Split licenses, extra permission and inventory",
+      "remediation": "Check provenance, notices, terms, stores, AI, CRA and accessibility scope per route",
+      "owner": "Release lead",
+      "dependencies": "Channel and SBOM",
+      "effort": "M",
+      "acceptanceCriteria": "Counsel records applicability, dates, responsible roles and rights for each shipped component and channel",
+      "independentValidation": "IP and product counsel",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "CI-01",
+      "title": "Successful checks are not enforced approvals",
+      "domain": "I",
+      "severity": "HIGH",
+      "priority": "P0",
+      "status": "verified-gap",
+      "evidence": [
+        ".github/workflows/ci.yml:1-65",
+        ".github/workflows/prototype.yml:1-45",
+        "https://api.github.com/repos/SchneiderConcepts/lernraum/branches/main"
+      ],
+      "tests": [],
+      "documentation": "AGENTS.md",
+      "description": "Public branch metadata shows no protection and build jobs run independently of quality",
+      "impact": "A failed or unreviewed candidate could be distributed",
+      "mitigations": "Pinned read-only workflows and retained artifacts",
+      "remediation": "Require applicable checks and evidence before promoting a pilot build",
+      "owner": "Repository admin",
+      "dependencies": "Release route",
+      "effort": "S",
+      "acceptanceCriteria": "A controlled failing check prevents promotion and a clean SHA is traceable to approved checks",
+      "independentValidation": "Second maintainer verifies rules",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "CI-02",
+      "title": "Supply-chain scope and drift",
+      "domain": "I",
+      "severity": "MEDIUM",
+      "priority": "P1",
+      "status": "partial",
+      "evidence": [
+        ".github/workflows/ci.yml:136-210",
+        ".github/workflows/prototype.yml:45-79",
+        "prototype/tsconfig.json"
+      ],
+      "tests": [],
+      "documentation": "docs/lizenzpruefung.md",
+      "description": "Dart and npm checks leave native packages, action updates and broad security analysis unproven",
+      "impact": "Vulnerable components may go unnoticed",
+      "mitigations": "OSV, npm audit, Gitleaks and SBOM jobs",
+      "remediation": "Reconcile shipped components, triage current results and assign a dependency review cadence",
+      "owner": "Build maintainer",
+      "dependencies": "Artifact inventory",
+      "effort": "M",
+      "acceptanceCriteria": "One release record links scan scope, exceptions, native inventory, owners and update deadlines",
+      "independentValidation": "Supply-chain reviewer",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "REL-01",
+      "title": "Approval binding missing for shipped lessons",
+      "domain": "J",
+      "severity": "HIGH",
+      "priority": "P0",
+      "status": "verified-gap",
+      "evidence": [
+        "tool/check_learning_release.py:51-89",
+        "tool/check_curriculum.py:128-155",
+        ".github/workflows/ci.yml:25-39"
+      ],
+      "tests": [
+        "test/curriculum_content_test.dart"
+      ],
+      "documentation": "docs/lernwege-0.8.md",
+      "description": "Review exports and catalog approval are separate from release eligibility of individual tasks",
+      "impact": "Changed or additional lessons can ship without current pedagogical review",
+      "mitigations": "Hashes, review metadata and stable goal codes",
+      "remediation": "Bind approved scope to task, generator, scoring, feedback and presentation revisions",
+      "owner": "Content tooling maintainer",
+      "dependencies": "Review units and dependencies",
+      "effort": "M",
+      "acceptanceCriteria": "Changed learning behavior invalidates affected approvals, unrelated changes preserve them and pending reachable content blocks promotion",
+      "independentValidation": "Independent editor verifies negative fixtures",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "REL-02",
+      "title": "Pilot build identity and signing",
+      "domain": "J",
+      "severity": "HIGH",
+      "priority": "P0",
+      "status": "verified-gap",
+      "evidence": [
+        "android/app/build.gradle.kts:32-38",
+        ".github/workflows/ci.yml:88-137",
+        "tools/package-linux.sh"
+      ],
+      "tests": [],
+      "documentation": "docs/konzept-und-entscheidungen.md",
+      "description": "CI produces test packages without a verified pilot distribution chain",
+      "impact": "A recipient cannot establish approved origin from version alone",
+      "mitigations": "Separated release decision, commit-linked CI and short artifact retention",
+      "remediation": "Define trusted installation, signed digest, rollback and supported update path per pilot platform",
+      "owner": "Release engineer",
+      "dependencies": "Selected platform and reviewed SHA",
+      "effort": "M",
+      "acceptanceCriteria": "Second operator verifies installed candidate against recorded digest and approval, rejects mismatches and rehearses rollback",
+      "independentValidation": "Independent release witness",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "PED-04",
+      "title": "Published inventory is stale",
+      "domain": "F",
+      "severity": "LOW",
+      "priority": "P2",
+      "status": "verified-gap",
+      "evidence": [
+        "README.md:109-115",
+        "assets/rounds.json",
+        "assets/workshops.json"
+      ],
+      "tests": [
+        "test/variety_test.dart"
+      ],
+      "documentation": "docs/lehrplan-abgleich.md",
+      "description": "README lists 48 reading texts and 37 language tasks while asset arrays contain 72 and 105",
+      "impact": "Reviewers could scope too few items",
+      "mitigations": "Stable IDs within each array and newer curriculum notes",
+      "remediation": "Derive current counts by grade and distinguish accessible subsets",
+      "owner": "Documentation lead",
+      "dependencies": "Asset inventory",
+      "effort": "XS",
+      "acceptanceCriteria": "Reconcile displayed totals with shipped arrays and document any exclusions",
+      "independentValidation": "Editor checks sample selection",
+      "confidence": "HIGH"
+    }
+  ]
+}
